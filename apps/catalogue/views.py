@@ -144,17 +144,30 @@ def product(request, category, slug):
     options = [{"name": o.name, "values": o.value_list(), "only": o.only_list()} for o in p.options.all()]
     swatches = {f.name: f.swatch for f in Finish.objects.all()}
 
-    pics = []
-    if p.cutout:
+    gallery = list(p.gallery.select_related("image"))
+    installed_primary = bool(
+        gallery and gallery[0].kind == "room" and gallery[0].image_id == p.cutout_id
+    )
+    gallery_pics = []
+    for photo in gallery:
+        fit = "max" if installed_primary and photo.kind == "detail" else "fill"
+        size = 1200 if installed_primary else 1600
+        gallery_pics.append({
+            "kind": photo.kind if fit == "fill" else "cut",
+            "src": _img(photo.image, f"{fit}-{size}x{size}|format-webp"),
+            "thumb": _img(photo.image, f"{fit}-200x200|format-webp"),
+            "render": photo.is_visualisation,
+        })
+    pics = gallery_pics if installed_primary else []
+    if p.cutout and not installed_primary:
         pics.append({"kind": "cut", "src": _img(p.cutout, "max-1200x1200|format-webp"), "thumb": _img(p.cutout, "max-200x200|format-webp")})
     for v in p.variants.all():
-        if v.image:
+        if v.image and v.image_id != p.cutout_id:
             src = _img(v.image, "max-1200x1200|format-webp")
             if all(x["src"] != src for x in pics):
                 pics.append({"kind": "cut", "src": src, "thumb": _img(v.image, "max-200x200|format-webp"), "variant": v.label})
-    for g in p.gallery.select_related("image"):
-        pics.append({"kind": g.kind, "src": _img(g.image, "fill-1600x1600|format-webp"), "thumb": _img(g.image, "fill-200x200|format-webp"),
-                     "render": g.is_visualisation})
+    if not installed_primary:
+        pics.extend(gallery_pics)
 
     related = [x for x in published().filter(product_type__category=p.category).exclude(pk=p.pk)]
     related += [x for x in published().exclude(product_type__category=p.category).filter(applications__in=p.applications.all()).distinct() if x.cutout][: max(0, 8 - len(related))]

@@ -67,3 +67,23 @@ docker run --rm -v radiant-lighting-site_media:/m -v $PWD:/b alpine tar czf /b/m
 ```bash
 python manage.py test apps
 ```
+
+### Mini COB 3W product import
+
+The catalogue seed command imports the bundled Mini COB images after catalogue setup.
+The existing PythonAnywhere deploy script already invokes that command.
+Once the installed image is registered, subsequent deploys skip the import so routine Wagtail
+edits are preserved.
+
+To explicitly refresh the listing, run `python manage.py import_mini_cob /path/to/approved-images`
+using the site's Django settings and media storage. The catalogue's Downlights / COB Spotlights
+product type must already exist.
+
+Use one PNG, JPEG or WebP per name. Supply `installed`, `front`, `rear` and `cutout`.
+When approved, add `wardrobe`, `niche`, `cabinet` and `retail`. Keep the transparent
+cutout in a format that supports transparency. Installed and application images are marked
+as visualisations. Wagtail generates WebP renditions for the card and product page.
+
+The import updates the `mini-cob` listing and can be rerun with the same images. It
+preserves the previous main image in the Wagtail library and keeps existing gallery entries.
+Review the result at `/products/downlights/mini-cob/` and in the Downlights catalogue.

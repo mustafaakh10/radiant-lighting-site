@@ -4,11 +4,13 @@
     python manage.py seed_catalogue --reset   # wipe catalogue tables and load again
 
 Safe to re-run: existing products (matched by slug) are left alone unless --reset is given.
+The approved Mini COB 3W update is applied once.
 """
 import json
 from pathlib import Path
 
 from django.core.files.images import ImageFile
+from django.core.management import call_command
 from django.core.management.base import BaseCommand
 from django.db import transaction
 from django.utils.text import slugify
@@ -53,8 +55,12 @@ class Command(BaseCommand):
             img.save()
         return img
 
-    @transaction.atomic
     def handle(self, *args, reset=False, **opts):
+        self.seed_catalogue(reset)
+        call_command("import_mini_cob", SEED / "mini-cob-3w", once=not reset, stdout=self.stdout)
+
+    @transaction.atomic
+    def seed_catalogue(self, reset):
         data = json.loads((SEED / "products.json").read_text())
         if reset:
             for m in (Promo, ProductVariant, ProductOption, ProductSpec, Product, ProductType, Category, Application, ColourTemperature, Finish):

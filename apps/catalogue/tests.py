@@ -1,4 +1,10 @@
-from django.core.management import call_command
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from PIL import Image as PillowImage
+from wagtail.images.models import Image
+
+from django.core.management import CommandError, call_command
 from django.test import TestCase
 
 from apps.catalogue.models import Product
@@ -46,6 +52,63 @@ class CatalogueTests(TestCase):
         Product.objects.filter(slug="linea").update(is_published=False)
         self.assertEqual(self.client.get("/products/downlights/linea/").status_code, 404)
         self.assertNotContains(self.client.get("/products/"), ">Linea<")
+
+
+    def test_mini_cob_import_updates_existing_product_and_uses_installed_hero(self):
+        product = Product.objects.get(slug="mini-cob")
+        product.cutout = Image.objects.get(title="mini-cob")
+        product.name = "Mini COB 1″"
+        product.save()
+        product.gallery.all().delete()
+        product.variants.update(label="1-inch", price=320, details="2W")
+        product.specs.filter(label="Material").update(label="Body", value="Aluminium, black")
+        legacy_image_id = product.cutout_id
+        unrelated = Product.objects.get(slug="linea")
+        with TemporaryDirectory() as images, TemporaryDirectory() as media, self.settings(MEDIA_ROOT=media):
+            with self.assertRaisesMessage(CommandError, "one approved image named installed"):
+                call_command("import_mini_cob", images)
+            product.refresh_from_db()
+            self.assertEqual(product.cutout_id, legacy_image_id)
+
+            for name in ("installed", "front", "rear", "cutout", "wardrobe"):
+                size = (60, 30) if name == "cutout" else (40, 40)
+                PillowImage.new("RGBA", size, (0, 0, 0, 0)).save(Path(images) / f"{name}.png")
+            call_command("import_mini_cob", images)
+            first_count = Image.objects.count()
+            call_command("import_mini_cob", images)
+            self.assertEqual(Image.objects.count(), first_count)
+
+            product.refresh_from_db()
+            self.assertEqual(product.name, "Mini COB")
+            self.assertEqual(product.price_label, "PKR 250")
+            self.assertEqual(product.variants.get().label, "1.5-inch")
+            self.assertEqual(product.specs.get(label="Material").value, "High-density polycarbonate")
+            self.assertEqual(Product.objects.filter(slug="mini-cob").count(), 1)
+            self.assertEqual(Product.objects.get(pk=unrelated.pk).updated_at, unrelated.updated_at)
+            self.assertTrue(Image.objects.filter(pk=legacy_image_id).exists())
+            self.assertEqual(list(product.gallery.values_list("is_visualisation", flat=True)), [
+                True, False, False, False, True,
+            ])
+
+            page = self.client.get(product.get_absolute_url())
+            self.assertContains(page, "Visualisation")
+            self.assertEqual(len(page.context["pics"]), 5)
+            self.assertEqual(page.context["pics"][0]["kind"], "room")
+            self.assertEqual(
+                page.context["pics"][0]["src"],
+                product.cutout.get_rendition("fill-1200x1200|format-webp").url,
+            )
+            technical = product.gallery.get(sort_order=3).image.get_rendition("max-1200x1200|format-webp")
+            self.assertEqual(page.context["pics"][3]["src"], technical.url)
+            self.assertEqual(technical.width, 2 * technical.height)
+            card = self.client.get("/products/downlights/")
+            self.assertContains(card, 'class="room-img primary-room"')
+
+            product.short = "Edited in Wagtail"
+            product.save(update_fields=["short"])
+            call_command("import_mini_cob", images, once=True)
+            product.refresh_from_db()
+            self.assertEqual(product.short, "Edited in Wagtail")
 
 
 class SeoTests(TestCase):
