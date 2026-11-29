@@ -121,6 +121,12 @@ class CatalogueTests(TestCase):
         self.assertContains(response, "Share Your Design on WhatsApp")
         self.assertContains(response, "Ceiling%20dimensions%20and%20shape")
         self.assertContains(response, "Made to your dimensions")
+        self.assertContains(response, "Calculated per square foot")
+        self.assertContains(response, "Installation and fitting, LED modules, stretch fabric, wooden box and power supply")
+        self.assertEqual(product.cutout.title, "Stretch Ceiling — Sculptural lounge")
+        self.assertEqual(product.gallery.first().image_id, product.cutout_id)
+        self.assertEqual(len(response.context["pics"]), 3)
+        self.assertNotContains(response, "Visualisation")
         self.assertEqual([item["label"] for item in response.context["data"]["variants"]],
                          ["Warm White", "Natural White", "Cool White"])
 
