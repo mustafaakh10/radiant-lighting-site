@@ -107,9 +107,6 @@
       if (!cur) return;
       const img = main.querySelector("img:not(.badge)") || main.insertBefore(document.createElement("img"), main.firstChild);
       img.src = cur.src; img.alt = D.name; img.className = cur.kind === "cut" ? "" : "room-img";
-      let note = main.querySelector(".render-note");
-      if (cur.render && !note) { note = document.createElement("span"); note.className = "render-note"; note.textContent = "Visualisation"; main.appendChild(note); }
-      if (!cur.render && note) note.remove();
     }
     if (pics.length > 1) {
       const main = $("#gmain");

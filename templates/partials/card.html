@@ -2,7 +2,6 @@
   <div class="ph">{% if p.is_new %}<span class="new">NEW</span>{% endif %}{% with room=p.gallery.first %}
     {% if room and room.kind == "room" and room.image_id == p.cutout_id %}
       {% image room.image fill-700x700 format-webp class="room-img primary-room" alt=p.name loading="lazy" %}
-      {% if room.is_visualisation %}<span class="render-note">Visualisation</span>{% endif %}
     {% else %}
       {% if p.cutout %}{% image p.cutout max-700x700 format-webp alt=p.name loading="lazy" %}{% else %}<span class="none">Photo coming soon</span>{% endif %}
       {% if room and room.kind == "room" %}{% image room.image fill-700x700 format-webp class="room-img" alt="" loading="lazy" %}{% endif %}
