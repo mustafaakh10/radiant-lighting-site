@@ -130,9 +130,9 @@ class CatalogueTests(TestCase):
         self.assertEqual([item["label"] for item in response.context["data"]["variants"]],
                          ["Warm White", "Natural White", "Cool White"])
 
-    def test_umbra_cob_downlight_has_two_wattages_and_installed_hero(self):
-        product = Product.objects.get(slug="umbra-cob-downlight")
-        self.assertEqual(product.name, "Umbra COB Downlight")
+    def test_eagle_series_cob_downlight_has_two_wattages_and_installed_hero(self):
+        product = Product.objects.get(slug="eagle-series")
+        self.assertEqual(product.name, "Eagle Series COB Downlight")
         self.assertEqual(product.product_type.slug, "cob-spotlights")
         self.assertEqual(product.gallery.first().image_id, product.cutout_id)
         response = self.client.get(product.get_absolute_url())
