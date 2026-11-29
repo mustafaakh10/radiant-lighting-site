@@ -58,6 +58,11 @@
     "Dimmers",
     "Connectors"
    ]
+  },
+  {
+   "id": "stretch-ceilings",
+   "label": "Stretch Ceilings",
+   "subs": ["Illuminated Stretch Ceiling"]
   }
  ],
  "products": [
@@ -1434,6 +1439,28 @@
      95,
      "Strip to power lead"
     ]
+   ]
+  },
+  {
+   "id": "stretch-ceiling",
+   "cat": "stretch-ceilings",
+   "sub": "Illuminated Stretch Ceiling",
+   "name": "Stretch Ceiling",
+   "vlabel": "Light colour",
+   "app": ["home", "office", "retail", "hospitality"],
+   "short": "Made-to-measure illuminated ceilings",
+   "desc": "A made-to-measure illuminated ceiling with a smooth, seamless finish and soft, even light. Radiant Lighting provides design, supply and installation for residential and commercial interiors in Multan.",
+   "base": [
+    ["Size and shape", "Made to your dimensions in round, rectangular, curved or custom shapes"],
+    ["Finish", "Smooth, seamless appearance"],
+    ["Illumination", "Soft, even light"],
+    ["Applications", "Living rooms, lounges, receptions, offices, showrooms and retail spaces"],
+    ["Service", "Design, supply and installation in Multan"]
+   ],
+   "v": [
+    ["Warm White", null, ""],
+    ["Natural White", null, ""],
+    ["Cool White", null, ""]
    ]
   }
  ]

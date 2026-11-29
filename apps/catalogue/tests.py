@@ -49,6 +49,7 @@ class CatalogueTests(TestCase):
             "magnetic-track-lights": {"track-lights"},
             "strip-profile-lights": {"strip-rope", "profiles"},
             "laser-blades": {"downlights"},
+            "stretch-ceilings": {"stretch-ceilings"},
         }
         catalogue = self.client.get("/products/")
         for family, categories in expected.items():
@@ -112,6 +113,16 @@ class CatalogueTests(TestCase):
             response = self.client.get(path)
             for text in ("PKR", "Price on request", "Price: low to high", '"price"'):
                 self.assertNotContains(response, text)
+
+    def test_stretch_ceiling_listing_has_custom_design_inquiry(self):
+        product = Product.objects.get(slug="stretch-ceiling")
+        self.assertEqual(product.name, "Stretch Ceiling")
+        response = self.client.get(product.get_absolute_url())
+        self.assertContains(response, "Share Your Design on WhatsApp")
+        self.assertContains(response, "Ceiling%20dimensions%20and%20shape")
+        self.assertContains(response, "Made to your dimensions")
+        self.assertEqual([item["label"] for item in response.context["data"]["variants"]],
+                         ["Warm White", "Natural White", "Cool White"])
 
     def test_price_label(self):
         self.assertEqual(Product.objects.get(slug="straight-profiles").price_label, "From PKR 830")
