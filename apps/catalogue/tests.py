@@ -54,12 +54,26 @@ class CatalogueTests(TestCase):
         for family, categories in expected.items():
             with self.subTest(family=family):
                 url = f"/products/families/{family}/"
-                self.assertContains(catalogue, f'href="{url}"', count=2)
+                self.assertContains(catalogue, f'href="{url}"', count=3)
                 response = self.client.get(url, {"location": "indoor"})
                 products = [cell["product"] for cell in response.context["cells"]]
                 self.assertEqual({product.category.slug for product in products}, categories)
                 self.assertEqual(magnetic in products, family == "magnetic-track-lights")
         self.assertEqual(self.client.get("/products/families/unknown/").status_code, 404)
+
+    def test_catalogue_browses_by_family_and_keeps_sorting(self):
+        catalogue = self.client.get("/products/")
+        self.assertContains(catalogue, 'aria-label="Product categories"')
+        self.assertNotContains(catalogue, "Filter by")
+        self.assertNotContains(catalogue, "data-fopen")
+        url = "/products/families/strip-profile-lights/"
+        response = self.client.get(url, {"sort": "name", "category": "profiles"})
+        self.assertNotContains(response, 'aria-label="Product categories"')
+        self.assertContains(response, f'id="catalogueSort" method="get" action="{url}"')
+        self.assertContains(response, 'type="hidden" name="category" value="profiles"')
+        names = [cell["product"].name for cell in response.context["cells"]]
+        self.assertEqual(len(names), 3)
+        self.assertEqual(names, sorted(names, key=str.lower))
 
     def test_price_label(self):
         self.assertEqual(Product.objects.get(slug="straight-profiles").price_label, "From PKR 830")
