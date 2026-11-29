@@ -309,6 +309,7 @@ footer{margin-top:104px;background:var(--deep);color:#C6D1C9}
 .slot>img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .card .ph img.room-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:normal;opacity:0;transition:opacity .4s ease}
 .card .ph img.primary-room,.card:hover .ph img.room-img{opacity:1;transform:none}
+.eagle-gallery .main img,.eagle-gallery .thumbs img{width:100%;height:100%;object-fit:contain;mix-blend-mode:normal}
 .main img.room-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}
 .thumbs button img.room-img{width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}
 .search-page{padding-top:48px}
