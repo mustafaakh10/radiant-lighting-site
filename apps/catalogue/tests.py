@@ -75,6 +75,17 @@ class CatalogueTests(TestCase):
         self.assertEqual(len(names), 3)
         self.assertEqual(names, sorted(names, key=str.lower))
 
+    def test_decor_track_finish_and_wattage_options(self):
+        response = self.client.get("/products/track-lights/decor-track/")
+        self.assertEqual(response.status_code, 200)
+        prices = {variant["label"]: variant["prices"] for variant in response.context["data"]["variants"]}
+        self.assertEqual(prices, {
+            "10W": {"Black": 1500, "White": None},
+            "20W": {"Black": 1800, "White": None},
+            "30W": {"Black": None, "White": None},
+        })
+        self.assertContains(response, "Black, White")
+
     def test_price_label(self):
         self.assertEqual(Product.objects.get(slug="straight-profiles").price_label, "From PKR 830")
         self.assertEqual(Product.objects.get(slug="opple-35").price_label, "Price on request")
@@ -190,7 +201,7 @@ class GuideTests(TestCase):
         self.assertIn("/guides/", self.client.get("/").content.decode())
         self.assertIn("/guides/how-many-downlights-per-room/", self.client.get("/sitemap.xml").content.decode())
         p = g.products.first()
-        self.assertIn("Helpful guides", self.client.get(p.get_absolute_url()).content.decode())
+        self.assertNotContains(self.client.get(p.get_absolute_url()), "Helpful guides")
         self.assertIn("Helpful guides", self.client.get(p.category.get_absolute_url()).content.decode())
 
     def test_unpublished_guide_hidden(self):
