@@ -86,6 +86,18 @@ class CatalogueTests(TestCase):
         })
         self.assertContains(response, "Black, White")
 
+    def test_decor_track_gallery_is_grouped_by_finish(self):
+        call_command("seed_catalogue", verbosity=0)
+        product = Product.objects.get(slug="decor-track")
+        response = self.client.get(product.get_absolute_url())
+        gallery = response.context["data"]["pics"]
+        self.assertEqual(response.context["data"]["defaultFinish"], "Black")
+        self.assertEqual([photo["finish"] for photo in gallery], ["Black"] * 3 + ["White"] * 2)
+        self.assertTrue(all(photo["render"] for photo in gallery))
+        self.assertEqual(product.cutout_id, product.gallery.first().image_id)
+        self.assertContains(response, "Visualisation")
+        self.assertContains(response, 'data-pic="3" hidden')
+
     def test_price_label(self):
         self.assertEqual(Product.objects.get(slug="straight-profiles").price_label, "From PKR 830")
         self.assertEqual(Product.objects.get(slug="opple-35").price_label, "Price on request")

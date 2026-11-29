@@ -85,7 +85,7 @@
   const dataEl = $("#product-data");
   if (dataEl) {
     const D = JSON.parse(dataEl.textContent);
-    const st = { v: D.default, fin: null, o: {}, pic: 0 };
+    const st = { v: D.default, fin: D.defaultFinish, o: {}, pic: 0 };
     const pics = D.pics;
     const v = () => D.variants[st.v];
     const finishes = () => Object.keys(v().prices || {});
@@ -96,7 +96,20 @@
       const p = price();
       return { choice, order: `Hello Radiant Lighting, I'd like to order:\n${D.name}: ${choice}\nQuantity: \n${p ? "Price shown: " + fmt(p) + " each" : "Please share the price."}` };
     }
+    const activeFinish = () => finishes().length ? st.fin
+      : opts().some((o) => o.name === "Finish") ? st.o.Finish
+      : D.fixedFinishes.length === 1 ? D.fixedFinishes[0] : "";
+    const galleryIndices = () => {
+      const finish = activeFinish();
+      return pics.map((pic, i) => !finish || !pic.finish || pic.finish === finish ? i : -1).filter((i) => i >= 0);
+    };
     function gallery() {
+      const visible = galleryIndices();
+      $$("#thumbs button").forEach((b) => {
+        b.hidden = !visible.includes(+b.dataset.pic);
+        b.setAttribute("aria-pressed", String(+b.dataset.pic === st.pic));
+      });
+      $$("#gmain [data-gal]").forEach((b) => b.hidden = visible.length < 2);
       const cur = pics[st.pic], main = $("#gmain");
       if (!cur) return;
       const img = main.querySelector("img:not(.badge)") || main.insertBefore(document.createElement("img"), main.firstChild);
@@ -104,7 +117,6 @@
       let note = main.querySelector(".render-note");
       if (cur.render && !note) { note = document.createElement("span"); note.className = "render-note"; note.textContent = "Visualisation"; main.appendChild(note); }
       if (!cur.render && note) note.remove();
-      $$("#thumbs button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.pic === st.pic)));
     }
     if (pics.length > 1) {
       const main = $("#gmain");
@@ -115,7 +127,7 @@
       if (fs.length && !fs.includes(st.fin)) st.fin = fs[0];
       opts().forEach((o) => { if (!o.values.includes(st.o[o.name])) st.o[o.name] = o.values[0]; });
       const finOpt = opts().find((o) => o.name === "Finish");
-      const finNow = fs.length ? st.fin : finOpt ? st.o.Finish : (D.fixedFinishes.length === 1 ? D.fixedFinishes[0] : "");
+      const finNow = activeFinish();
       const sw = (attr, f) => `<button ${attr} aria-pressed="${f === finNow}" aria-label="${esc(f)}" title="${esc(f)}"><i style="background:${esc(D.swatches[f] || "#ddd")}"></i></button>`;
       $("#fsw").innerHTML = fs.length ? fs.map((f) => sw(`data-fin="${esc(f)}"`, f)).join("") : finOpt ? finOpt.values.map((f) => sw(`data-on="Finish" data-ov="${esc(f)}"`, f)).join("") : "";
       $("#subline").innerHTML = [finNow, v().model, D.typeName].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join("");
@@ -137,17 +149,35 @@
     $("#prod").addEventListener("click", (e) => {
       const t = e.target.closest("button"); if (!t) return;
       if (t.dataset.pic) { st.pic = +t.dataset.pic; gallery(); return; }
-      if (t.dataset.gal) { st.pic = (st.pic + +t.dataset.gal + pics.length) % pics.length; gallery(); return; }
-      if (t.dataset.v) { st.v = +t.dataset.v; const i = pics.findIndex((x) => x.variant === v().label); if (i >= 0) { st.pic = i; gallery(); } }
+      if (t.dataset.gal) {
+        const visible = galleryIndices();
+        if (visible.length < 2) return;
+        st.pic = visible[(visible.indexOf(st.pic) + Number(t.dataset.gal) + visible.length) % visible.length];
+        gallery();
+        return;
+      }
+      const previousFinish = activeFinish();
+      if (t.dataset.v) st.v = +t.dataset.v;
       else if (t.dataset.fin) st.fin = t.dataset.fin;
       else if (t.dataset.on) st.o[t.dataset.on] = t.dataset.ov;
       else return;
       const sel = t.dataset.v ? `[data-v="${t.dataset.v}"]` : t.dataset.fin ? `[data-fin="${CSS.escape(t.dataset.fin)}"]` : `[data-on="${CSS.escape(t.dataset.on)}"][data-ov="${CSS.escape(t.dataset.ov)}"]`;
-      render(); const again = $(sel, $("#prod")); again && again.focus({ preventScroll: true });
+      render();
+      const finish = activeFinish();
+      const visible = galleryIndices();
+      if (finish !== previousFinish) {
+        st.pic = visible.find((i) => pics[i].finish === finish) ?? visible[0] ?? st.pic;
+      }
+      if (t.dataset.v) {
+        st.pic = visible.find((i) => pics[i].variant === v().label) ?? st.pic;
+      }
+      gallery();
+      const again = $(sel, $("#prod")); again && again.focus({ preventScroll: true });
     });
     $$('.ptabs [role="tab"]').forEach((tab) => tab.addEventListener("click", () => {
       $$('.ptabs [role="tab"]').forEach((t) => { const on = t === tab; t.setAttribute("aria-selected", String(on)); document.getElementById(t.getAttribute("aria-controls")).hidden = !on; });
     }));
     render();
+    gallery();
   }
 })();

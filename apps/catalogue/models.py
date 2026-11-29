@@ -247,6 +247,8 @@ class ProductImage(Orderable):
     product = ParentalKey(Product, on_delete=models.CASCADE, related_name="gallery")
     image = models.ForeignKey("wagtailimages.Image", on_delete=models.CASCADE, related_name="+")
     kind = models.CharField(max_length=10, choices=[(ROOM, "Installed / room photo"), (DETAIL, "Product detail")], default=ROOM)
+    finish = models.ForeignKey(Finish, null=True, blank=True, on_delete=models.SET_NULL, related_name="+",
+                               help_text="Leave blank to show this image for every finish.")
     is_visualisation = models.BooleanField(default=False, help_text="Tick for AI or 3D renders, so they are not presented as real installations.")
 
-    panels = [FieldRowPanel([FieldPanel("image"), FieldPanel("kind"), FieldPanel("is_visualisation")])]
+    panels = [FieldRowPanel([FieldPanel("image"), FieldPanel("kind"), FieldPanel("finish"), FieldPanel("is_visualisation")])]

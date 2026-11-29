@@ -143,7 +143,7 @@ def product(request, category, slug):
     options = [{"name": o.name, "values": o.value_list(), "only": o.only_list()} for o in p.options.all()]
     swatches = {f.name: f.swatch for f in Finish.objects.all()}
 
-    gallery = list(p.gallery.select_related("image"))
+    gallery = list(p.gallery.select_related("image", "finish"))
     installed_primary = bool(
         gallery and gallery[0].kind == "room" and gallery[0].image_id == p.cutout_id
     )
@@ -156,6 +156,7 @@ def product(request, category, slug):
             "src": _img(photo.image, f"{fit}-{size}x{size}|format-webp"),
             "thumb": _img(photo.image, f"{fit}-200x200|format-webp"),
             "render": photo.is_visualisation,
+            "finish": photo.finish.name if photo.finish else "",
         })
     pics = gallery_pics if installed_primary else []
     if p.cutout and not installed_primary:
@@ -168,11 +169,21 @@ def product(request, category, slug):
     if not installed_primary:
         pics.extend(gallery_pics)
 
+    first = variants[default or 0] if variants else None
+    fixed_finishes = [finish.name for finish in p.finishes.all()]
+    default_finish = next(iter(first["prices"]), "") if first else ""
+    if not default_finish and len(fixed_finishes) == 1:
+        default_finish = fixed_finishes[0]
+    for i, pic in enumerate(pics):
+        if default_finish and pic.get("finish") == default_finish:
+            pics.insert(0, pics.pop(i))
+            break
+
     related = [x for x in published().filter(product_type__category=p.category).exclude(pk=p.pk)]
     related += [x for x in published().exclude(product_type__category=p.category).filter(applications__in=p.applications.all()).distinct() if x.cutout][: max(0, 8 - len(related))]
 
     data = {"name": p.name, "typeName": p.product_type.name, "variantLabel": p.variant_label, "variants": variants, "options": options, "default": default or 0,
-            "swatches": swatches, "pics": pics, "wa": site.whatsapp, "fixedFinishes": [f.name for f in p.finishes.all()]}
+            "swatches": swatches, "pics": pics, "wa": site.whatsapp, "fixedFinishes": fixed_finishes, "defaultFinish": default_finish}
     offers = p.priced()
     jsonld = {"@context": "https://schema.org", "@type": "Product", "name": p.name, "description": p.seo_description or p.description,
               "category": p.category.name, "brand": {"@type": "Brand", "name": "Radiant Lighting"},
@@ -184,7 +195,7 @@ def product(request, category, slug):
                             "url": request.build_absolute_uri(p.get_absolute_url())}
     return render(request, "catalogue/product.html", {
         "p": p, "data": data, "jsonld": json.dumps(jsonld, ensure_ascii=False), "related": related[:8],
-        "first": variants[data["default"]] if variants else None, "pics": pics,
+        "first": first, "pics": pics,
         "wa_trade": wa_link(site.whatsapp, f"Hello Radiant Lighting, I'd like project / trade pricing for {p.name}."),
         "wa_datasheet": wa_link(site.whatsapp, f"Hello Radiant Lighting, please send the datasheet for {p.name}."),
         "wa_ies": wa_link(site.whatsapp, f"Hello Radiant Lighting, please send the IES file for {p.name}."),
