@@ -74,14 +74,11 @@
     if (!reduced) timer = setInterval(() => show(idx + 1), 7000);
   }
 
-  /* Catalogue filters: apply on change, mobile sheet */
-  const form = $("#filterForm");
-  if (form) {
-    form.addEventListener("change", () => form.requestSubmit ? form.requestSubmit() : form.submit());
-    const sort = $("#sort"); sort && sort.addEventListener("change", () => { form.querySelector('input[name="sort"]').remove(); form.requestSubmit ? form.requestSubmit() : form.submit(); });
-    const sheet = $("#filters");
-    $$("[data-fopen]").forEach((b) => b.addEventListener("click", () => sheet.classList.add("open")));
-    $$("[data-fclose]").forEach((b) => b.addEventListener("click", () => sheet.classList.remove("open")));
+  /* Catalogue sorting */
+  const sortForm = $("#catalogueSort");
+  if (sortForm) {
+    $("#sort", sortForm).addEventListener("change", () => sortForm.requestSubmit());
+    $('button[type="submit"]', sortForm).hidden = true;
   }
 
   /* Product page */

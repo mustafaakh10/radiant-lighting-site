@@ -9,7 +9,7 @@ from django.urls import reverse
 from apps.core.models import SiteContent
 
 from .families import PRODUCT_FAMILIES
-from .models import Application, Category, ColourTemperature, Finish, Product, ProductType, Promo, ProductVariant
+from .models import Application, Category, Finish, Product, Promo, ProductVariant
 
 SORTS = [("featured", "Featured"), ("new", "Newest"), ("low", "Price: low to high"), ("high", "Price: high to low"), ("name", "Name A–Z")]
 
@@ -36,9 +36,9 @@ def _facts(p):
     }
 
 
-def _matches(facts, sel, skip=None):
+def _matches(facts, sel):
     for group, chosen in sel.items():
-        if not chosen or group == skip or (skip == "category" and group == "type"):
+        if not chosen:
             continue
         if group == "category":
             if not (facts["category"] & chosen or facts["type"] & sel.get("type", set())):
@@ -55,7 +55,8 @@ def _matches(facts, sel, skip=None):
 
 def catalogue(request, category=None, space=None, preset=None, family=None):
     groups = ["category", "type", "location", "space", "cct", "finish"]
-    sel = {g: set(request.GET.getlist(g)) for g in groups}
+    query_filters = [(group, value) for group in groups for value in request.GET.getlist(group)]
+    sel = {group: set(request.GET.getlist(group)) for group in groups}
     sort = request.GET.get("sort", "new" if preset == "new" else "featured")
     if category:
         get_object_or_404(Category, slug=category)
@@ -74,8 +75,8 @@ def catalogue(request, category=None, space=None, preset=None, family=None):
         family_title, family_filter = PRODUCT_FAMILIES[family]
         queryset = queryset.filter(family_filter)
     products = list(queryset)
-    facts = {p.pk: _facts(p) for p in products}
-    shown = [p for p in products if _matches(facts[p.pk], sel)]
+    active = sum(len(values) for values in sel.values())
+    shown = [p for p in products if _matches(_facts(p), sel)] if active else products.copy()
     if sort == "low":
         shown.sort(key=lambda p: (p.min_price is None, p.min_price or 0))
     elif sort == "high":
@@ -85,26 +86,6 @@ def catalogue(request, category=None, space=None, preset=None, family=None):
     elif sort == "new":
         shown.sort(key=lambda p: not p.is_new)
 
-    def count(group, value):
-        return sum(1 for p in products if value in facts[p.pk][group] and _matches(facts[p.pk], sel, skip=group))
-
-    filters = {
-        "category": [{"value": c.slug, "label": c.name, "n": count("category", c.slug), "on": c.slug in sel["category"],
-                      "types": [{"value": t.slug, "label": t.name, "n": count("type", t.slug), "on": t.slug in sel["type"]} for t in c.types.all()]}
-                     for c in Category.objects.prefetch_related("types")],
-        "location": [{"value": v, "label": l, "n": count("location", v), "on": v in sel["location"]} for v, l in Product._meta.get_field("location").choices],
-        "space": [{"value": a.slug, "label": a.name, "n": count("space", a.slug), "on": a.slug in sel["space"]} for a in Application.objects.all()],
-        "cct": [{"value": c.slug, "label": c.name, "n": count("cct", c.slug), "on": c.slug in sel["cct"]} for c in ColourTemperature.objects.all()],
-        "finish": [{"value": str(f.pk), "label": f.name, "swatch": f.swatch, "n": count("finish", str(f.pk)), "on": str(f.pk) in sel["finish"]} for f in Finish.objects.all()],
-    }
-    if family is not None:
-        family_types = {p.product_type.slug for p in products}
-        family_categories = {p.category.slug for p in products}
-        filters["category"] = [c for c in filters["category"] if c["value"] in family_categories]
-        for category_filter in filters["category"]:
-            category_filter["types"] = [t for t in category_filter["types"] if t["value"] in family_types]
-    active = sum(len(v) for v in sel.values())
-
     cells = [{"product": p} for p in shown]
     if family is None and active == 0 and sort == "featured":
         for promo in Promo.objects.select_related("product__cutout", "category__cutout", "photo").order_by("-position"):
@@ -113,9 +94,9 @@ def catalogue(request, category=None, space=None, preset=None, family=None):
     title = "All products"
     if active == 1:
         if sel["category"]:
-            title = next((c["label"] for c in filters["category"] if c["on"]), title)
+            title = Category.objects.filter(slug__in=sel["category"]).values_list("name", flat=True).first() or title
         elif sel["space"]:
-            space_label = next((a["label"] for a in filters["space"] if a["on"]), None)
+            space_label = Application.objects.filter(slug__in=sel["space"]).values_list("name", flat=True).first()
             if space_label:
                 title = "Lighting for " + space_label.lower()
         elif sel["location"]:
@@ -130,10 +111,9 @@ def catalogue(request, category=None, space=None, preset=None, family=None):
         from apps.guides.models import Guide
         guides = list(Guide.objects.filter(is_published=True, products__product_type__category__slug=category).select_related("cover").distinct()[:3])
     return render(request, "catalogue/catalogue.html", {
-        "guides": guides, "title": title, "cells": cells, "count": len(shown), "total": len(products), "filters": filters,
-        "active": active, "sort": sort, "sorts": SORTS, "action": request.path,
+        "guides": guides, "title": title, "cells": cells, "count": len(shown), "total": len(products),
+        "query_filters": query_filters, "show_family_links": not any((category, space, preset, family)), "sort": sort, "sorts": SORTS, "action": request.path,
         "empty_family": family is not None and not products,
-        "path_locked": {"category": category, "space": space, "location": Product.OUTDOOR if preset == "outdoor" else None},
     })
 
 
