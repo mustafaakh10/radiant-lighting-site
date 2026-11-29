@@ -7,7 +7,8 @@
   <nav class="crumb" aria-label="Breadcrumb" style="padding-top:0;margin-bottom:12px"><a href="{% url 'home' %}">Home</a><span aria-hidden="true">/</span><a href="{% url 'catalogue:all' %}">Products</a>{% if title != "All products" %}<span aria-hidden="true">/</span><span style="color:var(--ink)">{{ title }}</span>{% endif %}</nav>
   <h1>{{ title }}</h1>
 </section>
-<section class="wrap catalog">
+<section class="wrap{% if not empty_family %} catalog{% endif %}">
+  {% if empty_family %}<div><p>No products are listed in this category yet. <a class="tlink" href="{% url 'catalogue:all' %}">View All Products</a></p></div>{% else %}
   <aside class="filters" id="filters" aria-label="Filters">
     <form id="filterForm" method="get" action="{{ action }}">
       <div class="ftop"><h2>Filter by</h2><button type="button" class="ico" data-fclose aria-label="Close filters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -49,6 +50,7 @@
       {% endfor %}
     </div>
   </div>
+{% endif %}
 </section>
 {% include "partials/guide_strip.html" %}
 {% endblock %}

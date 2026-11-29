@@ -1,0 +1,6 @@
+<ul class="product-links">
+  {% for slug, label in nav_product_families %}
+    <li><a href="{% url 'catalogue:family' slug %}">{{ label }}</a></li>
+  {% endfor %}
+  <li><a class="more" href="{% url 'catalogue:all' %}">View All Products<span aria-hidden="true"> ›</span></a></li>
+</ul>

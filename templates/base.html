@@ -31,7 +31,10 @@
   <div class="wrap">
     <a class="logo" href="{% url 'home' %}" aria-label="Radiant Lighting, home"><b>RADIANT</b><span>LIGHTING</span></a>
     <nav class="nav" aria-label="Main">
-      <button id="megaBtn" aria-expanded="false" aria-controls="mega"{% if nav == "products" %} aria-current="page"{% endif %}>Products</button>
+      <div class="product-nav">
+        <button id="megaBtn" aria-expanded="false" aria-controls="mega"{% if nav == "products" %} aria-current="page"{% endif %}>Products</button>
+        <div class="mega" id="mega" hidden>{% include "partials/product_menu.html" %}</div>
+      </div>
       <a href="{% url 'rooms' %}"{% if nav == "rooms" %} aria-current="page"{% endif %}>Shop the room</a>
       <a href="{% url 'projects:list' %}"{% if nav == "projects" %} aria-current="page"{% endif %}>Projects</a>
       <a href="{% url 'about' %}"{% if nav == "about" %} aria-current="page"{% endif %}>About</a>
@@ -42,13 +45,6 @@
       <button class="ico mob" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
     </div>
   </div>
-  <div class="mega" id="mega" hidden><div class="wrap">
-    <div><h3>Location</h3><ul><li><a href="{% url 'catalogue:all' %}?location=indoor">Indoor</a></li><li><a href="{% url 'catalogue:outdoor' %}">Outdoor</a></li><li><a href="{% url 'catalogue:new' %}">New in ›</a></li></ul></div>
-    <div><h3>Application</h3><ul>{% for a in nav_spaces %}<li><a href="{{ a.get_absolute_url }}">{{ a.name }}</a></li>{% endfor %}</ul><a class="all" href="{% url 'catalogue:all' %}">View all ›</a></div>
-    <div><h3>Type</h3><div class="cols2"><ul>{% for c in nav_categories %}<li><a href="{{ c.get_absolute_url }}">{{ c.name }}</a></li>{% endfor %}</ul></div><a class="all" href="{% url 'catalogue:all' %}">View all ›</a></div>
-    <div><h3 style="display:flex;justify-content:space-between">Collections <a class="all" href="{% url 'catalogue:all' %}" style="font-size:15px">View all ›</a></h3>
-      <div class="mtiles">{% load wagtailimages_tags %}{% for c in nav_categories|slice:":4" %}<a class="mtile" href="{{ c.get_absolute_url }}">{% if c.cutout %}{% image c.cutout max-300x200 format-webp alt="" %}{% endif %}<span>{{ c.name }}</span></a>{% endfor %}</div></div>
-  </div></div>
   <div class="search" id="search" hidden><div class="wrap">
     <form action="{% url 'catalogue:search' %}" method="get" role="search">
       <label for="q">Search products</label>
@@ -76,9 +72,7 @@
   </div>
   <div class="dpanel" data-panel="products" hidden>
     <div class="dhead"><button type="button" data-back aria-label="Back to menu"><i aria-hidden="true"></i></button><span>Products</span></div>
-    <section><h4>Location</h4><a href="{% url 'catalogue:all' %}?location=indoor">Indoor</a><a href="{% url 'catalogue:outdoor' %}">Outdoor</a><a class="more" href="{% url 'catalogue:new' %}">New in</a></section>
-    <section><h4>Category</h4>{% for c in nav_categories %}<a href="{{ c.get_absolute_url }}">{{ c.name }}</a>{% endfor %}<a class="more" href="{% url 'catalogue:all' %}">View all</a></section>
-    <section><h4>Application</h4>{% for a in nav_spaces %}<a href="{{ a.get_absolute_url }}">{{ a.name }}</a>{% endfor %}</section>
+    <nav aria-label="Products">{% include "partials/product_menu.html" %}</nav>
   </div>
 </div>
 

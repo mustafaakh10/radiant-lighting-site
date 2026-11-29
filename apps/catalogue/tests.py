@@ -7,7 +7,7 @@ from wagtail.images.models import Image
 from django.core.management import CommandError, call_command
 from django.test import TestCase
 
-from apps.catalogue.models import Product
+from apps.catalogue.models import Product, ProductType
 
 
 class CatalogueTests(TestCase):
@@ -32,6 +32,34 @@ class CatalogueTests(TestCase):
         r = self.client.get("/products/", {"type": "laser-blades", "finish": [str(Product.objects.get(slug="rayzen-linear").finishes.get(name="White").pk)]})
         names = {c["product"].name for c in r.context["cells"]}
         self.assertEqual(names, {"Rayzen Linear", "Rayzen Square"})
+
+    def test_product_families_scope_the_catalogue(self):
+        track_type = ProductType.objects.get(slug="track-spotlights")
+        magnetic_type = ProductType.objects.create(
+            category=track_type.category, name="Magnetic Track Spotlights", slug="magnetic-track-spotlights",
+        )
+        magnetic_url = "/products/families/magnetic-track-lights/"
+        self.assertContains(self.client.get(magnetic_url), "No products are listed in this category yet.")
+        magnetic = Product.objects.create(
+            name="Magnetic Spotlight", product_type=magnetic_type, short="Magnetic track fixture.",
+        )
+        expected = {
+            "cob-spotlights": {"downlights"},
+            "track-lights": {"track-lights"},
+            "magnetic-track-lights": {"track-lights"},
+            "strip-profile-lights": {"strip-rope", "profiles"},
+            "laser-blades": {"downlights"},
+        }
+        catalogue = self.client.get("/products/")
+        for family, categories in expected.items():
+            with self.subTest(family=family):
+                url = f"/products/families/{family}/"
+                self.assertContains(catalogue, f'href="{url}"', count=2)
+                response = self.client.get(url, {"location": "indoor"})
+                products = [cell["product"] for cell in response.context["cells"]]
+                self.assertEqual({product.category.slug for product in products}, categories)
+                self.assertEqual(magnetic in products, family == "magnetic-track-lights")
+        self.assertEqual(self.client.get("/products/families/unknown/").status_code, 404)
 
     def test_price_label(self):
         self.assertEqual(Product.objects.get(slug="straight-profiles").price_label, "From PKR 830")
