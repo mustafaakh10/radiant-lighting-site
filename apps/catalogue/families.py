@@ -16,4 +16,5 @@ PRODUCT_FAMILIES = {
         Q(product_type__category__slug__in=("strip-rope", "profiles")),
     ),
     "laser-blades": ("Laser Blades", Q(product_type__slug="laser-blades")),
+    "stretch-ceilings": ("Stretch Ceilings", Q(product_type__category__slug="stretch-ceilings")),
 }

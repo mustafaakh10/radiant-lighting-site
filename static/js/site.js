@@ -132,7 +132,9 @@
       $("#specDyn").innerHTML = rows.map(([k, val]) => `<div><dt>${esc(k)}</dt><dd>${esc(val)}</dd></div>`).join("");
       const selection = [D.name, v().label, finNow, ...opts().filter((o) => o.name !== "Finish").map((o) => st.o[o.name])]
         .filter(Boolean).join(" · ");
-      const message = `Hello Radiant Lighting, I'd like to inquire about ${selection}. Please share price and availability.`;
+      const message = D.designInquiry
+        ? `Hello Radiant Lighting, I'd like to share a design for ${D.name}.\nLight colour: ${v().label}\nCeiling dimensions and shape: `
+        : `Hello Radiant Lighting, I'd like to inquire about ${selection}. Please share price and availability.`;
       const link = "https://wa.me/" + D.wa + "?text=" + encodeURIComponent(message);
       $("#waOrder").href = link;
       $("#waOrderM").href = link;

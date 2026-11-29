@@ -187,7 +187,12 @@ def product(request, category, slug):
               "category": p.category.name, "brand": {"@type": "Brand", "name": "Radiant Lighting"},
               "image": [request.build_absolute_uri(x["src"]) for x in pics[:3]],
               "sku": next((v["model"] for v in variants if v["model"]), p.slug)}
-    whatsapp = wa_link(site.whatsapp, f"Hello Radiant Lighting, I'd like to inquire about {p.name}.")
+    design_inquiry = p.category.slug == "stretch-ceilings" and p.slug == "stretch-ceiling"
+    data["designInquiry"] = design_inquiry
+    message = f"Hello Radiant Lighting, I'd like to inquire about {p.name}."
+    if design_inquiry:
+        message += f"\nLight colour: {first['label'] if first else ''}\nCeiling dimensions and shape: "
+    whatsapp = wa_link(site.whatsapp, message)
     return render(request, "catalogue/product.html", {
         "p": p, "data": data, "jsonld": json.dumps(jsonld, ensure_ascii=False), "related": related[:8],
         "first": first, "pics": pics, "wa_order": whatsapp,

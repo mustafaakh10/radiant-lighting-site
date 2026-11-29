@@ -102,9 +102,9 @@ class Command(BaseCommand):
 
         cats, types = {}, {}
         for i, c in enumerate(data["categories"]):
-            cat, made = Category.objects.get_or_create(slug=c["id"], defaults={"name": c["label"], "sort_order": i,
+            cat, _ = Category.objects.get_or_create(slug=c["id"], defaults={"name": c["label"], "sort_order": i,
                                                                                "show_on_home": c["id"] != "power-accessories"})
-            if made or not cat.cutout:
+            if not cat.cutout and c.get("img"):
                 cat.cutout = self.image(c["img"]); cat.save()
             cats[c["id"]] = cat
             for j, sub in enumerate(c["subs"]):
