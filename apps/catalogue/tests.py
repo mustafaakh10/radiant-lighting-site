@@ -100,6 +100,18 @@ class CatalogueTests(TestCase):
         self.assertContains(response, "Visualisation")
         self.assertContains(response, 'data-pic="3" hidden')
 
+    def test_product_page_uses_inquiry_for_an_unpriced_product(self):
+        product = Product.objects.get(slug="opple-35")
+        response = self.client.get(product.get_absolute_url())
+        self.assertContains(response, 'id="price" aria-live="polite" hidden')
+        self.assertContains(response, "Inquire on WhatsApp")
+        self.assertContains(response, 'id="p-spec"')
+        for text in ("Full spec", "Project pricing", "Price on request"):
+            self.assertNotContains(response, text)
+        priced = self.client.get("/products/downlights/mini-cob/")
+        self.assertContains(priced, "Order on WhatsApp")
+        self.assertContains(priced, "PKR 250")
+
     def test_price_label(self):
         self.assertEqual(Product.objects.get(slug="straight-profiles").price_label, "From PKR 830")
         self.assertEqual(Product.objects.get(slug="opple-35").price_label, "Price on request")

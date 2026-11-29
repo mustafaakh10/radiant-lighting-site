@@ -193,10 +193,12 @@ def product(request, category, slug):
         jsonld["offers"] = {"@type": "AggregateOffer", "priceCurrency": "PKR", "lowPrice": min(offers), "highPrice": max(offers),
                             "offerCount": len(variants), "availability": "https://schema.org/InStock",
                             "url": request.build_absolute_uri(p.get_absolute_url())}
+    first_price = first["prices"].get(default_finish, first["price"]) if first else None
+    action = "order" if first_price else "inquire about"
+    whatsapp = wa_link(site.whatsapp, f"Hello Radiant Lighting, I'd like to {action} {p.name}.")
     return render(request, "catalogue/product.html", {
         "p": p, "data": data, "jsonld": json.dumps(jsonld, ensure_ascii=False), "related": related[:8],
-        "first": first, "pics": pics,
-        "wa_trade": wa_link(site.whatsapp, f"Hello Radiant Lighting, I'd like project / trade pricing for {p.name}."),
+        "first": first, "first_price": first_price, "pics": pics, "wa_order": whatsapp,
         "wa_datasheet": wa_link(site.whatsapp, f"Hello Radiant Lighting, please send the datasheet for {p.name}."),
         "wa_ies": wa_link(site.whatsapp, f"Hello Radiant Lighting, please send the IES file for {p.name}."),
     })
