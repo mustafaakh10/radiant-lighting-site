@@ -95,6 +95,8 @@ class CatalogueTests(TestCase):
         self.assertEqual([photo["finish"] for photo in gallery], ["Black"] * 3 + ["White"] * 2)
         self.assertTrue(all(photo["render"] for photo in gallery))
         self.assertEqual(product.cutout_id, product.gallery.first().image_id)
+        self.assertEqual(product.cutout.title, "Decor Series — Black close-up")
+        self.assertEqual(gallery[0]["src"], product.cutout.get_rendition("fill-1200x1200|format-webp").url)
         self.assertContains(response, "Visualisation")
         self.assertContains(response, 'data-pic="3" hidden')
 
