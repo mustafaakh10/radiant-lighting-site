@@ -9,6 +9,7 @@ MAGNETIC_TRACK = Q(product_type__category__slug="magnetic-track-lights") | (
 
 PRODUCT_FAMILIES = {
     "cob-spotlights": ("COB Spotlights", Q(product_type__slug="cob-spotlights")),
+    "cylinder-lights": ("Cylinder Lights", Q(product_type__slug="cylinder-downlights")),
     "track-lights": ("Track Lights", TRACK & ~MAGNETIC_TRACK),
     "magnetic-track-lights": ("Magnetic Track Lights", MAGNETIC_TRACK),
     "strip-profile-lights": (

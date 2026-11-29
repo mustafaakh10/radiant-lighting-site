@@ -45,6 +45,7 @@ class CatalogueTests(TestCase):
         )
         expected = {
             "cob-spotlights": {"downlights"},
+            "cylinder-lights": {"downlights"},
             "track-lights": {"track-lights"},
             "magnetic-track-lights": {"track-lights"},
             "strip-profile-lights": {"strip-rope", "profiles"},
@@ -141,6 +142,11 @@ class CatalogueTests(TestCase):
         self.assertEqual([variant["label"] for variant in response.context["data"]["variants"]], ["7W", "12W"])
         self.assertEqual([photo["kind"] for photo in response.context["pics"]], ["room"] + ["cut"] * 4)
         self.assertEqual(product.gallery.last().image.title, "Eagle Series — Rear heat sink")
+
+    def test_cylinder_lights_include_phoenix_and_convex(self):
+        response = self.client.get("/products/families/cylinder-lights/")
+        self.assertContains(response, "Phoenix")
+        self.assertContains(response, "Convex")
 
     def test_price_label(self):
         self.assertEqual(Product.objects.get(slug="straight-profiles").price_label, "From PKR 830")
