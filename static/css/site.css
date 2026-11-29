@@ -241,6 +241,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .prod{display:grid;grid-template-columns:84px minmax(0,1.1fr) minmax(0,1fr);gap:20px 24px;padding-top:24px;padding-bottom:72px;align-items:start}
 .thumbs{display:flex;flex-direction:column;gap:10px}
 .thumbs button{width:84px;height:84px;border:1px solid transparent;padding:0;cursor:pointer;background:radial-gradient(ellipse 70% 70% at 50% 42%,#F4F4F3,#E2E2E1 80%);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center}
+.thumbs button[hidden],.main .nav-b[hidden]{display:none}
 .thumbs button[aria-pressed="true"]{border-color:var(--ink)}
 .thumbs img{width:72%;height:72%;object-fit:contain;mix-blend-mode:multiply}
 .main{position:relative;aspect-ratio:1/1;background:radial-gradient(ellipse 70% 70% at 50% 42%,#F4F4F3,#E0E0DF 80%);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;overflow:hidden}

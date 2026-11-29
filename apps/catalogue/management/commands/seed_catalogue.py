@@ -11,13 +11,13 @@ from pathlib import Path
 
 from django.core.files.images import ImageFile
 from django.core.management import call_command
-from django.core.management.base import BaseCommand
+from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from django.utils.text import slugify
 from wagtail.images.models import Image
 from wagtail.models import Site
 
-from apps.catalogue.models import (Application, Category, ColourTemperature, Finish, Product, ProductOption, ProductSpec,
+from apps.catalogue.models import (Application, Category, ColourTemperature, Finish, Product, ProductImage, ProductOption, ProductSpec,
                                    ProductType, ProductVariant, Promo)
 from apps.core.models import HeroSlide, SiteContent
 
@@ -54,6 +54,31 @@ class Command(BaseCommand):
             img.file.save(path.name, ImageFile(fh, name=path.name), save=False)
             img.save()
         return img
+
+    def seed_decor_track_images(self, finishes, reset):
+        hero_title = "Decor Series — Black installed"
+        if not reset and Image.objects.filter(title=hero_title).exists():
+            return
+        product = Product.objects.get(slug="decor-track")
+        photos = (
+            ("black-installed", hero_title, "Black"),
+            ("black-detail", "Decor Series — Black close-up", "Black"),
+            ("black-retail", "Decor Series — Black retail", "Black"),
+            ("white-installed", "Decor Series — White installed", "White"),
+            ("white-detail", "Decor Series — White close-up", "White"),
+        )
+        for position, (filename, title, finish) in enumerate(photos):
+            image = self.image(f"decor-track-{filename}", title)
+            if image is None:
+                raise CommandError(f"Missing bundled Decor Series image: {filename}")
+            ProductImage.objects.update_or_create(product=product, image=image, defaults={
+                "finish": finishes[finish],
+                "kind": ProductImage.ROOM,
+                "is_visualisation": True,
+                "sort_order": position - len(photos),
+            })
+            if position == 0:
+                Product.objects.filter(pk=product.pk).update(cutout=image)
 
     def handle(self, *args, reset=False, **opts):
         self.seed_catalogue(reset)
@@ -117,6 +142,8 @@ class Command(BaseCommand):
             for si, (label, value) in enumerate(p.get("base", [])):
                 ProductSpec.objects.create(product=prod, label=label, value=value, sort_order=si)
             made_n += 1
+
+        self.seed_decor_track_images(finishes, reset)
 
         if not Promo.objects.exists():
             Promo.objects.create(title="The Linea collection", link_text="Shop Linea", product=Product.objects.get(slug="linea"), position=5)
