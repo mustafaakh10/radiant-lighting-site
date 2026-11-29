@@ -576,10 +576,11 @@
     "cool"
    ],
    "fin": [
-    "Black"
+    "Black",
+    "White"
    ],
-   "short": "Track spotlight · 10 / 20W · CRI >90",
-   "desc": "COB track spotlight with CRI above 90 in a black body. Aim it at shelves, artwork and displays, and move it whenever the layout changes.",
+   "short": "Track spotlight · 10 / 20 / 30W · CRI >90",
+   "desc": "Adjustable COB track spotlight with CRI above 90, available in black and white. Aim it at shelves, artwork and displays, and move it whenever the layout changes.",
    "base": [
     [
      "Light source",
@@ -594,19 +595,24 @@
      "175–265V"
     ],
     [
-     "Body",
-     "Black"
+     "Available finishes",
+     "Black, White"
     ]
    ],
    "v": [
     [
      "10W",
-     1500,
+     {"Black": 1500, "White": null},
      ""
     ],
     [
      "20W",
-     1800,
+     {"Black": 1800, "White": null},
+     ""
+    ],
+    [
+     "30W",
+     {"Black": null, "White": null},
      ""
     ]
    ],
