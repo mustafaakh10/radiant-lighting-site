@@ -148,6 +148,11 @@ class Command(BaseCommand):
                            short=p["short"], description=p["desc"], variant_label=p["vlabel"], warranty=p.get("warranty", ""),
                            is_new=bool(p.get("isNew")), sort_order=i, cutout=self.image(p.get("img")))
             prod.save()
+            if p.get("installed_primary") and prod.cutout:
+                ProductImage.objects.create(
+                    product=prod, image=prod.cutout, kind=ProductImage.ROOM,
+                    is_visualisation=True, sort_order=0,
+                )
             prod.applications.set([apps[a] for a in p.get("app", []) if a in apps])
             prod.finishes.set([finishes[f] for f in p.get("fin", []) if f in finishes])
             prod.colour_temperatures.set([ccts[c] for c in p.get("cct", []) if c in ccts])

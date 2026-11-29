@@ -1442,6 +1442,28 @@
    ]
   },
   {
+   "id": "umbra-cob-downlight",
+   "cat": "downlights",
+   "sub": "COB Spotlights",
+   "name": "Umbra COB Downlight",
+   "img": "umbra-cob-downlight",
+   "installed_primary": true,
+   "vlabel": "Wattage",
+   "fin": ["Black"],
+   "short": "Recessed aluminium COB downlight · 7W / 12W",
+   "desc": "Umbra is a round recessed COB downlight with a black aluminium body and a deeply set light source. Its black reflector gives the fitting a clean, defined appearance in the ceiling. Choose 7W or 12W.",
+   "base": [
+    ["Mounting", "Recessed ceiling"],
+    ["Light source", "COB LED"],
+    ["Body", "Aluminium"],
+    ["Available wattages", "7W and 12W"]
+   ],
+   "v": [
+    ["7W", null, ""],
+    ["12W", null, ""]
+   ]
+  },
+  {
    "id": "stretch-ceiling",
    "cat": "stretch-ceilings",
    "sub": "Illuminated Stretch Ceiling",
