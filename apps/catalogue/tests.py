@@ -94,11 +94,11 @@ class CatalogueTests(TestCase):
         gallery = response.context["data"]["pics"]
         self.assertEqual(response.context["data"]["defaultFinish"], "Black")
         self.assertEqual([photo["finish"] for photo in gallery], ["Black"] * 3 + ["White"] * 2)
-        self.assertTrue(all(photo["render"] for photo in gallery))
+        self.assertTrue(all(photo.is_visualisation for photo in product.gallery.all()))
         self.assertEqual(product.cutout_id, product.gallery.first().image_id)
         self.assertEqual(product.cutout.title, "Decor Series — Black close-up")
         self.assertEqual(gallery[0]["src"], product.cutout.get_rendition("fill-1200x1200|format-webp").url)
-        self.assertContains(response, "Visualisation")
+        self.assertNotContains(response, "Visualisation")
         self.assertContains(response, 'data-pic="3" hidden')
 
     def test_public_pages_hide_prices_and_include_product_inquiries(self):
@@ -182,7 +182,7 @@ class CatalogueTests(TestCase):
             ])
 
             page = self.client.get(product.get_absolute_url())
-            self.assertContains(page, "Visualisation")
+            self.assertNotContains(page, "Visualisation")
             self.assertEqual(len(page.context["pics"]), 5)
             self.assertEqual(page.context["pics"][0]["kind"], "room")
             self.assertEqual(
@@ -194,6 +194,7 @@ class CatalogueTests(TestCase):
             self.assertEqual(technical.width, 2 * technical.height)
             card = self.client.get("/products/downlights/")
             self.assertContains(card, 'class="room-img primary-room"')
+            self.assertNotContains(card, "Visualisation")
 
             product.short = "Edited in Wagtail"
             product.save(update_fields=["short"])

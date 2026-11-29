@@ -154,7 +154,6 @@ def product(request, category, slug):
             "kind": photo.kind if fit == "fill" else "cut",
             "src": _img(photo.image, f"{fit}-{size}x{size}|format-webp"),
             "thumb": _img(photo.image, f"{fit}-200x200|format-webp"),
-            "render": photo.is_visualisation,
             "finish": photo.finish.name if photo.finish else "",
         })
     pics = gallery_pics if installed_primary else []
