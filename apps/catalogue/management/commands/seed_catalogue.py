@@ -80,6 +80,36 @@ class Command(BaseCommand):
             if position == 0:
                 Product.objects.filter(pk=product.pk).update(cutout=image)
 
+    def seed_stretch_ceiling_details(self, reset):
+        product = Product.objects.get(slug="stretch-ceiling", product_type__category__slug="stretch-ceilings")
+        for label, value in (
+            ("Quote basis", "Calculated per square foot (sq ft)"),
+            ("Included", "Installation and fitting, LED modules, stretch fabric, wooden box and power supply"),
+        ):
+            ProductSpec.objects.get_or_create(product=product, label=label, defaults={
+                "value": value, "sort_order": product.specs.count(),
+            })
+
+        hero_title = "Stretch Ceiling — Sculptural lounge"
+        if not reset and Image.objects.filter(title=hero_title).exists():
+            return
+        photos = (
+            ("sculptural-lounge", hero_title),
+            ("retail-showroom", "Stretch Ceiling — Retail showroom"),
+            ("warm-living-room", "Stretch Ceiling — Warm living room"),
+        )
+        for position, (filename, title) in enumerate(photos):
+            image = self.image(f"stretch-ceiling-{filename}", title)
+            if image is None:
+                raise CommandError(f"Missing bundled Stretch Ceiling image: {filename}")
+            ProductImage.objects.update_or_create(product=product, image=image, defaults={
+                "kind": ProductImage.ROOM,
+                "is_visualisation": True,
+                "sort_order": position - len(photos),
+            })
+            if position == 0:
+                Product.objects.filter(pk=product.pk).update(cutout=image)
+
     def handle(self, *args, reset=False, **opts):
         self.seed_catalogue(reset)
         call_command("import_mini_cob", SEED / "mini-cob-3w", once=not reset, stdout=self.stdout)
@@ -144,6 +174,7 @@ class Command(BaseCommand):
             made_n += 1
 
         self.seed_decor_track_images(finishes, reset)
+        self.seed_stretch_ceiling_details(reset)
 
         if not Promo.objects.exists():
             Promo.objects.create(title="The Linea collection", link_text="Shop Linea", product=Product.objects.get(slug="linea"), position=5)
