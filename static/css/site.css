@@ -28,11 +28,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 @media (max-width:700px){.sec{padding-top:64px}}
 
 /* Utility bar + header */
-.util{border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
-.util .wrap{height:36px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.util b{font-weight:400;color:var(--ink);letter-spacing:.16em;margin-left:10px}
-.util a{color:var(--ink)}
-@media (max-width:700px){.util .brands{display:none}.util .wrap{justify-content:center}}
 .hdr{position:sticky;top:0;z-index:40;background:var(--white);border-bottom:1px solid var(--line)}
 .hdr>.wrap{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .logo{display:flex;flex-direction:column;gap:3px;line-height:1}
@@ -335,7 +330,6 @@ footer{margin-top:104px;background:var(--deep);color:#C6D1C9}
 .feature-img .collage img:nth-child(3){width:26%;height:40%;right:6%;top:12%}
 @media (max-width:900px){
   :root{--gut:20px}
-  .util{display:none}
   body.home .hdr{position:fixed;left:0;right:0;top:0;background:transparent;border-bottom-color:transparent;color:#fff;transition:background .25s,color .25s,border-color .25s}
   body.home .hdr .logo span{color:rgba(255,255,255,.8)}
   body.home .hdr.solid{background:var(--white);color:var(--ink);border-bottom-color:var(--line)}
