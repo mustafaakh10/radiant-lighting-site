@@ -139,7 +139,8 @@ class CatalogueTests(TestCase):
         self.assertContains(response, "Aluminium")
         self.assertContains(response, "Inquire on WhatsApp")
         self.assertEqual([variant["label"] for variant in response.context["data"]["variants"]], ["7W", "12W"])
-        self.assertEqual(response.context["pics"][0]["kind"], "room")
+        self.assertEqual([photo["kind"] for photo in response.context["pics"]], ["room"] + ["cut"] * 4)
+        self.assertEqual(product.gallery.last().image.title, "Eagle Series — Rear heat sink")
 
     def test_price_label(self):
         self.assertEqual(Product.objects.get(slug="straight-profiles").price_label, "From PKR 830")

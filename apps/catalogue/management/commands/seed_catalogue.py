@@ -110,6 +110,27 @@ class Command(BaseCommand):
             if position == 0:
                 Product.objects.filter(pk=product.pk).update(cutout=image)
 
+    def seed_eagle_series_gallery(self, reset):
+        product = Product.objects.get(slug="eagle-series", product_type__category__slug="downlights")
+        studio_title = "Eagle Series — Three-quarter studio view"
+        if not reset and Image.objects.filter(title=studio_title).exists():
+            return
+        photos = (
+            ("three-quarter", studio_title),
+            ("front", "Eagle Series — Front view"),
+            ("low-angle", "Eagle Series — Low-angle view"),
+            ("rear", "Eagle Series — Rear heat sink"),
+        )
+        for position, (filename, title) in enumerate(photos, start=1):
+            image = self.image(f"eagle-series-{filename}", title)
+            if image is None:
+                raise CommandError(f"Missing bundled Eagle Series image: {filename}")
+            ProductImage.objects.update_or_create(product=product, image=image, defaults={
+                "kind": ProductImage.DETAIL,
+                "is_visualisation": True,
+                "sort_order": position,
+            })
+
     def handle(self, *args, reset=False, **opts):
         self.seed_catalogue(reset)
         call_command("import_mini_cob", SEED / "mini-cob-3w", once=not reset, stdout=self.stdout)
@@ -180,6 +201,7 @@ class Command(BaseCommand):
 
         self.seed_decor_track_images(finishes, reset)
         self.seed_stretch_ceiling_details(reset)
+        self.seed_eagle_series_gallery(reset)
 
         if not Promo.objects.exists():
             Promo.objects.create(title="The Linea collection", link_text="Shop Linea", product=Product.objects.get(slug="linea"), position=5)
