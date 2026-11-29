@@ -56,13 +56,13 @@ class Command(BaseCommand):
         return img
 
     def seed_decor_track_images(self, finishes, reset):
-        hero_title = "Decor Series — Black installed"
-        if not reset and Image.objects.filter(title=hero_title).exists():
+        installed_title = "Decor Series — Black installed"
+        if not reset and Image.objects.filter(title=installed_title).exists():
             return
         product = Product.objects.get(slug="decor-track")
         photos = (
-            ("black-installed", hero_title, "Black"),
             ("black-detail", "Decor Series — Black close-up", "Black"),
+            ("black-installed", installed_title, "Black"),
             ("black-retail", "Decor Series — Black retail", "Black"),
             ("white-installed", "Decor Series — White installed", "White"),
             ("white-detail", "Decor Series — White close-up", "White"),
