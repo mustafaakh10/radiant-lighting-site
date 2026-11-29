@@ -130,16 +130,17 @@ class CatalogueTests(TestCase):
         self.assertEqual([item["label"] for item in response.context["data"]["variants"]],
                          ["Warm White", "Natural White", "Cool White"])
 
-    def test_umbra_cob_downlight_has_two_wattages_and_installed_hero(self):
-        product = Product.objects.get(slug="umbra-cob-downlight")
-        self.assertEqual(product.name, "Umbra COB Downlight")
+    def test_eagle_series_cob_downlight_has_two_wattages_and_installed_hero(self):
+        product = Product.objects.get(slug="eagle-series")
+        self.assertEqual(product.name, "Eagle Series COB Downlight")
         self.assertEqual(product.product_type.slug, "cob-spotlights")
         self.assertEqual(product.gallery.first().image_id, product.cutout_id)
         response = self.client.get(product.get_absolute_url())
         self.assertContains(response, "Aluminium")
         self.assertContains(response, "Inquire on WhatsApp")
         self.assertEqual([variant["label"] for variant in response.context["data"]["variants"]], ["7W", "12W"])
-        self.assertEqual(response.context["pics"][0]["kind"], "room")
+        self.assertEqual([photo["kind"] for photo in response.context["pics"]], ["room"] + ["cut"] * 4)
+        self.assertEqual(product.gallery.last().image.title, "Eagle Series — Rear heat sink")
 
     def test_price_label(self):
         self.assertEqual(Product.objects.get(slug="straight-profiles").price_label, "From PKR 830")
