@@ -16,7 +16,7 @@
     {% if guide.cover %}<div class="g-cover">{% image guide.cover fill-1440x810 format-webp alt=guide.title %}</div>{% endif %}
     <div class="g-txt">{{ guide.body|richtext }}</div>
     {% if products %}<div class="g-prods"><h2>Products mentioned</h2>
-      {% for p in products %}<a href="{{ p.get_absolute_url }}">{{ p.name }}<span>{{ p.price_label }}</span></a>{% endfor %}</div>{% endif %}
+      {% for p in products %}<a href="{{ p.get_absolute_url }}">{{ p.name }}</a>{% endfor %}</div>{% endif %}
     <p class="g-ask"><a class="btn" href="https://wa.me/{{ settings.core.SiteContent.whatsapp }}?text={{ 'Hello Radiant Lighting, I read your guide and need help with my lighting.'|urlencode }}">Ask us on WhatsApp</a></p>
   </article>
 </div>

@@ -162,7 +162,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .card .sp{font-size:14px;color:var(--muted);margin-top:-6px}
 .sw{display:flex;gap:6px}
 .sw i{width:18px;height:18px;border:1px solid #BDBAB3;display:block}
-.card .pr{font-size:15px;font-variant-numeric:tabular-nums}
 
 /* Category grid */
 .bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,280px);gap:16px}
@@ -232,7 +231,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 @media (max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){
   .catalog{padding-top:16px}
-  .grid{gap:28px 12px}.card .nm{font-size:15px}.card .sp{font-size:13px}.card .pr{font-size:14px}.promo{min-height:320px;grid-column:span 2}
+  .grid{gap:28px 12px}.card .nm{font-size:15px}.card .sp{font-size:13px}.promo{min-height:320px;grid-column:span 2}
 }
 
 /* Product page */
@@ -258,8 +257,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .fsw button i{display:block;width:100%;height:100%;border:1px solid #BDBAB3}
 .fsw button[aria-pressed="true"]{border-color:var(--ink)}
 .desc{margin:0;font-size:15px;line-height:1.75;color:var(--body);max-width:58ch}
-.price{font-size:24px;font-variant-numeric:tabular-nums}
-.price small{font-size:14px;color:var(--muted);font-weight:300}
 .opt{display:flex;flex-direction:column;gap:10px}
 .opt>span{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .opt>span b{font-weight:400;color:var(--ink);letter-spacing:.02em;text-transform:none;margin-left:4px}

@@ -57,7 +57,7 @@ def rooms(request):
                 img = p.cutout.get_rendition("max-400x400|format-webp").url if p.cutout else ""
                 products[p.pk] = {"name": p.name, "spec": p.short, "img": img, "url": p.get_absolute_url()}
             v = it.variant
-            items.append({"p": p.pk, "role": it.role, "v": v.label if v else "", "price": (v.price or None) if v else None,
+            items.append({"p": p.pk, "role": it.role, "v": v.label if v else "",
                           "qty": it.qty, "x": float(it.x), "y": float(it.y)})
         data.append({"id": r.slug, "name": r.title, "kind": r.get_space_display(), "group": r.group,
                      "img": r.image.get_rendition("fill-960x1200|format-webp").url, "tone": r.tone, "why": r.why,
