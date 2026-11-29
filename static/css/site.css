@@ -39,8 +39,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .logo b{font-weight:400;font-size:22px;letter-spacing:.3em}
 .logo span{font-size:11px;letter-spacing:.5em;color:var(--muted)}
 .nav{display:flex;align-items:center;gap:34px;font-size:16px;white-space:nowrap}
-.nav>a,.nav>button{padding:8px 0;border:0;border-bottom:1px solid transparent;background:transparent;cursor:pointer}
-.nav>a:hover,.nav>button:hover,.nav>[aria-current="page"],.nav>button[aria-expanded="true"]{border-bottom-color:var(--ink)}
+.nav>a,.product-nav>button{padding:8px 0;border:0;border-bottom:1px solid transparent;background:transparent;cursor:pointer}
+.nav>a:hover,.product-nav>button:hover,.nav>[aria-current="page"],.product-nav>[aria-current="page"],.product-nav>button[aria-expanded="true"]{border-bottom-color:var(--ink)}
 .ico{width:44px;height:44px;border:0;background:transparent;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .mob{display:none}
 @media (max-width:1000px){.nav{display:none}.mob{display:inline-flex}}
@@ -48,24 +48,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .search-txt{display:inline-flex;align-items:center;gap:8px;font-size:16px;height:44px;border:0;background:transparent;cursor:pointer}
 @media (max-width:1000px){.search-txt span{display:none}}
 
-/* Mega menu */
-.mega{position:absolute;left:0;right:0;top:100%;z-index:2;background:var(--white);border-top:1px solid var(--line);box-shadow:0 30px 60px rgba(0,0,0,.12)}
-.shade{position:fixed;left:0;right:0;bottom:0;top:var(--mega-top,144px);background:rgba(0,0,0,.4);z-index:35}
-.shade[hidden]{display:none}
-.mega[hidden]{display:none}
-.mega .wrap{display:grid;grid-template-columns:1fr 1fr 1.4fr 2fr;gap:40px;padding-top:36px;padding-bottom:40px;align-items:start}
-.mega h3{margin-top:0}
-.mega h3{font-size:17px;margin-bottom:14px}
-.mega ul{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-direction:column;gap:9px;font-size:15px;color:var(--body)}
-.mega ul a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
-.mega .all{font-size:15px;color:var(--ink)}
-.mega .cols2{columns:2;column-gap:28px}
-.mega .cols2 li{break-inside:avoid;margin-bottom:9px}
-.mega .cols2 ul{display:block}
-.mtiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.mtile{position:relative;height:124px;overflow:hidden;background:var(--studio);display:flex;align-items:center;justify-content:center}
-.mtile img{width:62%;height:70%;object-fit:contain;mix-blend-mode:multiply}
-.mtile span{position:absolute;left:12px;bottom:10px;font-size:15px}
+/* Products navigation */
+.product-nav{position:relative}
+.mega{position:absolute;left:-20px;top:calc(100% + 16px);min-width:240px;z-index:2;background:var(--white);border:1px solid var(--line);box-shadow:0 16px 36px rgba(0,0,0,.12)}
+.shade{position:fixed;left:0;right:0;bottom:0;top:var(--mega-top,144px);background:transparent;z-index:35}
+.shade[hidden],.mega[hidden]{display:none}
+.product-links{list-style:none;margin:0;padding:8px 0}
+.product-links a{display:block;padding:10px 20px;color:var(--ink)}
+.product-links a:hover,.product-links a:focus-visible{background:var(--studio)}
+.product-links li:last-child{border-top:1px solid var(--line);margin-top:4px;padding-top:4px}
+.drawer .product-links a{padding:14px 20px;font-size:18px}
+.product-links .more{font-weight:500}
 
 /* Search */
 .search{position:absolute;left:0;right:0;top:100%;background:var(--white);border-top:1px solid var(--line);box-shadow:0 30px 60px rgba(0,0,0,.12)}
@@ -91,18 +84,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 @keyframes dslide{from{opacity:0;translate:16px 0}to{opacity:1;translate:0 0}}
 .dmain{display:flex;flex-direction:column}
 .dmain a,.dmain button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:72px;padding:0 20px;font-size:22px;font-weight:400;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer;color:var(--ink)}
-.dmain i,.dhead i,.drawer .more::after{width:9px;height:9px;border-right:1.5px solid currentColor;border-top:1.5px solid currentColor;transform:rotate(45deg)}
+.dmain i,.dhead i{width:9px;height:9px;border-right:1.5px solid currentColor;border-top:1.5px solid currentColor;transform:rotate(45deg)}
 .dmain i{display:block;margin-right:4px}
 .drawer>.dpanel>.btn{margin:28px 20px 0;width:calc(100% - 40px)}
 .dhead{position:relative;display:flex;align-items:center;justify-content:center;min-height:68px;border-bottom:1px solid var(--line);font-size:21px}
 .dhead button{position:absolute;left:8px;top:12px;width:44px;height:44px;display:grid;place-items:center;background:none;border:0;cursor:pointer;color:var(--ink)}
 .dhead i{display:block;transform:rotate(-135deg);margin-left:4px}
-.drawer section{display:flex;flex-direction:column;margin:0 20px;padding:22px 0 18px;border-bottom:1px solid var(--line)}
-.drawer section:last-child{border-bottom:0}
-.drawer h4{margin:0 0 6px;font-weight:500;font-size:19px;letter-spacing:0;text-transform:none;color:var(--ink)}
-.drawer section a{display:flex;align-items:center;min-height:46px;font-size:18px;font-weight:300}
-.drawer .more{font-weight:500;gap:12px}
-.drawer .more::after{content:"";display:block}
 
 /* Photo slots: a fallback inside, upgraded to a photo when img/<name>.webp exists */
 .slot{position:relative;overflow:hidden;background-size:cover;background-position:center}

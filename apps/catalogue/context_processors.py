@@ -1,6 +1,9 @@
+from .families import PRODUCT_FAMILIES
+from .models import Category
+
+
 def navigation(request):
-    from .models import Application, Category
     return {
-        "nav_categories": Category.objects.prefetch_related("types"),
-        "nav_spaces": Application.objects.all(),
+        "nav_categories": Category.objects.all(),
+        "nav_product_families": [(slug, label) for slug, (label, _) in PRODUCT_FAMILIES.items()],
     }
