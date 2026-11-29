@@ -11,7 +11,7 @@ from apps.core.models import SiteContent
 from .families import PRODUCT_FAMILIES
 from .models import Application, Category, Finish, Product, Promo, ProductVariant
 
-SORTS = [("featured", "Featured"), ("new", "Newest"), ("low", "Price: low to high"), ("high", "Price: high to low"), ("name", "Name A–Z")]
+SORTS = [("featured", "Featured"), ("new", "Newest"), ("name", "Name A–Z")]
 
 
 def published():
@@ -58,6 +58,8 @@ def catalogue(request, category=None, space=None, preset=None, family=None):
     query_filters = [(group, value) for group in groups for value in request.GET.getlist(group)]
     sel = {group: set(request.GET.getlist(group)) for group in groups}
     sort = request.GET.get("sort", "new" if preset == "new" else "featured")
+    if sort not in dict(SORTS):
+        sort = "featured"
     if category:
         get_object_or_404(Category, slug=category)
         sel["category"].add(category)
@@ -77,11 +79,7 @@ def catalogue(request, category=None, space=None, preset=None, family=None):
     products = list(queryset)
     active = sum(len(values) for values in sel.values())
     shown = [p for p in products if _matches(_facts(p), sel)] if active else products.copy()
-    if sort == "low":
-        shown.sort(key=lambda p: (p.min_price is None, p.min_price or 0))
-    elif sort == "high":
-        shown.sort(key=lambda p: (p.max_price is None, -(p.max_price or 0)))
-    elif sort == "name":
+    if sort == "name":
         shown.sort(key=lambda p: p.name.lower())
     elif sort == "new":
         shown.sort(key=lambda p: not p.is_new)
@@ -132,11 +130,12 @@ def product(request, category, slug):
     for v in p.variants.all():
         if v.label not in by_label:
             labels.append(v.label)
-            by_label[v.label] = {"label": v.label, "details": v.details, "model": v.model_no, "prices": {}, "price": v.price,
+            by_label[v.label] = {"label": v.label, "details": v.details, "model": v.model_no, "finishes": [],
                                  "image": _img(v.image, "max-1200x1200|format-webp") if v.image else ""}
         entry = by_label[v.label]
         if v.finish:
-            entry["prices"][v.finish.name] = v.price
+            if v.finish.name not in entry["finishes"]:
+                entry["finishes"].append(v.finish.name)
         if v.is_default and default is None:
             default = len(labels) - 1
     variants = [by_label[l] for l in labels]
@@ -171,7 +170,7 @@ def product(request, category, slug):
 
     first = variants[default or 0] if variants else None
     fixed_finishes = [finish.name for finish in p.finishes.all()]
-    default_finish = next(iter(first["prices"]), "") if first else ""
+    default_finish = next(iter(first["finishes"]), "") if first else ""
     if not default_finish and len(fixed_finishes) == 1:
         default_finish = fixed_finishes[0]
     for i, pic in enumerate(pics):
@@ -184,21 +183,14 @@ def product(request, category, slug):
 
     data = {"name": p.name, "typeName": p.product_type.name, "variantLabel": p.variant_label, "variants": variants, "options": options, "default": default or 0,
             "swatches": swatches, "pics": pics, "wa": site.whatsapp, "fixedFinishes": fixed_finishes, "defaultFinish": default_finish}
-    offers = p.priced()
     jsonld = {"@context": "https://schema.org", "@type": "Product", "name": p.name, "description": p.seo_description or p.description,
               "category": p.category.name, "brand": {"@type": "Brand", "name": "Radiant Lighting"},
               "image": [request.build_absolute_uri(x["src"]) for x in pics[:3]],
               "sku": next((v["model"] for v in variants if v["model"]), p.slug)}
-    if offers:
-        jsonld["offers"] = {"@type": "AggregateOffer", "priceCurrency": "PKR", "lowPrice": min(offers), "highPrice": max(offers),
-                            "offerCount": len(variants), "availability": "https://schema.org/InStock",
-                            "url": request.build_absolute_uri(p.get_absolute_url())}
-    first_price = first["prices"].get(default_finish, first["price"]) if first else None
-    action = "order" if first_price else "inquire about"
-    whatsapp = wa_link(site.whatsapp, f"Hello Radiant Lighting, I'd like to {action} {p.name}.")
+    whatsapp = wa_link(site.whatsapp, f"Hello Radiant Lighting, I'd like to inquire about {p.name}.")
     return render(request, "catalogue/product.html", {
         "p": p, "data": data, "jsonld": json.dumps(jsonld, ensure_ascii=False), "related": related[:8],
-        "first": first, "first_price": first_price, "pics": pics, "wa_order": whatsapp,
+        "first": first, "pics": pics, "wa_order": whatsapp,
         "wa_datasheet": wa_link(site.whatsapp, f"Hello Radiant Lighting, please send the datasheet for {p.name}."),
         "wa_ies": wa_link(site.whatsapp, f"Hello Radiant Lighting, please send the IES file for {p.name}."),
     })

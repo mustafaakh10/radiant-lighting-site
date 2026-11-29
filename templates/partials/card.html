@@ -10,5 +10,4 @@
   {% endwith %}</div>
   <span class="nm">{{ p.name }}</span><span class="sp">{{ p.short }}</span>
   {% if p.finishes.all %}<span class="sw" aria-label="Finishes: {{ p.finishes.all|join:', ' }}">{% for f in p.finishes.all %}<i style="background:{{ f.swatch }}" title="{{ f.name }}"></i>{% endfor %}</span>{% endif %}
-  {% if p.min_price %}<span class="pr">{{ p.price_label }}</span>{% endif %}
 </a>

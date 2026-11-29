@@ -3,7 +3,6 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-  const fmt = (n) => "PKR " + Number(n).toLocaleString("en-US");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* Header: mega menu, search, drawer */
@@ -88,8 +87,7 @@
     const st = { v: D.default, fin: D.defaultFinish, o: {}, pic: 0 };
     const pics = D.pics;
     const v = () => D.variants[st.v] || { label: "" };
-    const finishes = () => Object.keys(v().prices || {});
-    const price = () => { const f = finishes(); return f.length ? v().prices[st.fin] : v().price; };
+    const finishes = () => v().finishes || [];
     const opts = () => D.options.filter((o) => !o.only.length || o.only.includes(v().label));
     const activeFinish = () => finishes().length ? st.fin
       : opts().some((o) => o.name === "Finish") ? st.o.Finish
@@ -126,10 +124,6 @@
       const sw = (attr, f) => `<button ${attr} aria-pressed="${f === finNow}" aria-label="${esc(f)}" title="${esc(f)}"><i style="background:${esc(D.swatches[f] || "#ddd")}"></i></button>`;
       $("#fsw").innerHTML = fs.length ? fs.map((f) => sw(`data-fin="${esc(f)}"`, f)).join("") : finOpt ? finOpt.values.map((f) => sw(`data-on="Finish" data-ov="${esc(f)}"`, f)).join("") : "";
       $("#subline").innerHTML = [finNow, v().model, D.typeName].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join("");
-      const p = price();
-      const priceDisplay = $("#price");
-      priceDisplay.hidden = !p;
-      priceDisplay.innerHTML = p ? `${fmt(p)} <small>each</small>` : "";
       let html = "";
       if (D.variants.length > 1) html += `<div class="opt"><span>${esc(D.variantLabel)}<b>${esc(v().label)}</b></span><div class="pills">${D.variants.map((x, i) => `<button class="pill" data-v="${i}" aria-pressed="${i === st.v}">${esc(x.label)}</button>`).join("")}</div></div>`;
       opts().filter((o) => o.name !== "Finish").forEach((o) => { html += `<div class="opt"><span>${esc(o.name)}<b>${esc(st.o[o.name])}</b></span><div class="pills">${o.values.map((x) => `<button class="pill" data-on="${esc(o.name)}" data-ov="${esc(x)}" aria-pressed="${x === st.o[o.name]}">${esc(x)}</button>`).join("")}</div></div>`; });
@@ -138,17 +132,11 @@
       $("#specDyn").innerHTML = rows.map(([k, val]) => `<div><dt>${esc(k)}</dt><dd>${esc(val)}</dd></div>`).join("");
       const selection = [D.name, v().label, finNow, ...opts().filter((o) => o.name !== "Finish").map((o) => st.o[o.name])]
         .filter(Boolean).join(" · ");
-      const message = p
-        ? `Hello Radiant Lighting, I'd like to order:\n${selection}\nQuantity: \nPrice shown: ${fmt(p)} each`
-        : `Hello Radiant Lighting, I'd like to inquire about ${selection}. Please share price and availability.`;
+      const message = `Hello Radiant Lighting, I'd like to inquire about ${selection}. Please share price and availability.`;
       const link = "https://wa.me/" + D.wa + "?text=" + encodeURIComponent(message);
-      const action = p ? "Order" : "Inquire";
       $("#waOrder").href = link;
-      $("#waOrder").textContent = action + " on WhatsApp";
       $("#waOrderM").href = link;
-      $("#waOrderM").textContent = action;
-      $("#waOrderM").setAttribute("aria-label", action + " on WhatsApp");
-      $("#mbarSub").textContent = v().label + (p ? " · " + fmt(p) : "");
+      $("#mbarSub").textContent = v().label;
     }
     $("#prod").addEventListener("click", (e) => {
       const t = e.target.closest("button"); if (!t) return;

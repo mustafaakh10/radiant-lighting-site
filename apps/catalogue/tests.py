@@ -78,12 +78,12 @@ class CatalogueTests(TestCase):
     def test_decor_track_finish_and_wattage_options(self):
         response = self.client.get("/products/track-lights/decor-track/")
         self.assertEqual(response.status_code, 200)
-        prices = {variant["label"]: variant["prices"] for variant in response.context["data"]["variants"]}
-        self.assertEqual(prices, {
-            "10W": {"Black": 1500, "White": None},
-            "20W": {"Black": 1800, "White": None},
-            "30W": {"Black": None, "White": None},
-        })
+        variants = response.context["data"]["variants"]
+        self.assertEqual([variant["label"] for variant in variants], ["10W", "20W", "30W"])
+        for variant in variants:
+            self.assertEqual(variant["finishes"], ["Black", "White"])
+            self.assertNotIn("price", variant)
+            self.assertNotIn("prices", variant)
         self.assertContains(response, "Black, White")
 
     def test_decor_track_gallery_is_grouped_by_finish(self):
@@ -100,17 +100,18 @@ class CatalogueTests(TestCase):
         self.assertContains(response, "Visualisation")
         self.assertContains(response, 'data-pic="3" hidden')
 
-    def test_product_page_uses_inquiry_for_an_unpriced_product(self):
-        product = Product.objects.get(slug="opple-35")
-        response = self.client.get(product.get_absolute_url())
-        self.assertContains(response, 'id="price" aria-live="polite" hidden')
-        self.assertContains(response, "Inquire on WhatsApp")
-        self.assertContains(response, 'id="p-spec"')
-        for text in ("Full spec", "Project pricing", "Price on request"):
-            self.assertNotContains(response, text)
-        priced = self.client.get("/products/downlights/mini-cob/")
-        self.assertContains(priced, "Order on WhatsApp")
-        self.assertContains(priced, "PKR 250")
+    def test_public_pages_hide_prices_and_include_product_inquiries(self):
+        for slug in ("opple-35", "mini-cob"):
+            product = Product.objects.get(slug=slug)
+            response = self.client.get(product.get_absolute_url())
+            self.assertContains(response, "Inquire on WhatsApp")
+            self.assertContains(response, 'id="p-spec"')
+            for text in ('id="price"', '"price"', '"offers"', "PKR", "Order on WhatsApp"):
+                self.assertNotContains(response, text)
+        for path in ("/", "/products/?sort=low", "/shop-the-room/"):
+            response = self.client.get(path)
+            for text in ("PKR", "Price on request", "Price: low to high", '"price"'):
+                self.assertNotContains(response, text)
 
     def test_price_label(self):
         self.assertEqual(Product.objects.get(slug="straight-profiles").price_label, "From PKR 830")
@@ -120,7 +121,7 @@ class CatalogueTests(TestCase):
     def test_product_page_seo_and_whatsapp(self):
         r = self.client.get("/products/downlights/linea/")
         self.assertContains(r, '"@type": "Product"')
-        self.assertContains(r, '"lowPrice": 700')
+        self.assertNotContains(r, '"lowPrice"')
         self.assertContains(r, "https://wa.me/923412856432")
         self.assertContains(r, "<title>Linea · Laser Blades · Radiant Lighting</title>", html=False)
 

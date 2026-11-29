@@ -1,7 +1,7 @@
 {% extends "base.html" %}{% load wagtailimages_tags %}
 {% block title %}{{ title }} · Radiant Lighting{% endblock %}
 {% block og_title %}{{ title }} · Radiant Lighting{% endblock %}
-{% block description %}{{ title }} from Radiant Lighting, Multan: {{ count }} ranges of architectural LED lighting with prices, delivered across Pakistan.{% endblock %}
+{% block description %}{{ title }} from Radiant Lighting, Multan: {{ count }} ranges of architectural LED lighting, delivered across Pakistan.{% endblock %}
 {% block content %}
 <section class="wrap cat-head">
   <nav class="crumb" aria-label="Breadcrumb" style="padding-top:0;margin-bottom:12px"><a href="{% url 'home' %}">Home</a><span aria-hidden="true">/</span><a href="{% url 'catalogue:all' %}">Products</a>{% if title != "All products" %}<span aria-hidden="true">/</span><span style="color:var(--ink)">{{ title }}</span>{% endif %}</nav>

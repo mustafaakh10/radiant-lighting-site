@@ -99,20 +99,16 @@
 .sr .qty button{width:36px;height:38px;border:0;background:none;font-size:18px;line-height:1}
 .sr .qty output{min-width:30px;text-align:center;font-variant-numeric:tabular-nums}
 .sr .ctl select{height:40px;border:1px solid var(--line);background:var(--white);padding:0 28px 0 10px;font:inherit;font-size:14px;appearance:none;-webkit-appearance:none;border-radius:0;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(-45deg,transparent 50%,currentColor 50%);background-position:calc(100% - 15px) 17px,calc(100% - 10px) 17px;background-size:5px 5px;background-repeat:no-repeat}
-.sr .sprice{white-space:nowrap}
 .sr .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:2px}
-.sr .sprice{font-size:15px;font-variant-numeric:tabular-nums}
-.sr .sprice small{display:block;color:var(--muted);font-size:12px}
 .sr .rm{white-space:nowrap}
 .sr .rm{border:0;background:none;padding:6px 0;font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 .sr .item.out{opacity:.45}
-.sr .item.out .ctl,.sr .item.out .sprice{display:none}
+.sr .item.out .ctl{display:none}
 .sr .item.out .rm{color:var(--brand);opacity:1}
 .sr .total{padding:18px 20px 20px}
 .sr .total .srow{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
 .sr .total h3{font-weight:500;font-size:17px}
 .sr .total .ssub{font-size:13px;color:var(--muted);margin-top:2px}
-.sr .total .sum{font-size:26px;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
 .sr .total .note{font-size:12.5px;color:var(--muted);margin-top:8px}
 .sr .sbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;margin-top:14px;border:1px solid var(--ink);background:none;font-size:14px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
 .sr .sbtn.wa{background:var(--brand);border-color:var(--brand);color:var(--white)}
