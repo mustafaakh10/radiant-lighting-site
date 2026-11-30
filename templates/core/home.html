@@ -18,6 +18,8 @@
   {% if slides|length > 1 %}<div class="dots" role="group" aria-label="Choose slide">{% for s in slides %}<button data-slide="{{ forloop.counter0 }}" aria-label="Slide {{ forloop.counter }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}"><i></i></button>{% endfor %}</div>{% endif %}
 </section>
 
+{% include "partials/project_partners.html" %}
+
 <section class="wrap sec">
   <div class="intro">
     <div><h1 style="font-size:clamp(30px,3vw,40px);line-height:1.15">{{ site.intro_title }}</h1><p>{{ site.intro_text }}</p><a class="tlink" href="{% url 'catalogue:all' %}">Explore all products</a></div>
