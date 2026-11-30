@@ -1,0 +1,20 @@
+{% load static %}
+<section class="project-partners" aria-labelledby="project-partners-title">
+  <div class="h-wrap">
+    <div class="project-partners__heading">
+      <h2 id="project-partners-title">Architects &amp; developers we work with</h2>
+      <button type="button" class="project-partners__toggle" aria-controls="project-partners-logos" hidden>Pause logos</button>
+    </div>
+    <div class="project-partners__viewport" id="project-partners-logos" role="region" aria-label="Partner logos" tabindex="0">
+      <div class="project-partners__track">
+        <ul class="project-partners__logos">
+          <li><img src="{% static 'img/partners/mirza-architects.webp' %}" alt="Mirza Architects" decoding="async"></li>
+          <li><img src="{% static 'img/partners/au-monogram.webp' %}" alt="AU monogram" decoding="async"></li>
+          <li><img src="{% static 'img/partners/nest-properties.webp' %}" alt="Nest Properties" decoding="async"></li>
+          <li><img src="{% static 'img/partners/property-bank.webp' %}" alt="Property Bank" decoding="async"></li>
+          <li><img src="{% static 'img/partners/vision-developers-and-builders.webp' %}" alt="Vision Developers and Builders" decoding="async"></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

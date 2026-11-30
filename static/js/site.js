@@ -2,6 +2,32 @@
 (function () {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  /* Homepage logo strip */
+  const partners = $(".project-partners");
+  if (partners) {
+    const viewport = $(".project-partners__viewport", partners);
+    const track = $(".project-partners__track", partners);
+    const toggle = $(".project-partners__toggle", partners);
+    const motion = matchMedia("(min-width: 701px) and (prefers-reduced-motion: no-preference)");
+    const copy = track.firstElementChild.cloneNode(true);
+    copy.setAttribute("aria-hidden", "true");
+    track.append(copy);
+
+    function syncPartnerMotion() {
+      const animated = motion.matches;
+      partners.classList.toggle("is-animated", animated);
+      toggle.hidden = !animated;
+      viewport.tabIndex = animated ? -1 : 0;
+      if (animated) viewport.scrollLeft = 0;
+    }
+    toggle.addEventListener("click", () => {
+      const paused = partners.classList.toggle("is-paused");
+      toggle.textContent = paused ? "Resume logos" : "Pause logos";
+    });
+    motion.addEventListener("change", syncPartnerMotion);
+    syncPartnerMotion();
+  }
+
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
