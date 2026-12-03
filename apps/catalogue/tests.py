@@ -175,12 +175,27 @@ class CatalogueTests(TestCase):
         self.assertEqual(Product.objects.get(slug="opple-35").price_label, "Price on request")
         self.assertEqual(Product.objects.get(slug="phoenix").price_label, "PKR 4,699")
 
+    def test_linea_head_counts_have_separate_listings_and_matching_images(self):
+        catalogue = self.client.get("/products/families/laser-blades/")
+        for count, price in ((1, 700), (2, 840), (3, 980), (4, 1400), (5, 985), (10, 1990), (15, 2950)):
+            with self.subTest(count=count):
+                slug = "linea" if count == 3 else f"linea-{count}-dot"
+                product = Product.objects.get(slug=slug)
+                self.assertContains(catalogue, product.name)
+                self.assertEqual(product.variants.get().price, price)
+                self.assertEqual(product.cutout.title if product.cutout else None,
+                                 f"linea-{count}" if count <= 3 else None)
+                page = self.client.get(product.get_absolute_url())
+                self.assertEqual(len(page.context["pics"]), int(count <= 3))
+                self.assertEqual(len(page.context["data"]["variants"]), 1)
+                self.assertContains(page, "Colour temperature")
+
     def test_product_page_seo_and_whatsapp(self):
         r = self.client.get("/products/downlights/linea/")
         self.assertContains(r, '"@type": "Product"')
         self.assertNotContains(r, '"lowPrice"')
         self.assertContains(r, "https://wa.me/923412856432")
-        self.assertContains(r, "<title>Linea · Laser Blades · Radiant Lighting</title>", html=False)
+        self.assertContains(r, "<title>Linea 3-Dot · Laser Blades · Radiant Lighting</title>", html=False)
 
     def test_wrong_category_in_url_is_404(self):
         self.assertEqual(self.client.get("/products/profiles/linea/").status_code, 404)
@@ -188,7 +203,7 @@ class CatalogueTests(TestCase):
     def test_unpublished_hidden(self):
         Product.objects.filter(slug="linea").update(is_published=False)
         self.assertEqual(self.client.get("/products/downlights/linea/").status_code, 404)
-        self.assertNotContains(self.client.get("/products/"), ">Linea<")
+        self.assertNotContains(self.client.get("/products/"), ">Linea 3-Dot<")
 
 
     def test_mini_cob_import_updates_existing_product_and_uses_studio_hero(self):

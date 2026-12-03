@@ -13,6 +13,7 @@ from django.core.files.images import ImageFile
 from django.core.management import call_command
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
+from django.db.models import F
 from django.utils.text import slugify
 from wagtail.images.models import Image
 from wagtail.models import Site
@@ -133,6 +134,61 @@ class Command(BaseCommand):
             if position == 1 and product.cutout and product.cutout.title == "umbra-cob-downlight":
                 Product.objects.filter(pk=product.pk).update(cutout=image)
 
+    def split_linea_products(self):
+        linea = Product.objects.select_for_update().get(slug="linea")
+        variants = {
+            variant.label: variant for variant in linea.variants.select_related("image")
+        }
+        head_counts = (1, 2, 3, 4, 5, 10, 15)
+        labels = ["1 head" if count == 1 else f"{count} heads" for count in head_counts]
+        if set(variants) != set(labels):
+            return
+
+        applications = list(linea.applications.all())
+        finishes = list(linea.finishes.all())
+        temperatures = list(linea.colour_temperatures.all())
+        options = list(linea.options.all())
+        specs = list(linea.specs.all())
+        first_position = linea.sort_order
+        Product.objects.filter(sort_order__gt=first_position).update(sort_order=F("sort_order") + len(labels) - 1)
+
+        for position, (count, label) in enumerate(zip(head_counts, labels), start=first_position):
+            variant = variants[label]
+            dot_label = f"{count}-Dot"
+            square = " in a 2×2 square" if count == 4 else ""
+            product = linea if count == 3 else Product(
+                slug=f"linea-{count}-dot",
+                product_type=linea.product_type,
+                location=linea.location,
+                variant_label=linea.variant_label,
+                warranty=linea.warranty,
+                is_new=linea.is_new,
+                is_published=linea.is_published,
+            )
+            product.name = f"Linea {dot_label}"
+            product.short = f"Recessed laser blade · {variant.details}" if variant.details else "Recessed laser blade"
+            head_description = "one head" if count == 1 else f"{count} heads"
+            product.description = f"Black aluminium recessed laser blade with {head_description}{square}."
+            product.sort_order = position
+            product.cutout = variant.image
+            product.save()
+
+            ProductVariant.objects.filter(pk=variant.pk).update(product=product, is_default=True, sort_order=0)
+            if count == 3:
+                continue
+            product.applications.set(applications)
+            product.finishes.set(finishes)
+            product.colour_temperatures.set(temperatures)
+            product.save()
+            ProductOption.objects.bulk_create([
+                ProductOption(product=product, name=option.name, values=option.values, sort_order=option.sort_order)
+                for option in options if not option.only_for or label in option.only_list()
+            ])
+            ProductSpec.objects.bulk_create([
+                ProductSpec(product=product, label=spec.label, value=spec.value, sort_order=spec.sort_order)
+                for spec in specs
+            ])
+
     def handle(self, *args, reset=False, **opts):
         self.seed_catalogue(reset)
         call_command("import_mini_cob", SEED / "mini-cob-3w", once=not reset, stdout=self.stdout)
@@ -206,6 +262,7 @@ class Command(BaseCommand):
                 ProductSpec.objects.create(product=prod, label=label, value=value, sort_order=si)
             made_n += 1
 
+        self.split_linea_products()
         self.seed_decor_track_images(finishes, reset)
         self.seed_stretch_ceiling_details(reset)
         self.seed_eagle_series_gallery(reset)
