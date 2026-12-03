@@ -153,24 +153,19 @@ class Command(BaseCommand):
                 product.cutout = image
                 product.save(update_fields=["cutout"])
 
-    def seed_phoenix_photos(self, reset):
-        product = Product.objects.get(slug="phoenix")
-        hero_title = "Phoenix — Warm glow close-up"
+    def seed_cylinder_photos(self, slug, photos, reset):
+        hero_title = photos[0][1]
         if not reset and Image.objects.filter(title=hero_title).exists():
             return
-        photos = (
-            ("glow", hero_title, ProductImage.ROOM),
-            ("cutout", "Phoenix — Black cylinder cutout", ProductImage.DETAIL),
-            ("ceiling", "Phoenix — Ceiling installation", ProductImage.ROOM),
-        )
+        product = Product.objects.get(slug=slug)
         for position, (role, title, kind) in enumerate(photos, start=-len(photos)):
-            image = self.image(f"phoenix-{role}", title)
+            image = self.image(f"{slug}-{role}", title)
             if image is None:
-                raise CommandError(f"Missing bundled Phoenix photo: {role}")
+                raise CommandError(f"Missing bundled {slug} photo: {role}")
             ProductImage.objects.get_or_create(
                 product=product, image=image, defaults={"kind": kind, "sort_order": position},
             )
-            if role == "glow":
+            if position == -len(photos):
                 product.cutout = image
                 product.save(update_fields=["cutout"])
 
@@ -323,7 +318,16 @@ class Command(BaseCommand):
         self.seed_decor_track_images(finishes, reset)
         self.seed_stretch_ceiling_details(reset)
         self.seed_eagle_series_gallery(reset)
-        self.seed_phoenix_photos(reset)
+        self.seed_cylinder_photos("phoenix", (
+            ("glow", "Phoenix — Warm glow close-up", ProductImage.ROOM),
+            ("cutout", "Phoenix — Black cylinder cutout", ProductImage.DETAIL),
+            ("ceiling", "Phoenix — Ceiling installation", ProductImage.ROOM),
+        ), reset)
+        self.seed_cylinder_photos("convex", (
+            ("glow", "Convex — Warm glow close-up", ProductImage.ROOM),
+            ("cutout", "Convex — White cylinder cutout", ProductImage.DETAIL),
+            ("corridor", "Convex — Corridor installation", ProductImage.ROOM),
+        ), reset)
         self.seed_solar_street_light_photos(
             "aluminium-body-solar-street-light-500w", "solar-street-light-500w",
             "500W Solar Street Light — Dual product view", "500W Solar Street Light — Daytime installation", reset,

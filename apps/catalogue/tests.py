@@ -230,6 +230,15 @@ class CatalogueTests(TestCase):
         self.assertContains(self.client.get("/products/families/cylinder-lights/"),
                             product.cutout.get_rendition("fill-700x700|format-webp").url)
 
+    def test_convex_uses_full_frame_glow_on_the_card_and_product_page(self):
+        product = Product.objects.get(slug="convex")
+        page = self.client.get(product.get_absolute_url())
+        self.assertEqual(product.cutout.title, "Convex — Warm glow close-up")
+        self.assertEqual([photo["kind"] for photo in page.context["pics"]], ["room", "cut", "room"])
+        self.assertEqual(page.context["pics"][0]["src"], product.cutout.get_rendition("fill-1200x1200|format-webp").url)
+        self.assertContains(self.client.get("/products/families/cylinder-lights/"),
+                            product.cutout.get_rendition("fill-700x700|format-webp").url)
+
     def test_price_label(self):
         self.assertEqual(Product.objects.get(slug="straight-profiles").price_label, "From PKR 830")
         self.assertEqual(Product.objects.get(slug="opple-35").price_label, "Price on request")
