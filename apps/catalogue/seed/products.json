@@ -1464,6 +1464,67 @@
    ]
   },
   {
+   "id": "deep-recessed-black-cob",
+   "cat": "downlights",
+   "sub": "COB Spotlights",
+   "name": "Deep Recessed Black COB",
+   "img": "deep-recessed-black-cob-front",
+   "vlabel": "Wattage",
+   "fin": [
+    "Black"
+   ],
+   "short": "Deep-recessed COB downlight with glossy reflector · 7W / 12W",
+   "desc": "A black COB downlight with a deep-recessed light source, aluminium body, and glossy reflector. Available in 7W and 12W.",
+   "base": [
+    [
+     "Mounting",
+     "Recessed ceiling"
+    ],
+    [
+     "Light source",
+     "COB LED"
+    ],
+    [
+     "Body",
+     "Aluminium"
+    ],
+    [
+     "Reflector",
+     "Glossy"
+    ],
+    [
+     "Available wattages",
+     "7W and 12W"
+    ]
+   ],
+   "v": [
+    [
+     "7W",
+     null,
+     ""
+    ],
+    [
+     "12W",
+     null,
+     ""
+    ]
+   ],
+   "gallery": [
+    [
+     "deep-recessed-black-cob-front",
+     "detail"
+    ],
+    [
+     "deep-recessed-black-cob-side",
+     "detail"
+    ],
+    [
+     "deep-recessed-black-cob-installed",
+     "room"
+    ]
+   ]
+  },
+  {
    "id": "stretch-ceiling",
    "cat": "stretch-ceilings",
    "sub": "Illuminated Stretch Ceiling",

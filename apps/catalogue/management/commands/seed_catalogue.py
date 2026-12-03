@@ -176,6 +176,11 @@ class Command(BaseCommand):
                     product=prod, image=prod.cutout, kind=ProductImage.ROOM,
                     is_visualisation=True, sort_order=0,
                 )
+            for position, (filename, kind) in enumerate(p.get("gallery", [])):
+                image = self.image(filename)
+                if image is None:
+                    raise CommandError(f"Missing bundled gallery image: {filename}")
+                ProductImage.objects.create(product=prod, image=image, kind=kind, sort_order=position)
             prod.applications.set([apps[a] for a in p.get("app", []) if a in apps])
             prod.finishes.set([finishes[f] for f in p.get("fin", []) if f in finishes])
             prod.colour_temperatures.set([ccts[c] for c in p.get("cct", []) if c in ccts])

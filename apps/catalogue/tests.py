@@ -144,6 +144,18 @@ class CatalogueTests(TestCase):
         self.assertEqual([photo["kind"] for photo in response.context["pics"]], ["cut", "room"] + ["cut"] * 3)
         self.assertEqual(product.gallery.last().image.title, "Eagle Series — Rear heat sink")
 
+    def test_deep_recessed_black_cob_uses_studio_hero_and_keeps_all_three_photos(self):
+        product = Product.objects.get(slug="deep-recessed-black-cob")
+        self.assertEqual(product.price_label, "Price on request")
+        self.assertEqual(list(product.variants.values_list("label", flat=True)), ["7W", "12W"])
+        response = self.client.get(product.get_absolute_url())
+        photos = response.context["pics"]
+        self.assertEqual([photo["kind"] for photo in photos], ["cut", "cut", "room"])
+        self.assertEqual(photos[0]["src"], product.cutout.get_rendition("max-1200x1200|format-webp").url)
+        catalogue = self.client.get("/products/families/cob-spotlights/")
+        self.assertContains(catalogue, "Deep Recessed Black COB")
+        self.assertContains(catalogue, product.cutout.get_rendition("max-700x700|format-webp").url)
+
     def test_cylinder_lights_include_phoenix_and_convex(self):
         response = self.client.get("/products/families/cylinder-lights/")
         self.assertContains(response, "Phoenix")
