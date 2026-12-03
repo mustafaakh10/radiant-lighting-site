@@ -61,6 +61,15 @@ class CatalogueTests(TestCase):
                 products = [cell["product"] for cell in response.context["cells"]]
                 self.assertEqual({product.category.slug for product in products}, categories)
                 self.assertEqual(magnetic in products, family == "magnetic-track-lights")
+        for slug, title in (("smd", "SMD"), ("solar-street-lights", "Solar Street Lights")):
+            with self.subTest(family=slug):
+                url = f"/products/families/{slug}/"
+                self.assertContains(catalogue, f'href="{url}"', count=3)
+                self.assertTrue(ProductType.objects.filter(category__slug=slug).exists())
+                response = self.client.get(url)
+                self.assertContains(response, f"<h1>{title}</h1>")
+                self.assertContains(response, "No products are listed in this category yet.")
+                self.assertEqual(response.context["count"], 0)
         self.assertEqual(self.client.get("/products/families/unknown/").status_code, 404)
 
     def test_catalogue_browses_by_family_and_keeps_sorting(self):

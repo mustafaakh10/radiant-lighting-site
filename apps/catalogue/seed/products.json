@@ -63,6 +63,16 @@
    "id": "stretch-ceilings",
    "label": "Stretch Ceilings",
    "subs": ["Illuminated Stretch Ceiling"]
+  },
+  {
+   "id": "smd",
+   "label": "SMD",
+   "subs": ["SMD Downlights"]
+  },
+  {
+   "id": "solar-street-lights",
+   "label": "Solar Street Lights",
+   "subs": ["Solar Street Lights"]
   }
  ],
  "products": [
