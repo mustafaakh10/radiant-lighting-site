@@ -239,6 +239,17 @@ class CatalogueTests(TestCase):
         self.assertContains(self.client.get("/products/families/cylinder-lights/"),
                             product.cutout.get_rendition("fill-700x700|format-webp").url)
 
+    def test_convex_displays_15w_specs_and_keeps_the_retail_variant(self):
+        product = Product.objects.get(slug="convex")
+        product.specs.filter(label="Light output").delete()
+        call_command("seed_catalogue", verbosity=0)
+        self.assertEqual(product.specs.get(label="Light output").value, "1,200 lm")
+        variant = product.variants.get()
+        self.assertEqual((variant.label, variant.price, variant.model_no), ("15W", 2599, "RL-CV15-BK"))
+        page = self.client.get(product.get_absolute_url())
+        for value in ("SMD LED", "1,200 lm", "Ø160 × 27 mm", "55° / 110°", "IP20", "3000K / 4000K / 6500K"):
+            self.assertContains(page, value)
+
     def test_price_label(self):
         self.assertEqual(Product.objects.get(slug="straight-profiles").price_label, "From PKR 830")
         self.assertEqual(Product.objects.get(slug="opple-35").price_label, "Price on request")

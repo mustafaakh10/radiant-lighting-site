@@ -581,11 +581,47 @@
    "cct": [],
    "fin": [],
    "short": "Surface cylinder · 15W",
-   "desc": "A compact surface-mounted cylinder downlight, 15W.",
+   "desc": "A low-profile 15W SMD LED downlight for surface mounting on low ceilings. Its built-in flicker-free driver provides even light for corridors, lobbies and living areas.",
    "base": [
     [
      "Mounting",
      "Surface"
+    ],
+    [
+     "Light source",
+     "SMD LED"
+    ],
+    [
+     "Light output",
+     "1,200 lm"
+    ],
+    [
+     "Dimensions",
+     "Ø160 × 27 mm"
+    ],
+    [
+     "Beam angles",
+     "55° / 110°"
+    ],
+    [
+     "Colour rendering",
+     "CRI >90"
+    ],
+    [
+     "Input voltage",
+     "220–240 V"
+    ],
+    [
+     "IP rating",
+     "IP20"
+    ],
+    [
+     "Series colour temperatures",
+     "3000K / 4000K / 6500K"
+    ],
+    [
+     "Series finishes",
+     "White / Black"
     ]
    ],
    "v": [
