@@ -522,7 +522,7 @@
    ],
    "short": "Surface cylinder · 18W",
    "warranty": "2-year replacement warranty",
-   "desc": "A surface-mounted cylinder downlight in matte black, for ceilings that cannot be cut and spaces that want the fitting on show.",
+   "desc": "Phoenix is a surface-mounted COB downlight with a die-cast aluminium housing, an anti-glare trim and a flicker-free driver. It suits living areas, retail spaces, offices, lobbies, meeting rooms and corridors.",
    "base": [
     [
      "Mounting",
@@ -531,6 +531,90 @@
     [
      "Finish",
      "Black"
+    ],
+    [
+     "Light source",
+     "COB LED"
+    ],
+    [
+     "Housing",
+     "Die-cast aluminium"
+    ],
+    [
+     "Luminous efficacy",
+     "100 lm/W"
+    ],
+    [
+     "Colour rendering",
+     "CRI >80"
+    ],
+    [
+     "Colour consistency",
+     "SDCM <5"
+    ],
+    [
+     "Power factor",
+     ">0.9"
+    ],
+    [
+     "Glare control",
+     "Anti-glare trim · Low UGR"
+    ],
+    [
+     "Driver",
+     "Flicker-free"
+    ],
+    [
+     "Input voltage",
+     "220–240 V"
+    ],
+    [
+     "IP rating",
+     "IP20"
+    ],
+    [
+     "Rated lifetime",
+     "30,000 hours"
+    ],
+    [
+     "Operating temperature",
+     "−20°C to +45°C"
+    ],
+    [
+     "Series colour temperatures",
+     "3000K / 4000K / 6500K"
+    ],
+    [
+     "Series finishes",
+     "Black / White"
+    ],
+    [
+     "Beam angles",
+     "Technical summary: 30° / 45° / 75°. Model table: 40° / 50° / 75°. Confirm before ordering."
+    ],
+    [
+     "STSDLED-R110 · Round",
+     "18W · 1,800 lm · Ø110 × 93 mm"
+    ],
+    [
+     "STSDLED-R130 · Round",
+     "24W · 2,400 lm · Ø130 × 115 mm"
+    ],
+    [
+     "STSDLED-R150 · Round",
+     "36W · 3,600 lm · Ø150 × 125 mm"
+    ],
+    [
+     "STSDLED-S110 · Square",
+     "18W · 1,800 lm · 110 × 110 × 93 mm"
+    ],
+    [
+     "STSDLED-S130 · Square",
+     "24W · 2,400 lm · 130 × 130 × 115 mm"
+    ],
+    [
+     "STSDLED-S150 · Square",
+     "36W · 3,600 lm · 150 × 150 × 125 mm"
     ]
    ],
    "v": [

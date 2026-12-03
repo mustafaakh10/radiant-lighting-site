@@ -207,6 +207,15 @@ class CatalogueTests(TestCase):
         self.assertContains(response, "Phoenix")
         self.assertContains(response, "Convex")
 
+    def test_phoenix_displays_datasheet_specs_and_keeps_its_retail_variant(self):
+        product = Product.objects.get(slug="phoenix")
+        variant = product.variants.get()
+        self.assertEqual((variant.label, variant.price, variant.model_no), ("18W", 4699, "RL-PX18-BK"))
+        page = self.client.get(product.get_absolute_url())
+        for value in ("100 lm/W", "IP20", "30,000 hours", "3000K / 4000K / 6500K",
+                      "STSDLED-R110", "STSDLED-S150", "40° / 50° / 75°"):
+            self.assertContains(page, value)
+
     def test_price_label(self):
         self.assertEqual(Product.objects.get(slug="straight-profiles").price_label, "From PKR 830")
         self.assertEqual(Product.objects.get(slug="opple-35").price_label, "Price on request")

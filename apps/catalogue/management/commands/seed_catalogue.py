@@ -153,6 +153,18 @@ class Command(BaseCommand):
                 product.cutout = image
                 product.save(update_fields=["cutout"])
 
+    def seed_phoenix_specs(self, product, data):
+        original_description = (
+            "A surface-mounted cylinder downlight in matte black, for ceilings that cannot be cut "
+            "and spaces that want the fitting on show."
+        )
+        if product.description == original_description:
+            product.description = data["desc"]
+            product.save(update_fields=["description"])
+
+        for position, (label, value) in enumerate(data["base"]):
+            product.specs.get_or_create(label=label, defaults={"value": value, "sort_order": position})
+
     def split_linea_products(self):
         linea = Product.objects.select_for_update().get(slug="linea")
         variants = {
@@ -240,7 +252,10 @@ class Command(BaseCommand):
 
         made_n = 0
         for i, p in enumerate(data["products"]):
-            if Product.objects.filter(slug=p["id"]).exists():
+            existing_product = Product.objects.filter(slug=p["id"]).first()
+            if existing_product:
+                if p["id"] == "phoenix":
+                    self.seed_phoenix_specs(existing_product, p)
                 continue
             prod = Product(name=p["name"], slug=p["id"], product_type=types[p["sub"]], location=p.get("loc") or "indoor",
                            short=p["short"], description=p["desc"], variant_label=p["vlabel"], warranty=p.get("warranty", ""),
