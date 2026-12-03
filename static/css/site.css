@@ -148,6 +148,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .card{display:flex;flex-direction:column;gap:10px;background:var(--white)}
 .card .ph{position:relative;aspect-ratio:1/1;background:radial-gradient(ellipse 70% 70% at 50% 42%,#F4F4F3,#E2E2E1 80%);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .card .ph img{width:68%;height:68%;object-fit:contain;mix-blend-mode:multiply;transition:transform .5s ease}
+/* Trace the bundled Eagle studio shot so its backdrop blends into the shared card. */
+.card .ph .eagle-studio{
+  clip-path:polygon(
+    10% 37%,12% 30%,16% 23%,21% 18%,27% 13%,33% 10%,39% 8%,44% 8%,49% 10%,
+    50% 7%,51% 4.5%,60% 8%,64% 10%,66% 8.3%,81% 8.5%,83% 9.5%,89% 15%,90% 17%,
+    89% 19%,85% 19.4%,88% 25%,90% 32%,90% 42%,89% 49%,87% 57%,84% 65%,80% 72%,
+    75% 79%,68% 85%,61% 89%,54% 91%,46% 92%,40% 91%,40% 94%,39% 96%,33% 95%,
+    29% 94%,27.5% 92%,24.5% 81%,21% 72%,18% 71%,15% 66%,14% 62%,11% 57%,
+    11% 55%,12.5% 54%,10.5% 49%,9.5% 44%
+  );
+}
 .card:hover .ph img{transform:scale(1.05)}
 .card .ph .room{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .4s ease}
 .card:hover .ph .room.has-photo{opacity:1}

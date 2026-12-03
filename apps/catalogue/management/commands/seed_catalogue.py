@@ -128,8 +128,10 @@ class Command(BaseCommand):
             ProductImage.objects.update_or_create(product=product, image=image, defaults={
                 "kind": ProductImage.DETAIL,
                 "is_visualisation": True,
-                "sort_order": position,
+                "sort_order": -1 if position == 1 else position,
             })
+            if position == 1 and product.cutout and product.cutout.title == "umbra-cob-downlight":
+                Product.objects.filter(pk=product.pk).update(cutout=image)
 
     def handle(self, *args, reset=False, **opts):
         self.seed_catalogue(reset)

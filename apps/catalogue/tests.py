@@ -131,7 +131,7 @@ class CatalogueTests(TestCase):
         self.assertEqual([item["label"] for item in response.context["data"]["variants"]],
                          ["Warm White", "Natural White", "Cool White"])
 
-    def test_eagle_series_cob_downlight_has_two_wattages_and_installed_hero(self):
+    def test_eagle_series_cob_downlight_has_two_wattages_and_studio_hero(self):
         product = Product.objects.get(slug="eagle-series")
         self.assertEqual(product.name, "Eagle Series COB Downlight")
         self.assertEqual(product.product_type.slug, "cob-spotlights")
@@ -140,7 +140,8 @@ class CatalogueTests(TestCase):
         self.assertContains(response, "Aluminium")
         self.assertContains(response, "Inquire on WhatsApp")
         self.assertEqual([variant["label"] for variant in response.context["data"]["variants"]], ["7W", "12W"])
-        self.assertEqual([photo["kind"] for photo in response.context["pics"]], ["room"] + ["cut"] * 4)
+        self.assertEqual(product.cutout.title, "Eagle Series — Three-quarter studio view")
+        self.assertEqual([photo["kind"] for photo in response.context["pics"]], ["cut", "room"] + ["cut"] * 3)
         self.assertEqual(product.gallery.last().image.title, "Eagle Series — Rear heat sink")
 
     def test_cylinder_lights_include_phoenix_and_convex(self):
@@ -169,7 +170,7 @@ class CatalogueTests(TestCase):
         self.assertNotContains(self.client.get("/products/"), ">Linea<")
 
 
-    def test_mini_cob_import_updates_existing_product_and_uses_installed_hero(self):
+    def test_mini_cob_import_updates_existing_product_and_uses_studio_hero(self):
         product = Product.objects.get(slug="mini-cob")
         product.cutout = Image.objects.get(title="mini-cob")
         product.name = "Mini COB 1″"
@@ -202,22 +203,24 @@ class CatalogueTests(TestCase):
             self.assertEqual(Product.objects.get(pk=unrelated.pk).updated_at, unrelated.updated_at)
             self.assertTrue(Image.objects.filter(pk=legacy_image_id).exists())
             self.assertEqual(list(product.gallery.values_list("is_visualisation", flat=True)), [
-                True, False, False, False, True,
+                False, True, False, False, True,
             ])
 
             page = self.client.get(product.get_absolute_url())
             self.assertNotContains(page, "Visualisation")
             self.assertEqual(len(page.context["pics"]), 5)
-            self.assertEqual(page.context["pics"][0]["kind"], "room")
+            self.assertEqual(product.cutout.title, "Mini COB 3W — Front studio view")
+            self.assertEqual([photo["kind"] for photo in page.context["pics"]], ["cut", "room", "cut", "cut", "room"])
             self.assertEqual(
                 page.context["pics"][0]["src"],
-                product.cutout.get_rendition("fill-1200x1200|format-webp").url,
+                product.cutout.get_rendition("max-1200x1200|format-webp").url,
             )
             technical = product.gallery.get(sort_order=3).image.get_rendition("max-1200x1200|format-webp")
             self.assertEqual(page.context["pics"][3]["src"], technical.url)
             self.assertEqual(technical.width, 2 * technical.height)
-            card = self.client.get("/products/downlights/")
-            self.assertContains(card, 'class="room-img primary-room"')
+            card = self.client.get("/products/families/cob-spotlights/")
+            self.assertContains(card, product.cutout.get_rendition("max-700x700|format-webp").url)
+            self.assertNotContains(card, 'class="room-img primary-room"')
             self.assertNotContains(card, "Visualisation")
 
             product.short = "Edited in Wagtail"
