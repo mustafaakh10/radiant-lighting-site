@@ -153,6 +153,27 @@ class Command(BaseCommand):
                 product.cutout = image
                 product.save(update_fields=["cutout"])
 
+    def seed_phoenix_photos(self, reset):
+        product = Product.objects.get(slug="phoenix")
+        hero_title = "Phoenix — Black cylinder cutout"
+        if not reset and Image.objects.filter(title=hero_title).exists():
+            return
+        photos = (
+            ("cutout", hero_title, ProductImage.DETAIL),
+            ("glow", "Phoenix — Warm glow close-up", ProductImage.ROOM),
+            ("ceiling", "Phoenix — Ceiling installation", ProductImage.ROOM),
+        )
+        for position, (role, title, kind) in enumerate(photos, start=-len(photos)):
+            image = self.image(f"phoenix-{role}", title)
+            if image is None:
+                raise CommandError(f"Missing bundled Phoenix photo: {role}")
+            ProductImage.objects.get_or_create(
+                product=product, image=image, defaults={"kind": kind, "sort_order": position},
+            )
+            if role == "cutout":
+                product.cutout = image
+                product.save(update_fields=["cutout"])
+
     def seed_phoenix_specs(self, product, data):
         original_description = (
             "A surface-mounted cylinder downlight in matte black, for ceilings that cannot be cut "
@@ -302,6 +323,7 @@ class Command(BaseCommand):
         self.seed_decor_track_images(finishes, reset)
         self.seed_stretch_ceiling_details(reset)
         self.seed_eagle_series_gallery(reset)
+        self.seed_phoenix_photos(reset)
         self.seed_solar_street_light_photos(
             "aluminium-body-solar-street-light-500w", "solar-street-light-500w",
             "500W Solar Street Light — Dual product view", "500W Solar Street Light — Daytime installation", reset,
