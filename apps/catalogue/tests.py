@@ -90,7 +90,13 @@ class CatalogueTests(TestCase):
         self.assertEqual(product.location, Product.OUTDOOR)
         self.assertEqual(product.price_label, "Price on request")
         page = self.client.get(product.get_absolute_url())
-        for value in ("Sanan", "Sinowatt", "Jinko", "12–15 hours", "Constant lighting", "Photo coming soon"):
+        self.assertEqual(product.cutout.title, "500W Solar Street Light — Dual product view")
+        photos = page.context["pics"]
+        self.assertEqual([photo["kind"] for photo in photos], ["cut", "room"])
+        self.assertEqual(photos[0]["src"], product.cutout.get_rendition("max-1200x1200|format-webp").url)
+        catalogue = self.client.get("/products/families/solar-street-lights/")
+        self.assertContains(catalogue, product.cutout.get_rendition("max-700x700|format-webp").url)
+        for value in ("Sanan", "Sinowatt", "Jinko", "12–15 hours", "Constant lighting"):
             self.assertContains(page, value)
 
     def test_rayzen_products_stay_available_outside_the_laser_blades_family(self):
