@@ -169,11 +169,15 @@ class Command(BaseCommand):
                 product.cutout = image
                 product.save(update_fields=["cutout"])
 
-    def seed_phoenix_specs(self, product, data):
-        original_description = (
-            "A surface-mounted cylinder downlight in matte black, for ceilings that cannot be cut "
-            "and spaces that want the fitting on show."
-        )
+    def seed_cylinder_specs(self, product, data):
+        original_descriptions = {
+            "phoenix": (
+                "A surface-mounted cylinder downlight in matte black, for ceilings that cannot be cut "
+                "and spaces that want the fitting on show."
+            ),
+            "convex": "A compact surface-mounted cylinder downlight, 15W.",
+        }
+        original_description = original_descriptions[product.slug]
         if product.description == original_description:
             product.description = data["desc"]
             product.save(update_fields=["description"])
@@ -272,8 +276,8 @@ class Command(BaseCommand):
         for i, p in enumerate(data["products"]):
             existing_product = Product.objects.filter(slug=p["id"]).first()
             if existing_product:
-                if p["id"] == "phoenix":
-                    self.seed_phoenix_specs(existing_product, p)
+                if p["id"] in {"phoenix", "convex"}:
+                    self.seed_cylinder_specs(existing_product, p)
                 continue
             prod = Product(name=p["name"], slug=p["id"], product_type=types[p["sub"]], location=p.get("loc") or "indoor",
                            short=p["short"], description=p["desc"], variant_label=p["vlabel"], warranty=p.get("warranty", ""),
