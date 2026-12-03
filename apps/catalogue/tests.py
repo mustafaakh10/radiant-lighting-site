@@ -82,7 +82,11 @@ class CatalogueTests(TestCase):
         self.assertEqual(product.location, Product.OUTDOOR)
         self.assertEqual(product.price_label, "Price on request")
         page = self.client.get(product.get_absolute_url())
-        for value in ("160 lm/W", "105 W", "12–14 hours", "2-year warranty", "Photo coming soon"):
+        self.assertEqual(product.cutout.title, "300W Solar Split Panel Street Light — Product view")
+        self.assertEqual([photo["kind"] for photo in page.context["pics"]], ["cut", "room"])
+        self.assertEqual(page.context["pics"][0]["src"], product.cutout.get_rendition("max-1200x1200|format-webp").url)
+        self.assertContains(response, product.cutout.get_rendition("max-700x700|format-webp").url)
+        for value in ("160 lm/W", "105 W", "12–14 hours", "2-year warranty"):
             self.assertContains(page, value)
 
     def test_500w_solar_street_light_shows_its_own_specifications(self):
