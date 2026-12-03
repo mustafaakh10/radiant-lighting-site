@@ -221,14 +221,14 @@ class CatalogueTests(TestCase):
         for value in ("STSDLED-R110", "STSDLED-S150", "40° / 50° / 75°"):
             self.assertNotContains(page, value)
 
-    def test_phoenix_uses_the_transparent_hero_and_two_installation_views(self):
+    def test_phoenix_uses_the_warm_glow_hero_and_keeps_the_gallery(self):
         product = Product.objects.get(slug="phoenix")
         page = self.client.get(product.get_absolute_url())
-        self.assertEqual(product.cutout.title, "Phoenix — Black cylinder cutout")
-        self.assertEqual([photo["kind"] for photo in page.context["pics"]], ["cut", "room", "room"])
-        self.assertEqual(page.context["pics"][0]["src"], product.cutout.get_rendition("max-1200x1200|format-webp").url)
+        self.assertEqual(product.cutout.title, "Phoenix — Warm glow close-up")
+        self.assertEqual([photo["kind"] for photo in page.context["pics"]], ["room", "cut", "room"])
+        self.assertEqual(page.context["pics"][0]["src"], product.cutout.get_rendition("fill-1200x1200|format-webp").url)
         self.assertContains(self.client.get("/products/families/cylinder-lights/"),
-                            product.cutout.get_rendition("max-700x700|format-webp").url)
+                            product.cutout.get_rendition("fill-700x700|format-webp").url)
 
     def test_price_label(self):
         self.assertEqual(Product.objects.get(slug="straight-profiles").price_label, "From PKR 830")
