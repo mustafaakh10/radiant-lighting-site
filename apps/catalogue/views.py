@@ -143,28 +143,26 @@ def product(request, category, slug):
     swatches = {f.name: f.swatch for f in Finish.objects.all()}
 
     gallery = list(p.gallery.select_related("image", "finish"))
-    installed_primary = bool(
-        gallery and gallery[0].kind == "room" and gallery[0].image_id == p.cutout_id
-    )
+    gallery_primary = bool(gallery and gallery[0].image_id == p.cutout_id)
     gallery_pics = []
     for photo in gallery:
-        fit = "max" if installed_primary and photo.kind == "detail" else "fill"
-        size = 1200 if installed_primary else 1600
+        fit = "max" if gallery_primary and photo.kind == "detail" else "fill"
+        size = 1200 if gallery_primary else 1600
         gallery_pics.append({
             "kind": photo.kind if fit == "fill" else "cut",
             "src": _img(photo.image, f"{fit}-{size}x{size}|format-webp"),
             "thumb": _img(photo.image, f"{fit}-200x200|format-webp"),
             "finish": photo.finish.name if photo.finish else "",
         })
-    pics = gallery_pics if installed_primary else []
-    if p.cutout and not installed_primary:
+    pics = gallery_pics if gallery_primary else []
+    if p.cutout and not gallery_primary:
         pics.append({"kind": "cut", "src": _img(p.cutout, "max-1200x1200|format-webp"), "thumb": _img(p.cutout, "max-200x200|format-webp")})
     for v in p.variants.all():
         if v.image and v.image_id != p.cutout_id:
             src = _img(v.image, "max-1200x1200|format-webp")
             if all(x["src"] != src for x in pics):
                 pics.append({"kind": "cut", "src": src, "thumb": _img(v.image, "max-200x200|format-webp"), "variant": v.label})
-    if not installed_primary:
+    if not gallery_primary:
         pics.extend(gallery_pics)
 
     first = variants[default or 0] if variants else None

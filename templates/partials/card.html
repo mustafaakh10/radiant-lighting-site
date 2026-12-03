@@ -3,7 +3,13 @@
     {% if room and room.kind == "room" and room.image_id == p.cutout_id %}
       {% image room.image fill-700x700 format-webp class="room-img primary-room" alt=p.name loading="lazy" %}
     {% else %}
-      {% if p.cutout %}{% image p.cutout max-700x700 format-webp alt=p.name loading="lazy" %}{% else %}<span class="none">Photo coming soon</span>{% endif %}
+      {% if p.cutout %}
+        {% if p.cutout.title == "Eagle Series — Three-quarter studio view" %}
+          {% image p.cutout max-700x700 format-webp class="eagle-studio" alt=p.name loading="lazy" %}
+        {% else %}
+          {% image p.cutout max-700x700 format-webp alt=p.name loading="lazy" %}
+        {% endif %}
+      {% else %}<span class="none">Photo coming soon</span>{% endif %}
       {% if room and room.kind == "room" %}{% image room.image fill-700x700 format-webp class="room-img" alt="" loading="lazy" %}{% endif %}
     {% endif %}
   {% endwith %}</div>

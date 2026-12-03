@@ -106,7 +106,7 @@ class Command(BaseCommand):
                 image.save()
             gallery.append((position, image, title, visualisation))
 
-        product.cutout = gallery[0][1]
+        product.cutout = gallery[1][1]
         product.save()
         black = Finish.objects.get_or_create(name="Black", defaults={"swatch": "#1E1E1D"})[0]
         product.finishes.set([black])
@@ -141,7 +141,8 @@ class Command(BaseCommand):
             entry.image = image
             entry.kind = kind
             entry.is_visualisation = visualisation
-            entry.sort_order = position
+            # Put the front studio view first and keep the installed shot in the gallery.
+            entry.sort_order = {0: 1, 1: 0}.get(position, position)
             entry.save()
         managed_titles = [f"Mini COB 3W — {label}" for _, label, _ in PHOTOS]
         other_photos = product.gallery.exclude(image__title__in=managed_titles)
