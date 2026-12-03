@@ -1595,6 +1595,62 @@
    ]
   },
   {
+   "id": "solar-split-panel-street-light-300w",
+   "cat": "solar-street-lights",
+   "sub": "Solar Street Lights",
+   "name": "300W Solar Split Panel Street Light",
+   "loc": "outdoor",
+   "vlabel": "Wattage",
+   "short": "300W solar street light · Separate panel · IP65",
+   "desc": "An aluminium solar street light with a separate monocrystalline panel, designed for installation at 7–9 m. The specification lists 6–7 hours of solar charging and 12–14 hours of lighting.",
+   "warranty": "2-year warranty",
+   "base": [
+    [
+     "LED chip",
+     "Cree"
+    ],
+    [
+     "Luminous efficacy",
+     "160 lm/W"
+    ],
+    [
+     "Battery",
+     "LiFePO4 · 70 Ah / 3.2 V"
+    ],
+    [
+     "Solar panel",
+     "5 V · 105 W · Monocrystalline"
+    ],
+    [
+     "Installation height",
+     "7–9 m"
+    ],
+    [
+     "IP rating",
+     "IP65"
+    ],
+    [
+     "Solar charging time",
+     "6–7 hours"
+    ],
+    [
+     "Lighting time",
+     "12–14 hours"
+    ],
+    [
+     "Material",
+     "Aluminium"
+    ]
+   ],
+   "v": [
+    [
+     "300W",
+     null,
+     ""
+    ]
+   ]
+  },
+  {
    "id": "stretch-ceiling",
    "cat": "stretch-ceilings",
    "sub": "Illuminated Stretch Ceiling",

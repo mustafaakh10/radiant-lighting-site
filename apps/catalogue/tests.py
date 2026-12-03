@@ -61,16 +61,28 @@ class CatalogueTests(TestCase):
                 products = [cell["product"] for cell in response.context["cells"]]
                 self.assertEqual({product.category.slug for product in products}, categories)
                 self.assertEqual(magnetic in products, family == "magnetic-track-lights")
-        for slug, title in (("smd", "SMD"), ("solar-street-lights", "Solar Street Lights")):
-            with self.subTest(family=slug):
-                url = f"/products/families/{slug}/"
-                self.assertContains(catalogue, f'href="{url}"', count=3)
-                self.assertTrue(ProductType.objects.filter(category__slug=slug).exists())
-                response = self.client.get(url)
-                self.assertContains(response, f"<h1>{title}</h1>")
-                self.assertContains(response, "No products are listed in this category yet.")
-                self.assertEqual(response.context["count"], 0)
+        smd_url = "/products/families/smd/"
+        self.assertContains(catalogue, f'href="{smd_url}"', count=3)
+        self.assertTrue(ProductType.objects.filter(category__slug="smd").exists())
+        response = self.client.get(smd_url)
+        self.assertContains(response, "<h1>SMD</h1>")
+        self.assertContains(response, "No products are listed in this category yet.")
+        self.assertEqual(response.context["count"], 0)
         self.assertEqual(self.client.get("/products/families/unknown/").status_code, 404)
+
+    def test_solar_street_lights_show_the_split_panel_product(self):
+        catalogue = self.client.get("/products/")
+        url = "/products/families/solar-street-lights/"
+        self.assertContains(catalogue, f'href="{url}"', count=3)
+        response = self.client.get(url)
+        self.assertEqual(response.context["count"], 1)
+        self.assertContains(response, "300W Solar Split Panel Street Light")
+        product = response.context["cells"][0]["product"]
+        self.assertEqual(product.location, Product.OUTDOOR)
+        self.assertEqual(product.price_label, "Price on request")
+        page = self.client.get(product.get_absolute_url())
+        for value in ("160 lm/W", "105 W", "12–14 hours", "2-year warranty", "Photo coming soon"):
+            self.assertContains(page, value)
 
     def test_catalogue_browses_by_family_and_keeps_sorting(self):
         catalogue = self.client.get("/products/")
