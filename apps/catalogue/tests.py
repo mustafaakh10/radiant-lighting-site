@@ -209,6 +209,9 @@ class CatalogueTests(TestCase):
 
     def test_phoenix_displays_datasheet_specs_and_keeps_its_retail_variant(self):
         product = Product.objects.get(slug="phoenix")
+        product.specs.filter(label="Luminous efficacy").delete()
+        call_command("seed_catalogue", verbosity=0)
+        self.assertEqual(product.specs.get(label="Luminous efficacy").value, "100 lm/W")
         variant = product.variants.get()
         self.assertEqual((variant.label, variant.price, variant.model_no), ("18W", 4699, "RL-PX18-BK"))
         page = self.client.get(product.get_absolute_url())

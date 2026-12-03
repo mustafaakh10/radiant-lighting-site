@@ -163,7 +163,9 @@ class Command(BaseCommand):
             product.save(update_fields=["description"])
 
         for position, (label, value) in enumerate(data["base"]):
-            product.specs.get_or_create(label=label, defaults={"value": value, "sort_order": position})
+            ProductSpec.objects.get_or_create(
+                product=product, label=label, defaults={"value": value, "sort_order": position},
+            )
 
     def split_linea_products(self):
         linea = Product.objects.select_for_update().get(slug="linea")
