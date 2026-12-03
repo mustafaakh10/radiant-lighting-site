@@ -1525,6 +1525,66 @@
    ]
   },
   {
+   "id": "mini-cob-black-1w",
+   "cat": "downlights",
+   "sub": "COB Spotlights",
+   "name": "Mini COB Black 1W",
+   "img": "mini-cob-black-1w-front",
+   "vlabel": "Size",
+   "fin": [
+    "Black"
+   ],
+   "short": "1W miniature recessed COB spotlight · 0.5-inch · Warm",
+   "desc": "A black 0.5-inch recessed Mini COB spotlight with an aluminium body. It uses 1W and gives a warm light.",
+   "base": [
+    [
+     "Power",
+     "1W"
+    ],
+    [
+     "Size",
+     "0.5-inch"
+    ],
+    [
+     "Body",
+     "Aluminium"
+    ],
+    [
+     "Light source",
+     "COB LED"
+    ],
+    [
+     "Light colour",
+     "Warm"
+    ],
+    [
+     "Mounting",
+     "Recessed"
+    ]
+   ],
+   "v": [
+    [
+     "0.5-inch",
+     null,
+     "1W · Warm"
+    ]
+   ],
+   "gallery": [
+    [
+     "mini-cob-black-1w-front",
+     "detail"
+    ],
+    [
+     "mini-cob-black-1w-side",
+     "detail"
+    ],
+    [
+     "mini-cob-black-1w-installed",
+     "room"
+    ]
+   ]
+  },
+  {
    "id": "stretch-ceiling",
    "cat": "stretch-ceilings",
    "sub": "Illuminated Stretch Ceiling",
