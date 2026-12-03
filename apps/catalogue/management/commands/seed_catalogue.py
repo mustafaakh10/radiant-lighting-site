@@ -155,12 +155,12 @@ class Command(BaseCommand):
 
     def seed_phoenix_photos(self, reset):
         product = Product.objects.get(slug="phoenix")
-        hero_title = "Phoenix — Black cylinder cutout"
+        hero_title = "Phoenix — Warm glow close-up"
         if not reset and Image.objects.filter(title=hero_title).exists():
             return
         photos = (
-            ("cutout", hero_title, ProductImage.DETAIL),
-            ("glow", "Phoenix — Warm glow close-up", ProductImage.ROOM),
+            ("glow", hero_title, ProductImage.ROOM),
+            ("cutout", "Phoenix — Black cylinder cutout", ProductImage.DETAIL),
             ("ceiling", "Phoenix — Ceiling installation", ProductImage.ROOM),
         )
         for position, (role, title, kind) in enumerate(photos, start=-len(photos)):
@@ -170,7 +170,7 @@ class Command(BaseCommand):
             ProductImage.objects.get_or_create(
                 product=product, image=image, defaults={"kind": kind, "sort_order": position},
             )
-            if role == "cutout":
+            if role == "glow":
                 product.cutout = image
                 product.save(update_fields=["cutout"])
 
