@@ -4,7 +4,7 @@
       {% image room.image fill-700x700 format-webp class="room-img primary-room" alt=p.name loading="lazy" %}
     {% else %}
       {% if p.cutout %}
-        {% if p.cutout.title == "Eagle Series — Three-quarter studio view" %}
+        {% if p.slug == "eagle-series" and "eagle-series-three-quarter" in p.cutout.file.name %}
           {% image p.cutout max-700x700 format-webp class="eagle-studio" alt=p.name loading="lazy" %}
         {% else %}
           {% image p.cutout max-700x700 format-webp alt=p.name loading="lazy" %}
