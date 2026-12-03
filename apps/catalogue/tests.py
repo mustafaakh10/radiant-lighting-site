@@ -39,7 +39,7 @@ class CatalogueTests(TestCase):
             category=track_type.category, name="Magnetic Track Spotlights", slug="magnetic-track-spotlights",
         )
         magnetic_url = "/products/families/magnetic-track-lights/"
-        self.assertContains(self.client.get(magnetic_url), "No products are listed in this category yet.")
+        self.assertEqual(self.client.get(magnetic_url).context["count"], 14)
         magnetic = Product.objects.create(
             name="Magnetic Spotlight", product_type=magnetic_type, short="Magnetic track fixture.",
         )
@@ -47,7 +47,7 @@ class CatalogueTests(TestCase):
             "cob-spotlights": {"downlights"},
             "cylinder-lights": {"downlights"},
             "track-lights": {"track-lights"},
-            "magnetic-track-lights": {"track-lights"},
+            "magnetic-track-lights": {"track-lights", "magnetic-track-lights"},
             "strip-profile-lights": {"strip-rope", "profiles"},
             "laser-blades": {"downlights"},
             "stretch-ceilings": {"stretch-ceilings"},
@@ -121,6 +121,14 @@ class CatalogueTests(TestCase):
         for slug, name in (("rayzen-linear", "Rayzen Linear"), ("rayzen-square", "Rayzen Square")):
             self.assertNotContains(family, name)
             self.assertContains(self.client.get(f"/products/downlights/{slug}/"), name)
+
+    def test_magnetic_track_products_have_no_prices_or_images(self):
+        products = Product.objects.filter(product_type__category__slug="magnetic-track-lights")
+        self.assertEqual(products.count(), 14)
+        self.assertFalse(products.filter(variants__price__isnull=False).exists())
+        self.assertFalse(products.filter(cutout__isnull=False).exists())
+        for product in products.filter(product_type__slug="magnetic-fixtures"):
+            self.assertEqual(product.options.get(name="Colour temperature").value_list(), ["3000K", "4000K"])
 
     def test_catalogue_browses_by_family_and_keeps_sorting(self):
         catalogue = self.client.get("/products/")

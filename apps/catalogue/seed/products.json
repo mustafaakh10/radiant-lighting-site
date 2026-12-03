@@ -71,6 +71,11 @@
    "subs": ["SMD Downlights"]
   },
   {
+   "id": "magnetic-track-lights",
+   "label": "Magnetic Track Lights",
+   "subs": ["Magnetic Fixtures", "Magnetic Drivers", "Magnetic Track Accessories"]
+  },
+  {
    "id": "solar-street-lights",
    "label": "Solar Street Lights",
    "subs": ["Solar Street Lights"]
@@ -2050,6 +2055,422 @@
    "v": [
     [
      "400W",
+     null,
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "magnetic-track-light-12w",
+   "cat": "magnetic-track-lights",
+   "sub": "Magnetic Fixtures",
+   "name": "Magnetic LED Track Light 12W",
+   "vlabel": "Wattage",
+   "short": "12W · 3000K / 4000K",
+   "desc": "A 12W led track light for magnetic track systems, available in 3000K and 4000K.",
+   "base": [
+    [
+     "Colour temperature",
+     "3000K / 4000K"
+    ]
+   ],
+   "v": [
+    [
+     "12W",
+     null,
+     ""
+    ]
+   ],
+   "cct": [
+    "warm",
+    "neutral"
+   ],
+   "opts": [
+    [
+     "Colour temperature",
+     [
+      "3000K",
+      "4000K"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "magnetic-foldable-head-linear-6w",
+   "cat": "magnetic-track-lights",
+   "sub": "Magnetic Fixtures",
+   "name": "Magnetic LED Foldable Head Linear 6W",
+   "vlabel": "Wattage",
+   "short": "6W · 3000K / 4000K",
+   "desc": "A 6W led foldable head linear for magnetic track systems, available in 3000K and 4000K.",
+   "base": [
+    [
+     "Colour temperature",
+     "3000K / 4000K"
+    ]
+   ],
+   "v": [
+    [
+     "6W",
+     null,
+     ""
+    ]
+   ],
+   "cct": [
+    "warm",
+    "neutral"
+   ],
+   "opts": [
+    [
+     "Colour temperature",
+     [
+      "3000K",
+      "4000K"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "magnetic-foldable-head-linear-12w",
+   "cat": "magnetic-track-lights",
+   "sub": "Magnetic Fixtures",
+   "name": "Magnetic LED Foldable Head Linear 12W",
+   "vlabel": "Wattage",
+   "short": "12W · 3000K / 4000K",
+   "desc": "A 12W led foldable head linear for magnetic track systems, available in 3000K and 4000K.",
+   "base": [
+    [
+     "Colour temperature",
+     "3000K / 4000K"
+    ],
+    [
+     "Availability",
+     "In stock"
+    ]
+   ],
+   "v": [
+    [
+     "12W",
+     null,
+     ""
+    ]
+   ],
+   "cct": [
+    "warm",
+    "neutral"
+   ],
+   "opts": [
+    [
+     "Colour temperature",
+     [
+      "3000K",
+      "4000K"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "magnetic-head-linear-18w",
+   "cat": "magnetic-track-lights",
+   "sub": "Magnetic Fixtures",
+   "name": "Magnetic LED Head Linear 18W",
+   "vlabel": "Wattage",
+   "short": "18W · 3000K / 4000K",
+   "desc": "A 18W led head linear for magnetic track systems, available in 3000K and 4000K.",
+   "base": [
+    [
+     "Colour temperature",
+     "3000K / 4000K"
+    ],
+    [
+     "Availability",
+     "In stock"
+    ]
+   ],
+   "v": [
+    [
+     "18W",
+     null,
+     ""
+    ]
+   ],
+   "cct": [
+    "warm",
+    "neutral"
+   ],
+   "opts": [
+    [
+     "Colour temperature",
+     [
+      "3000K",
+      "4000K"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "magnetic-head-linear-12w",
+   "cat": "magnetic-track-lights",
+   "sub": "Magnetic Fixtures",
+   "name": "Magnetic LED Head Linear 12W",
+   "vlabel": "Wattage",
+   "short": "12W · 3000K / 4000K",
+   "desc": "A 12W led head linear for magnetic track systems, available in 3000K and 4000K.",
+   "base": [
+    [
+     "Colour temperature",
+     "3000K / 4000K"
+    ],
+    [
+     "Availability",
+     "In stock"
+    ]
+   ],
+   "v": [
+    [
+     "12W",
+     null,
+     ""
+    ]
+   ],
+   "cct": [
+    "warm",
+    "neutral"
+   ],
+   "opts": [
+    [
+     "Colour temperature",
+     [
+      "3000K",
+      "4000K"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "magnetic-linear-12w",
+   "cat": "magnetic-track-lights",
+   "sub": "Magnetic Fixtures",
+   "name": "Magnetic LED Linear 12W",
+   "vlabel": "Wattage",
+   "short": "12W · 3000K / 4000K",
+   "desc": "A 12W led linear for magnetic track systems, available in 3000K and 4000K.",
+   "base": [
+    [
+     "Colour temperature",
+     "3000K / 4000K"
+    ],
+    [
+     "Availability",
+     "In stock"
+    ]
+   ],
+   "v": [
+    [
+     "12W",
+     null,
+     ""
+    ]
+   ],
+   "cct": [
+    "warm",
+    "neutral"
+   ],
+   "opts": [
+    [
+     "Colour temperature",
+     [
+      "3000K",
+      "4000K"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "magnetic-linear-24w",
+   "cat": "magnetic-track-lights",
+   "sub": "Magnetic Fixtures",
+   "name": "Magnetic LED Linear 24W",
+   "vlabel": "Wattage",
+   "short": "24W · 3000K / 4000K",
+   "desc": "A 24W led linear for magnetic track systems, available in 3000K and 4000K.",
+   "base": [
+    [
+     "Colour temperature",
+     "3000K / 4000K"
+    ],
+    [
+     "Availability",
+     "In stock"
+    ]
+   ],
+   "v": [
+    [
+     "24W",
+     null,
+     ""
+    ]
+   ],
+   "cct": [
+    "warm",
+    "neutral"
+   ],
+   "opts": [
+    [
+     "Colour temperature",
+     [
+      "3000K",
+      "4000K"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "magnetic-light-driver-100w",
+   "cat": "magnetic-track-lights",
+   "sub": "Magnetic Drivers",
+   "name": "Magnetic Light Driver 100W",
+   "vlabel": "Wattage",
+   "short": "100W driver for magnetic lighting",
+   "desc": "A 100W driver for magnetic track lighting systems.",
+   "base": [
+    [
+     "Availability",
+     "In stock"
+    ]
+   ],
+   "v": [
+    [
+     "100W",
+     null,
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "magnetic-light-driver-200w",
+   "cat": "magnetic-track-lights",
+   "sub": "Magnetic Drivers",
+   "name": "Magnetic Light Driver 200W",
+   "vlabel": "Wattage",
+   "short": "200W driver for magnetic lighting",
+   "desc": "A 200W driver for magnetic track lighting systems.",
+   "base": [
+    [
+     "Availability",
+     "In stock"
+    ]
+   ],
+   "v": [
+    [
+     "200W",
+     null,
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "magnetic-track-3m",
+   "cat": "magnetic-track-lights",
+   "sub": "Magnetic Track Accessories",
+   "name": "Magnetic Track 3 m",
+   "vlabel": "Length",
+   "short": "3 m aluminium track",
+   "desc": "A 3-metre aluminium track for magnetic lighting.",
+   "base": [
+    [
+     "Length",
+     "3 m"
+    ],
+    [
+     "Material",
+     "Aluminium"
+    ]
+   ],
+   "v": [
+    [
+     "3 m",
+     null,
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "magnetic-surface-track-3m",
+   "cat": "magnetic-track-lights",
+   "sub": "Magnetic Track Accessories",
+   "name": "Magnetic Surface Track 3 m",
+   "vlabel": "Length",
+   "short": "3 m surface-mounted aluminium track",
+   "desc": "A 3-metre aluminium track for surface-mounted magnetic lighting.",
+   "base": [
+    [
+     "Length",
+     "3 m"
+    ],
+    [
+     "Material",
+     "Aluminium"
+    ],
+    [
+     "Mounting",
+     "Surface"
+    ]
+   ],
+   "v": [
+    [
+     "3 m",
+     null,
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "magnetic-track-corner",
+   "cat": "magnetic-track-lights",
+   "sub": "Magnetic Track Accessories",
+   "name": "Magnetic Track Corner",
+   "vlabel": "Option",
+   "short": "Corner piece for magnetic track",
+   "desc": "A corner piece for a magnetic track lighting layout.",
+   "base": [],
+   "v": [
+    [
+     "Standard",
+     null,
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "magnetic-straight-connector",
+   "cat": "magnetic-track-lights",
+   "sub": "Magnetic Track Accessories",
+   "name": "Magnetic Straight Connector",
+   "vlabel": "Option",
+   "short": "Straight connector for magnetic track",
+   "desc": "Connects two magnetic track sections in a straight run.",
+   "base": [],
+   "v": [
+    [
+     "Standard",
+     null,
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "magnetic-corner-connector",
+   "cat": "magnetic-track-lights",
+   "sub": "Magnetic Track Accessories",
+   "name": "Magnetic Corner Connector",
+   "vlabel": "Option",
+   "short": "Corner connector for magnetic track",
+   "desc": "Connects magnetic track sections at a corner.",
+   "base": [],
+   "v": [
+    [
+     "Standard",
      null,
      ""
     ]
