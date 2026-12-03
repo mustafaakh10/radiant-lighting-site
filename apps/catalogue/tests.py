@@ -207,17 +207,19 @@ class CatalogueTests(TestCase):
         self.assertContains(response, "Phoenix")
         self.assertContains(response, "Convex")
 
-    def test_phoenix_displays_datasheet_specs_and_keeps_its_retail_variant(self):
+    def test_phoenix_displays_essential_specs_and_keeps_its_retail_variant(self):
         product = Product.objects.get(slug="phoenix")
-        product.specs.filter(label="Luminous efficacy").delete()
+        product.specs.filter(label="Input voltage").delete()
         call_command("seed_catalogue", verbosity=0)
-        self.assertEqual(product.specs.get(label="Luminous efficacy").value, "100 lm/W")
+        self.assertEqual(product.specs.get(label="Input voltage").value, "220–240 V")
         variant = product.variants.get()
         self.assertEqual((variant.label, variant.price, variant.model_no), ("18W", 4699, "RL-PX18-BK"))
         page = self.client.get(product.get_absolute_url())
-        for value in ("100 lm/W", "IP20", "30,000 hours", "3000K / 4000K / 6500K",
-                      "STSDLED-R110", "STSDLED-S150", "40° / 50° / 75°"):
+        for value in ("COB LED", "Die-cast aluminium", "220–240 V", "IP20",
+                      "3000K / 4000K / 6500K", "2-year replacement warranty"):
             self.assertContains(page, value)
+        for value in ("STSDLED-R110", "STSDLED-S150", "40° / 50° / 75°"):
+            self.assertNotContains(page, value)
 
     def test_price_label(self):
         self.assertEqual(Product.objects.get(slug="straight-profiles").price_label, "From PKR 830")
