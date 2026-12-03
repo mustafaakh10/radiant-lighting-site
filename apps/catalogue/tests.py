@@ -29,7 +29,7 @@ class CatalogueTests(TestCase):
         self.assertNotContains(r, "Rayzen Linear")
 
     def test_finish_and_type_filters_combine(self):
-        r = self.client.get("/products/", {"type": "laser-blades", "finish": [str(Product.objects.get(slug="rayzen-linear").finishes.get(name="White").pk)]})
+        r = self.client.get("/products/", {"type": "rayzen-series", "finish": [str(Product.objects.get(slug="rayzen-linear").finishes.get(name="White").pk)]})
         names = {c["product"].name for c in r.context["cells"]}
         self.assertEqual(names, {"Rayzen Linear", "Rayzen Square"})
 
@@ -75,14 +75,29 @@ class CatalogueTests(TestCase):
         url = "/products/families/solar-street-lights/"
         self.assertContains(catalogue, f'href="{url}"', count=3)
         response = self.client.get(url)
-        self.assertEqual(response.context["count"], 1)
+        self.assertEqual(response.context["count"], 2)
         self.assertContains(response, "300W Solar Split Panel Street Light")
-        product = response.context["cells"][0]["product"]
+        self.assertContains(response, "500W Aluminium Body Solar Street Light")
+        product = Product.objects.get(slug="solar-split-panel-street-light-300w")
         self.assertEqual(product.location, Product.OUTDOOR)
         self.assertEqual(product.price_label, "Price on request")
         page = self.client.get(product.get_absolute_url())
         for value in ("160 lm/W", "105 W", "12–14 hours", "2-year warranty", "Photo coming soon"):
             self.assertContains(page, value)
+
+    def test_500w_solar_street_light_shows_its_own_specifications(self):
+        product = Product.objects.get(slug="aluminium-body-solar-street-light-500w")
+        self.assertEqual(product.location, Product.OUTDOOR)
+        self.assertEqual(product.price_label, "Price on request")
+        page = self.client.get(product.get_absolute_url())
+        for value in ("Sanan", "Sinowatt", "Jinko", "12–15 hours", "Constant lighting", "Photo coming soon"):
+            self.assertContains(page, value)
+
+    def test_rayzen_products_stay_available_outside_the_laser_blades_family(self):
+        family = self.client.get("/products/families/laser-blades/")
+        for slug, name in (("rayzen-linear", "Rayzen Linear"), ("rayzen-square", "Rayzen Square")):
+            self.assertNotContains(family, name)
+            self.assertContains(self.client.get(f"/products/downlights/{slug}/"), name)
 
     def test_catalogue_browses_by_family_and_keeps_sorting(self):
         catalogue = self.client.get("/products/")

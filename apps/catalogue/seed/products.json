@@ -7,7 +7,8 @@
    "subs": [
     "COB Spotlights",
     "Laser Blades",
-    "Cylinder Downlights"
+    "Cylinder Downlights",
+    "Rayzen Series"
    ]
   },
   {
@@ -350,7 +351,7 @@
   {
    "id": "rayzen-linear",
    "cat": "downlights",
-   "sub": "Laser Blades",
+   "sub": "Rayzen Series",
    "name": "Rayzen Linear",
    "img": "rayzen-linear",
    "vlabel": "Wattage",
@@ -435,7 +436,7 @@
   {
    "id": "rayzen-square",
    "cat": "downlights",
-   "sub": "Laser Blades",
+   "sub": "Rayzen Series",
    "name": "Rayzen Square",
    "img": "rayzen-square",
    "vlabel": "Wattage",
@@ -1645,6 +1646,66 @@
    "v": [
     [
      "300W",
+     null,
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "aluminium-body-solar-street-light-500w",
+   "cat": "solar-street-lights",
+   "sub": "Solar Street Lights",
+   "name": "500W Aluminium Body Solar Street Light",
+   "loc": "outdoor",
+   "vlabel": "Wattage",
+   "short": "500W solar street light · Constant lighting · IP65",
+   "desc": "An aluminium solar street light with a Jinko monocrystalline panel and a Sanan LED array with optical lenses. Designed for installation at 6–8 m, it operates in constant lighting mode.",
+   "warranty": "2-year warranty",
+   "base": [
+    [
+     "LED chip",
+     "Sanan · 96 × 5054 LEDs with optical lenses"
+    ],
+    [
+     "Luminous efficacy",
+     "100 lm/W"
+    ],
+    [
+     "Battery",
+     "Sinowatt LiFePO4 · 48 Ah / 3.2 V"
+    ],
+    [
+     "Solar panel",
+     "Jinko · 5 V · 50 W · Monocrystalline"
+    ],
+    [
+     "Installation height",
+     "6–8 m"
+    ],
+    [
+     "IP rating",
+     "IP65"
+    ],
+    [
+     "Solar charging time",
+     "6–7 hours in bright sunlight"
+    ],
+    [
+     "Lighting time",
+     "12–15 hours"
+    ],
+    [
+     "Lighting mode",
+     "Constant lighting"
+    ],
+    [
+     "Material",
+     "Aluminium"
+    ]
+   ],
+   "v": [
+    [
+     "500W",
      null,
      ""
     ]
