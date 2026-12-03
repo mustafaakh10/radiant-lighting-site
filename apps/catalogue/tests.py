@@ -75,9 +75,22 @@ class CatalogueTests(TestCase):
         url = "/products/families/solar-street-lights/"
         self.assertContains(catalogue, f'href="{url}"', count=3)
         response = self.client.get(url)
-        self.assertEqual(response.context["count"], 2)
+        self.assertEqual(response.context["count"], 6)
         self.assertContains(response, "300W Solar Split Panel Street Light")
         self.assertContains(response, "500W Aluminium Body Solar Street Light")
+        for series, watts, capacity, rating in (
+            ("Octa", 150, 10, "IP67"), ("Octa", 200, 15, "IP67"),
+            ("Energy", 300, 30, "IP65"), ("Energy", 400, 45, "IP65"),
+        ):
+            with self.subTest(series=series, watts=watts):
+                slug = f"{series.lower()}-{watts}w-all-in-one-solar-street-light"
+                model = Product.objects.get(slug=slug)
+                self.assertContains(response, model.name)
+                self.assertEqual(model.price_label, "Price on request")
+                listing = self.client.get(model.get_absolute_url())
+                self.assertContains(listing, f"3.2 V / {capacity} Ah")
+                self.assertContains(listing, rating)
+                self.assertContains(listing, "Photo coming soon")
         product = Product.objects.get(slug="solar-split-panel-street-light-300w")
         self.assertEqual(product.location, Product.OUTDOOR)
         self.assertEqual(product.price_label, "Price on request")
