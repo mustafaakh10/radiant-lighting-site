@@ -39,7 +39,7 @@ class CatalogueTests(TestCase):
             category=track_type.category, name="Magnetic Track Spotlights", slug="magnetic-track-spotlights",
         )
         magnetic_url = "/products/families/magnetic-track-lights/"
-        self.assertContains(self.client.get(magnetic_url), "No products are listed in this category yet.")
+        self.assertEqual(self.client.get(magnetic_url).context["count"], 14)
         magnetic = Product.objects.create(
             name="Magnetic Spotlight", product_type=magnetic_type, short="Magnetic track fixture.",
         )
@@ -47,7 +47,7 @@ class CatalogueTests(TestCase):
             "cob-spotlights": {"downlights"},
             "cylinder-lights": {"downlights"},
             "track-lights": {"track-lights"},
-            "magnetic-track-lights": {"track-lights"},
+            "magnetic-track-lights": {"track-lights", "magnetic-track-lights"},
             "strip-profile-lights": {"strip-rope", "profiles"},
             "laser-blades": {"downlights"},
             "stretch-ceilings": {"stretch-ceilings"},
@@ -121,6 +121,21 @@ class CatalogueTests(TestCase):
         for slug, name in (("rayzen-linear", "Rayzen Linear"), ("rayzen-square", "Rayzen Square")):
             self.assertNotContains(family, name)
             self.assertContains(self.client.get(f"/products/downlights/{slug}/"), name)
+
+    def test_magnetic_track_prices_and_empty_images(self):
+        expected_prices = {
+            "magnetic-track-light-12w": 1500, "magnetic-foldable-head-linear-6w": 1100,
+            "magnetic-foldable-head-linear-12w": 1600, "magnetic-head-linear-18w": 1200,
+            "magnetic-head-linear-12w": 900, "magnetic-linear-12w": 900, "magnetic-linear-24w": 1200,
+            "magnetic-light-driver-100w": 1400, "magnetic-light-driver-200w": 2300,
+            "magnetic-track-3m": 4000, "magnetic-surface-track-3m": 5000, "magnetic-track-corner": 600,
+            "magnetic-straight-connector": 300, "magnetic-corner-connector": 500,
+        }
+        products = Product.objects.filter(product_type__category__slug="magnetic-track-lights")
+        self.assertEqual({product.slug: product.variants.get().price for product in products}, expected_prices)
+        self.assertFalse(products.filter(cutout__isnull=False).exists())
+        for product in products.filter(product_type__slug="magnetic-fixtures"):
+            self.assertEqual(product.options.get(name="Colour temperature").value_list(), ["3000K", "4000K"])
 
     def test_catalogue_browses_by_family_and_keeps_sorting(self):
         catalogue = self.client.get("/products/")
