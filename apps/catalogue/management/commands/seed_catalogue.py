@@ -134,19 +134,18 @@ class Command(BaseCommand):
             if position == 1 and product.cutout and product.cutout.title == "umbra-cob-downlight":
                 Product.objects.filter(pk=product.pk).update(cutout=image)
 
-    def seed_solar_street_light_photos(self, reset):
-        product = Product.objects.get(slug="aluminium-body-solar-street-light-500w")
-        studio_title = "500W Solar Street Light — Dual product view"
+    def seed_solar_street_light_photos(self, slug, filename, studio_title, installed_title, reset):
+        product = Product.objects.get(slug=slug)
         if not reset and Image.objects.filter(title=studio_title).exists():
             return
         photos = (
             ("studio", studio_title, ProductImage.DETAIL),
-            ("installed", "500W Solar Street Light — Daytime installation", ProductImage.ROOM),
+            ("installed", installed_title, ProductImage.ROOM),
         )
         for position, (role, title, kind) in enumerate(photos):
-            image = self.image(f"solar-street-light-500w-{role}", title)
+            image = self.image(f"{filename}-{role}", title)
             if image is None:
-                raise CommandError(f"Missing bundled 500W solar street light photo: {role}")
+                raise CommandError(f"Missing bundled street light photo: {filename}-{role}")
             ProductImage.objects.get_or_create(
                 product=product, image=image, defaults={"kind": kind, "sort_order": position},
             )
@@ -286,7 +285,15 @@ class Command(BaseCommand):
         self.seed_decor_track_images(finishes, reset)
         self.seed_stretch_ceiling_details(reset)
         self.seed_eagle_series_gallery(reset)
-        self.seed_solar_street_light_photos(reset)
+        self.seed_solar_street_light_photos(
+            "aluminium-body-solar-street-light-500w", "solar-street-light-500w",
+            "500W Solar Street Light — Dual product view", "500W Solar Street Light — Daytime installation", reset,
+        )
+        self.seed_solar_street_light_photos(
+            "solar-split-panel-street-light-300w", "solar-300w",
+            "300W Solar Split Panel Street Light — Product view",
+            "300W Solar Split Panel Street Light — Nighttime installation", reset,
+        )
 
         if not Promo.objects.exists():
             Promo.objects.create(title="The Linea collection", link_text="Shop Linea", product=Product.objects.get(slug="linea"), position=5)
