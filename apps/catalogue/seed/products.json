@@ -1772,6 +1772,290 @@
    ]
   },
   {
+   "id": "octa-150w-all-in-one-solar-street-light",
+   "cat": "solar-street-lights",
+   "sub": "Solar Street Lights",
+   "name": "Octa 150W All-in-One Solar Street Light",
+   "loc": "outdoor",
+   "vlabel": "Wattage",
+   "short": "All-in-one solar street light · Black · IP67",
+   "desc": "An all-in-one solar street light for residential streets, lanes, gates and compounds. The fixture integrates a monocrystalline solar panel and LiFePO4 battery, with dusk-to-dawn sensing, radar dimming and a wireless remote. A pole bracket and fixings are included.",
+   "base": [
+    [
+     "LEDs",
+     "300 × SMD2835"
+    ],
+    [
+     "Luminous efficacy",
+     "160 lm/W"
+    ],
+    [
+     "Colour temperature",
+     "4000K / 6500K"
+    ],
+    [
+     "Colour rendering",
+     "Ra >75"
+    ],
+    [
+     "Beam angle",
+     "82.5°"
+    ],
+    [
+     "Battery",
+     "LiFePO4 · 3.2 V / 10 Ah"
+    ],
+    [
+     "Integrated solar panel",
+     "Monocrystalline · 4 V / 12 W · 389 × 199 mm"
+    ],
+    [
+     "Solar charging time",
+     "4–6 hours of effective sunshine"
+    ],
+    [
+     "Nightly backup",
+     "10–12 hours on a full charge with radar dimming active"
+    ],
+    [
+     "Controls",
+     "Dusk-to-dawn, radar, timer and remote"
+    ],
+    [
+     "Housing",
+     "UV-resistant ABS + PC · Black"
+    ],
+    [
+     "Dimensions",
+     "510 × 260 × 65 mm"
+    ],
+    [
+     "IP rating",
+     "IP67"
+    ]
+   ],
+   "v": [
+    [
+     "150W",
+     null,
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "octa-200w-all-in-one-solar-street-light",
+   "cat": "solar-street-lights",
+   "sub": "Solar Street Lights",
+   "name": "Octa 200W All-in-One Solar Street Light",
+   "loc": "outdoor",
+   "vlabel": "Wattage",
+   "short": "All-in-one solar street light · Black · IP67",
+   "desc": "An all-in-one solar street light for residential streets, lanes, gates and compounds. The fixture integrates a monocrystalline solar panel and LiFePO4 battery, with dusk-to-dawn sensing, radar dimming and a wireless remote. A pole bracket and fixings are included.",
+   "base": [
+    [
+     "LEDs",
+     "400 × SMD2835"
+    ],
+    [
+     "Luminous efficacy",
+     "160 lm/W"
+    ],
+    [
+     "Colour temperature",
+     "4000K / 6500K"
+    ],
+    [
+     "Colour rendering",
+     "Ra >75"
+    ],
+    [
+     "Beam angle",
+     "80.9°"
+    ],
+    [
+     "Battery",
+     "LiFePO4 · 3.2 V / 15 Ah"
+    ],
+    [
+     "Integrated solar panel",
+     "Monocrystalline · 4 V / 15 W · 459 × 199 mm"
+    ],
+    [
+     "Solar charging time",
+     "4–6 hours of effective sunshine"
+    ],
+    [
+     "Nightly backup",
+     "10–12 hours on a full charge with radar dimming active"
+    ],
+    [
+     "Controls",
+     "Dusk-to-dawn, radar, timer and remote"
+    ],
+    [
+     "Housing",
+     "UV-resistant ABS + PC · Black"
+    ],
+    [
+     "Dimensions",
+     "580 × 270 × 65 mm"
+    ],
+    [
+     "IP rating",
+     "IP67"
+    ]
+   ],
+   "v": [
+    [
+     "200W",
+     null,
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "energy-300w-all-in-one-solar-street-light",
+   "cat": "solar-street-lights",
+   "sub": "Solar Street Lights",
+   "name": "Energy 300W All-in-One Solar Street Light",
+   "loc": "outdoor",
+   "vlabel": "Wattage",
+   "short": "All-in-one solar street light · Grey · IP65",
+   "desc": "An all-in-one solar street light for main roads, open yards and large areas. The fixture integrates a monocrystalline solar panel and LiFePO4 battery, with dusk-to-dawn sensing, radar dimming and a wireless remote. A pole bracket and fixings are included.",
+   "base": [
+    [
+     "LEDs",
+     "104 LEDs with lens optics"
+    ],
+    [
+     "Luminous efficacy",
+     "160 lm/W"
+    ],
+    [
+     "Colour temperature",
+     "6500–7500K"
+    ],
+    [
+     "Colour rendering",
+     "Ra >80"
+    ],
+    [
+     "Beam angle",
+     "119.1°"
+    ],
+    [
+     "Battery",
+     "LiFePO4 · 3.2 V / 30 Ah"
+    ],
+    [
+     "Integrated solar panel",
+     "Monocrystalline · 4 V · 574 × 295.5 mm"
+    ],
+    [
+     "Solar charging time",
+     "4–6 hours of effective sunshine"
+    ],
+    [
+     "Nightly backup",
+     "10–12 hours on a full charge with radar dimming active"
+    ],
+    [
+     "Controls",
+     "Dusk-to-dawn, switch, radar and remote"
+    ],
+    [
+     "Housing",
+     "ABS body with Teijin PC lens · Grey"
+    ],
+    [
+     "Dimensions",
+     "700 × 300 × 81 mm"
+    ],
+    [
+     "IP rating",
+     "IP65"
+    ]
+   ],
+   "v": [
+    [
+     "300W",
+     null,
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "energy-400w-all-in-one-solar-street-light",
+   "cat": "solar-street-lights",
+   "sub": "Solar Street Lights",
+   "name": "Energy 400W All-in-One Solar Street Light",
+   "loc": "outdoor",
+   "vlabel": "Wattage",
+   "short": "All-in-one solar street light · Grey · IP65",
+   "desc": "An all-in-one solar street light for main roads, open yards and large areas. The fixture integrates a monocrystalline solar panel and LiFePO4 battery, with dusk-to-dawn sensing, radar dimming and a wireless remote. A pole bracket and fixings are included.",
+   "base": [
+    [
+     "LEDs",
+     "154 LEDs with lens optics"
+    ],
+    [
+     "Luminous efficacy",
+     "160 lm/W"
+    ],
+    [
+     "Colour temperature",
+     "6500–7500K"
+    ],
+    [
+     "Colour rendering",
+     "Ra >80"
+    ],
+    [
+     "Beam angle",
+     "119.1°"
+    ],
+    [
+     "Battery",
+     "LiFePO4 · 3.2 V / 45 Ah"
+    ],
+    [
+     "Integrated solar panel",
+     "Monocrystalline · 4 V · 693 × 295.5 mm"
+    ],
+    [
+     "Solar charging time",
+     "4–6 hours of effective sunshine"
+    ],
+    [
+     "Nightly backup",
+     "10–12 hours on a full charge with radar dimming active"
+    ],
+    [
+     "Controls",
+     "Dusk-to-dawn, switch, radar and remote"
+    ],
+    [
+     "Housing",
+     "ABS body with Teijin PC lens · Grey"
+    ],
+    [
+     "Dimensions",
+     "820 × 300 × 81 mm"
+    ],
+    [
+     "IP rating",
+     "IP65"
+    ]
+   ],
+   "v": [
+    [
+     "400W",
+     null,
+     ""
+    ]
+   ]
+  },
+  {
    "id": "stretch-ceiling",
    "cat": "stretch-ceilings",
    "sub": "Illuminated Stretch Ceiling",
