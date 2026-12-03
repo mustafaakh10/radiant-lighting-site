@@ -122,17 +122,10 @@ class CatalogueTests(TestCase):
             self.assertNotContains(family, name)
             self.assertContains(self.client.get(f"/products/downlights/{slug}/"), name)
 
-    def test_magnetic_track_prices_and_empty_images(self):
-        expected_prices = {
-            "magnetic-track-light-12w": 1500, "magnetic-foldable-head-linear-6w": 1100,
-            "magnetic-foldable-head-linear-12w": 1600, "magnetic-head-linear-18w": 1200,
-            "magnetic-head-linear-12w": 900, "magnetic-linear-12w": 900, "magnetic-linear-24w": 1200,
-            "magnetic-light-driver-100w": 1400, "magnetic-light-driver-200w": 2300,
-            "magnetic-track-3m": 4000, "magnetic-surface-track-3m": 5000, "magnetic-track-corner": 600,
-            "magnetic-straight-connector": 300, "magnetic-corner-connector": 500,
-        }
+    def test_magnetic_track_products_have_no_prices_or_images(self):
         products = Product.objects.filter(product_type__category__slug="magnetic-track-lights")
-        self.assertEqual({product.slug: product.variants.get().price for product in products}, expected_prices)
+        self.assertEqual(products.count(), 14)
+        self.assertFalse(products.filter(variants__price__isnull=False).exists())
         self.assertFalse(products.filter(cutout__isnull=False).exists())
         for product in products.filter(product_type__slug="magnetic-fixtures"):
             self.assertEqual(product.options.get(name="Colour temperature").value_list(), ["3000K", "4000K"])
