@@ -2329,13 +2329,13 @@
    "id": "magnetic-pendant-light",
    "cat": "magnetic-track-lights",
    "sub": "Magnetic Fixtures",
-   "name": "Magnetic Pendant Light",
+   "name": "Magnetic Pendant Light 7W",
    "vlabel": "Wattage",
    "fin": [
     "Black"
    ],
-   "short": "Black cylindrical pendant · 7W / 12W",
-   "desc": "A suspended black cylindrical pendant for magnetic track lighting systems, available in 7W and 12W.",
+   "short": "Black cylindrical pendant · 7W",
+   "desc": "A 7W suspended black cylindrical pendant for magnetic track lighting systems.",
    "base": [
     [
      "Mounting",
@@ -2351,7 +2351,31 @@
      "7W",
      null,
      ""
+    ]
+   ]
+  },
+  {
+   "id": "magnetic-pendant-light-12w",
+   "cat": "magnetic-track-lights",
+   "sub": "Magnetic Fixtures",
+   "name": "Magnetic Pendant Light 12W",
+   "vlabel": "Wattage",
+   "fin": [
+    "Black"
+   ],
+   "short": "Black cylindrical pendant · 12W",
+   "desc": "A 12W suspended black cylindrical pendant for magnetic track lighting systems.",
+   "base": [
+    [
+     "Mounting",
+     "Magnetic track"
     ],
+    [
+     "Finish",
+     "Black"
+    ]
+   ],
+   "v": [
     [
      "12W",
      null,
