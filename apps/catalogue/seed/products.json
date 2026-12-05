@@ -2526,7 +2526,7 @@
    "id": "flash-axe-spike-light-7w",
    "cat": "spike-lights",
    "sub": "Spike Lights",
-   "name": "Flash Lighting Axe Series LED Spike Light 7W",
+   "name": "Axe Series LED Spike Light 7W",
    "loc": "outdoor",
    "vlabel": "Wattage",
    "cct": [
@@ -2560,7 +2560,7 @@
    "id": "flash-trio-spike-light-7w",
    "cat": "spike-lights",
    "sub": "Spike Lights",
-   "name": "Flash Lighting Trio Series LED Spike Light 7W",
+   "name": "Trio Series LED Spike Light 7W",
    "loc": "outdoor",
    "vlabel": "Wattage",
    "cct": [
@@ -2598,7 +2598,7 @@
    "id": "flash-axe-spike-light-12w",
    "cat": "spike-lights",
    "sub": "Spike Lights",
-   "name": "Flash Lighting Axe Series LED Spike Light 12W",
+   "name": "Axe Series LED Spike Light 12W",
    "loc": "outdoor",
    "vlabel": "Wattage",
    "cct": [
@@ -2636,7 +2636,7 @@
    "id": "flash-axe-spike-light-20w",
    "cat": "spike-lights",
    "sub": "Spike Lights",
-   "name": "Flash Lighting Axe Series LED Spike Light 20W",
+   "name": "Axe Series LED Spike Light 20W",
    "loc": "outdoor",
    "vlabel": "Wattage",
    "cct": [

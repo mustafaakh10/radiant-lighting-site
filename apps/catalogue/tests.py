@@ -170,6 +170,7 @@ class CatalogueTests(TestCase):
             with self.subTest(series=series, watts=watts):
                 product = Product.objects.get(slug=f"flash-{series}-spike-light-{watts}w")
                 self.assertEqual(product.location, Product.OUTDOOR)
+                self.assertEqual(product.name, f"{series.title()} Series LED Spike Light {watts}W")
                 self.assertEqual(product.variants.get().label, f"{watts}W")
                 self.assertContains(family, product.name)
                 page = self.client.get(product.get_absolute_url())
