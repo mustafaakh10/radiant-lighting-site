@@ -127,7 +127,8 @@ class CatalogueTests(TestCase):
         self.assertEqual(products.count(), 14)
         self.assertFalse(products.filter(variants__price__isnull=False).exists())
         heroes = {
-            "magnetic-foldable-head-linear-6w", "magnetic-head-linear-12w", "magnetic-head-linear-18w",
+            "magnetic-foldable-head-linear-6w", "magnetic-foldable-head-linear-12w",
+            "magnetic-head-linear-12w", "magnetic-head-linear-18w",
             "magnetic-linear-12w", "magnetic-linear-24w",
         }
         self.assertEqual(set(products.filter(cutout__isnull=False).values_list("slug", flat=True)), heroes)

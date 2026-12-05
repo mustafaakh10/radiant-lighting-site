@@ -344,6 +344,7 @@ class Command(BaseCommand):
 
         for slug, filename, title in (
             ("magnetic-foldable-head-linear-6w", "mt-foldable-6", "Magnetic LED Foldable Head Linear 6W"),
+            ("magnetic-foldable-head-linear-12w", "mt-foldable-12", "Magnetic LED Foldable Head Linear 12W"),
             ("magnetic-head-linear-12w", "mt-head-12", "Magnetic LED Head Linear 12W"),
             ("magnetic-head-linear-18w", "mt-head-18", "Magnetic LED Head Linear 18W"),
             ("magnetic-linear-12w", "mt-linear-12", "Magnetic LED Linear 12W"),
