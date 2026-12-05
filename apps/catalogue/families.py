@@ -18,6 +18,7 @@ PRODUCT_FAMILIES = {
         Q(product_type__category__slug__in=("strip-rope", "profiles")),
     ),
     "laser-blades": ("Laser Blades", Q(product_type__slug="laser-blades")),
+    "spike-lights": ("Spike Lights", Q(product_type__category__slug="spike-lights")),
     "solar-street-lights": ("Solar Street Lights", Q(product_type__category__slug="solar-street-lights")),
     "stretch-ceilings": ("Stretch Ceilings", Q(product_type__category__slug="stretch-ceilings")),
 }
