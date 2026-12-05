@@ -334,9 +334,11 @@ class CatalogueTests(TestCase):
                 self.assertContains(catalogue, product.name)
                 self.assertEqual(product.variants.get().price, price)
                 self.assertEqual(product.cutout.title if product.cutout else None,
-                                 f"linea-{count}" if count <= 3 else None)
+                                 f"linea-{count}" if count <= 3 else "Linea 5-Dot — Installed view" if count == 5 else None)
                 page = self.client.get(product.get_absolute_url())
-                self.assertEqual(len(page.context["pics"]), int(count <= 3))
+                self.assertEqual(len(page.context["pics"]), 2 if count == 5 else int(count <= 3))
+                if count == 5:
+                    self.assertEqual([photo["kind"] for photo in page.context["pics"]], ["room", "cut"])
                 self.assertEqual(len(page.context["data"]["variants"]), 1)
                 self.assertContains(page, "Colour temperature")
 
