@@ -146,10 +146,11 @@ def product(request, category, slug):
     gallery_primary = bool(gallery and gallery[0].image_id == p.cutout_id)
     gallery_pics = []
     for photo in gallery:
-        fit = "max" if gallery_primary and photo.kind == "detail" else "fill"
+        wide_track_photo = p.product_type.slug == "magnetic-fixtures" and photo.image.width > photo.image.height
+        fit = "max" if wide_track_photo or (gallery_primary and photo.kind == "detail") else "fill"
         size = 1200 if gallery_primary else 1600
         gallery_pics.append({
-            "kind": photo.kind if fit == "fill" else "cut",
+            "kind": photo.kind if wide_track_photo or fit == "fill" else "cut",
             "src": _img(photo.image, f"{fit}-{size}x{size}|format-webp"),
             "thumb": _img(photo.image, f"{fit}-200x200|format-webp"),
             "finish": photo.finish.name if photo.finish else "",
