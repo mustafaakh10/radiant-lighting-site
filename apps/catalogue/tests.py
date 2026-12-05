@@ -163,6 +163,21 @@ class CatalogueTests(TestCase):
         self.assertRedirects(self.client.get("/products/magnetic-track-lights/magnetic-light-driver-200w/"),
                              driver.get_absolute_url(), status_code=301)
 
+    def test_spike_lights_show_four_outdoor_flash_models(self):
+        family = self.client.get("/products/families/spike-lights/")
+        self.assertEqual(family.context["count"], 4)
+        for series, watts in (("axe", 7), ("trio", 7), ("axe", 12), ("axe", 20)):
+            with self.subTest(series=series, watts=watts):
+                product = Product.objects.get(slug=f"flash-{series}-spike-light-{watts}w")
+                self.assertEqual(product.location, Product.OUTDOOR)
+                self.assertEqual(product.variants.get().label, f"{watts}W")
+                self.assertContains(family, product.name)
+                page = self.client.get(product.get_absolute_url())
+                self.assertContains(page, "3000K (warm white)")
+                self.assertContains(page, "IP67")
+                self.assertEqual(product.specs.filter(label="Housing", value="Aluminium").exists(),
+                                 (series, watts) != ("axe", 7))
+
     def test_catalogue_browses_by_family_and_keeps_sorting(self):
         catalogue = self.client.get("/products/")
         self.assertContains(catalogue, 'aria-label="Product categories"')
