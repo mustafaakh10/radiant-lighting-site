@@ -356,6 +356,13 @@ class Command(BaseCommand):
             ("hero", "Magnetic Light Driver — Product cutout", ProductImage.DETAIL),
         ), reset, filename_prefix="mt-driver")
 
+        self.seed_product_photos("magnetic-pendant-light", (
+            ("7w", "Magnetic Pendant Light — 7W", ProductImage.ROOM),
+        ), reset, filename_prefix="mt-pendant")
+        self.seed_product_photos("magnetic-pendant-light-12w", (
+            ("12w", "Magnetic Pendant Light — 12W", ProductImage.ROOM),
+        ), reset, filename_prefix="mt-pendant")
+
         if not Promo.objects.exists():
             Promo.objects.create(title="The Linea collection", link_text="Shop Linea", product=Product.objects.get(slug="linea"), position=5)
             Promo.objects.create(title="Strip & profile systems", link_text="Shop profiles", category=cats["profiles"], position=13, sort_order=1)
