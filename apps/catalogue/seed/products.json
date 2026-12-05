@@ -2523,6 +2523,154 @@
    ]
   },
   {
+   "id": "flash-axe-spike-light-7w",
+   "cat": "spike-lights",
+   "sub": "Spike Lights",
+   "name": "Flash Lighting Axe Series LED Spike Light 7W",
+   "loc": "outdoor",
+   "vlabel": "Wattage",
+   "cct": [
+    "warm"
+   ],
+   "short": "7W · 3000K warm white · IP67",
+   "desc": "A 7W LED spike light from the Flash Lighting Axe Series. It gives 3000K warm white light and has an IP67 rating.",
+   "base": [
+    [
+     "Mounting",
+     "Spike"
+    ],
+    [
+     "Colour temperature",
+     "3000K (warm white)"
+    ],
+    [
+     "IP rating",
+     "IP67"
+    ]
+   ],
+   "v": [
+    [
+     "7W",
+     null,
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "flash-trio-spike-light-7w",
+   "cat": "spike-lights",
+   "sub": "Spike Lights",
+   "name": "Flash Lighting Trio Series LED Spike Light 7W",
+   "loc": "outdoor",
+   "vlabel": "Wattage",
+   "cct": [
+    "warm"
+   ],
+   "short": "7W · 3000K warm white · IP67",
+   "desc": "A 7W LED spike light from the Flash Lighting Trio Series. It gives 3000K warm white light and has an IP67 rating.",
+   "base": [
+    [
+     "Mounting",
+     "Spike"
+    ],
+    [
+     "Colour temperature",
+     "3000K (warm white)"
+    ],
+    [
+     "IP rating",
+     "IP67"
+    ],
+    [
+     "Housing",
+     "Aluminium"
+    ]
+   ],
+   "v": [
+    [
+     "7W",
+     null,
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "flash-axe-spike-light-12w",
+   "cat": "spike-lights",
+   "sub": "Spike Lights",
+   "name": "Flash Lighting Axe Series LED Spike Light 12W",
+   "loc": "outdoor",
+   "vlabel": "Wattage",
+   "cct": [
+    "warm"
+   ],
+   "short": "12W · 3000K warm white · IP67",
+   "desc": "A 12W LED spike light from the Flash Lighting Axe Series. It gives 3000K warm white light and has an IP67 rating.",
+   "base": [
+    [
+     "Mounting",
+     "Spike"
+    ],
+    [
+     "Colour temperature",
+     "3000K (warm white)"
+    ],
+    [
+     "IP rating",
+     "IP67"
+    ],
+    [
+     "Housing",
+     "Aluminium"
+    ]
+   ],
+   "v": [
+    [
+     "12W",
+     null,
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "flash-axe-spike-light-20w",
+   "cat": "spike-lights",
+   "sub": "Spike Lights",
+   "name": "Flash Lighting Axe Series LED Spike Light 20W",
+   "loc": "outdoor",
+   "vlabel": "Wattage",
+   "cct": [
+    "warm"
+   ],
+   "short": "20W · 3000K warm white · IP67",
+   "desc": "A 20W LED spike light from the Flash Lighting Axe Series. It gives 3000K warm white light and has an IP67 rating.",
+   "base": [
+    [
+     "Mounting",
+     "Spike"
+    ],
+    [
+     "Colour temperature",
+     "3000K (warm white)"
+    ],
+    [
+     "IP rating",
+     "IP67"
+    ],
+    [
+     "Housing",
+     "Aluminium"
+    ]
+   ],
+   "v": [
+    [
+     "20W",
+     null,
+     ""
+    ]
+   ]
+  },
+  {
    "id": "stretch-ceiling",
    "cat": "stretch-ceilings",
    "sub": "Illuminated Stretch Ceiling",
