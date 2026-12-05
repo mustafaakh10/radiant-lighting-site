@@ -76,6 +76,11 @@
    "subs": ["Magnetic Fixtures", "Magnetic Drivers", "Magnetic Track Accessories"]
   },
   {
+   "id": "spike-lights",
+   "label": "Spike Lights",
+   "subs": ["Spike Lights"]
+  },
+  {
    "id": "solar-street-lights",
    "label": "Solar Street Lights",
    "subs": ["Solar Street Lights"]
