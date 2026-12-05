@@ -327,20 +327,24 @@ class CatalogueTests(TestCase):
 
     def test_linea_head_counts_have_separate_listings_and_matching_images(self):
         catalogue = self.client.get("/products/families/laser-blades/")
-        for count, price in ((1, 700), (2, 840), (3, 980), (4, 1400), (5, 985), (10, 1990), (15, 2950)):
+        for count, price in ((1, 700), (2, 840), (3, 980), (5, 985), (10, 1990), (15, 2950)):
             with self.subTest(count=count):
                 slug = "linea" if count == 3 else f"linea-{count}-dot"
                 product = Product.objects.get(slug=slug)
                 self.assertContains(catalogue, product.name)
                 self.assertEqual(product.variants.get().price, price)
-                self.assertEqual(product.cutout.title if product.cutout else None,
-                                 f"linea-{count}" if count <= 3 else "Linea 5-Dot — Installed view" if count == 5 else None)
+                hero_title = f"linea-{count}" if count <= 3 else f"Linea {count}-Dot — Installed view"
+                self.assertEqual(product.cutout.title, hero_title)
                 page = self.client.get(product.get_absolute_url())
-                self.assertEqual(len(page.context["pics"]), 2 if count == 5 else int(count <= 3))
-                if count == 5:
+                self.assertEqual(len(page.context["pics"]), 1 if count <= 3 else 2)
+                if count > 3:
                     self.assertEqual([photo["kind"] for photo in page.context["pics"]], ["room", "cut"])
                 self.assertEqual(len(page.context["data"]["variants"]), 1)
                 self.assertContains(page, "Colour temperature")
+
+    def test_linea_four_dot_is_not_public(self):
+        self.assertEqual(self.client.get("/products/downlights/linea-4-dot/").status_code, 404)
+        self.assertNotContains(self.client.get("/products/families/laser-blades/"), "Linea 4-Dot")
 
     def test_product_page_seo_and_whatsapp(self):
         r = self.client.get("/products/downlights/linea/")
