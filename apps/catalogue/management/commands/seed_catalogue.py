@@ -192,11 +192,12 @@ class Command(BaseCommand):
         variants = {
             variant.label: variant for variant in linea.variants.select_related("image")
         }
-        head_counts = (1, 2, 3, 4, 5, 10, 15)
+        head_counts = (1, 2, 3, 5, 10, 15)
         labels = ["1 head" if count == 1 else f"{count} heads" for count in head_counts]
-        if set(variants) != set(labels):
+        if set(variants) - {"4 heads"} != set(labels):
             return
 
+        ProductVariant.objects.filter(product=linea, label="4 heads").delete()
         applications = list(linea.applications.all())
         finishes = list(linea.finishes.all())
         temperatures = list(linea.colour_temperatures.all())
@@ -208,7 +209,6 @@ class Command(BaseCommand):
         for position, (count, label) in enumerate(zip(head_counts, labels), start=first_position):
             variant = variants[label]
             dot_label = f"{count}-Dot"
-            square = " in a 2×2 square" if count == 4 else ""
             product = linea if count == 3 else Product(
                 slug=f"linea-{count}-dot",
                 product_type=linea.product_type,
@@ -221,7 +221,7 @@ class Command(BaseCommand):
             product.name = f"Linea {dot_label}"
             product.short = f"Recessed laser blade · {variant.details}" if variant.details else "Recessed laser blade"
             head_description = "one head" if count == 1 else f"{count} heads"
-            product.description = f"Black aluminium recessed laser blade with {head_description}{square}."
+            product.description = f"Black aluminium recessed laser blade with {head_description}."
             product.sort_order = position
             product.cutout = variant.image
             product.save()
@@ -371,6 +371,12 @@ class Command(BaseCommand):
             ("hero", "Linea 5-Dot — Installed view", ProductImage.ROOM),
             ("cutout", "Linea 5-Dot — Product cutout", ProductImage.DETAIL),
         ), reset, filename_prefix="linea5")
+
+        for count in (10, 15):
+            self.seed_product_photos(f"linea-{count}-dot", (
+                ("hero", f"Linea {count}-Dot — Installed view", ProductImage.ROOM),
+                ("cutout", f"Linea {count}-Dot — Product cutout", ProductImage.DETAIL),
+            ), reset, filename_prefix=f"linea{count}")
 
         if not Promo.objects.exists():
             Promo.objects.create(title="The Linea collection", link_text="Shop Linea", product=Product.objects.get(slug="linea"), position=5)
