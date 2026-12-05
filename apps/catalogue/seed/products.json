@@ -2671,6 +2671,64 @@
    ]
   },
   {
+   "id": "opple-u3-track-30w",
+   "cat": "track-lights",
+   "sub": "Track Spotlights",
+   "name": "OPPLE U3 Track Light 30W",
+   "vlabel": "Wattage",
+   "fin": [
+    "White",
+    "Black"
+   ],
+   "short": "30W track light · White or black",
+   "desc": "A 30W OPPLE U3 track light available in white and black.",
+   "base": [
+    [
+     "Mounting",
+     "Track"
+    ]
+   ],
+   "v": [
+    [
+     "30W",
+     {
+      "White": null,
+      "Black": null
+     },
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "opple-p3-track-30w",
+   "cat": "track-lights",
+   "sub": "Track Spotlights",
+   "name": "OPPLE P3 Track Light 30W",
+   "vlabel": "Wattage",
+   "fin": [
+    "White",
+    "Black"
+   ],
+   "short": "30W track light · White or black",
+   "desc": "A 30W OPPLE P3 track light available in white and black.",
+   "base": [
+    [
+     "Mounting",
+     "Track"
+    ]
+   ],
+   "v": [
+    [
+     "30W",
+     {
+      "White": null,
+      "Black": null
+     },
+     ""
+    ]
+   ]
+  },
+  {
    "id": "stretch-ceiling",
    "cat": "stretch-ceilings",
    "sub": "Illuminated Stretch Ceiling",
