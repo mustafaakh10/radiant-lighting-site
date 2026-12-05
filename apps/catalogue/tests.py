@@ -39,7 +39,7 @@ class CatalogueTests(TestCase):
             category=track_type.category, name="Magnetic Track Spotlights", slug="magnetic-track-spotlights",
         )
         magnetic_url = "/products/families/magnetic-track-lights/"
-        self.assertEqual(self.client.get(magnetic_url).context["count"], 14)
+        self.assertEqual(self.client.get(magnetic_url).context["count"], 13)
         magnetic = Product.objects.create(
             name="Magnetic Spotlight", product_type=magnetic_type, short="Magnetic track fixture.",
         )
@@ -124,12 +124,12 @@ class CatalogueTests(TestCase):
 
     def test_magnetic_track_products_have_no_prices_and_use_matched_images(self):
         products = Product.objects.filter(product_type__category__slug="magnetic-track-lights")
-        self.assertEqual(products.count(), 14)
+        self.assertEqual(products.count(), 13)
         self.assertFalse(products.filter(variants__price__isnull=False).exists())
         heroes = {
             "magnetic-foldable-head-linear-6w", "magnetic-foldable-head-linear-12w",
             "magnetic-head-linear-12w", "magnetic-head-linear-18w",
-            "magnetic-linear-12w", "magnetic-linear-24w",
+            "magnetic-linear-12w", "magnetic-linear-24w", "magnetic-light-driver-100w",
         }
         self.assertEqual(set(products.filter(cutout__isnull=False).values_list("slug", flat=True)), heroes)
         wide = products.get(slug="magnetic-linear-24w")
@@ -139,6 +139,16 @@ class CatalogueTests(TestCase):
                             wide.cutout.get_rendition("max-700x700|format-webp").url)
         for product in products.filter(product_type__slug="magnetic-fixtures"):
             self.assertEqual(product.options.get(name="Colour temperature").value_list(), ["3000K", "4000K"])
+
+    def test_magnetic_driver_has_both_wattages_and_a_shared_hero(self):
+        driver = Product.objects.get(slug="magnetic-light-driver-100w")
+        page = self.client.get(driver.get_absolute_url())
+        self.assertContains(page, "<h1>Magnetic Light Driver</h1>")
+        self.assertEqual(driver.cutout.title, "Magnetic Light Driver — Product cutout")
+        self.assertEqual(page.context["pics"][0]["src"], driver.cutout.get_rendition("max-1200x1200|format-webp").url)
+        self.assertEqual([option["label"] for option in page.context["data"]["variants"]], ["100W", "200W"])
+        self.assertRedirects(self.client.get("/products/magnetic-track-lights/magnetic-light-driver-200w/"),
+                             driver.get_absolute_url(), status_code=301)
 
     def test_catalogue_browses_by_family_and_keeps_sorting(self):
         catalogue = self.client.get("/products/")

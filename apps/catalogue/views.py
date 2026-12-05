@@ -3,7 +3,7 @@ from urllib.parse import quote
 
 from django.db.models import Prefetch, Q
 from django.http import Http404, JsonResponse
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 
 from apps.core.models import SiteContent
@@ -120,6 +120,8 @@ def _img(image, spec):
 
 
 def product(request, category, slug):
+    if category == "magnetic-track-lights" and slug == "magnetic-light-driver-200w":
+        return redirect("catalogue:product", category, "magnetic-light-driver-100w", permanent=True)
     p = get_object_or_404(published(), slug=slug)
     if p.category.slug != category:
         raise Http404
