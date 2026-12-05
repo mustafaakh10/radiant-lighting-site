@@ -122,11 +122,20 @@ class CatalogueTests(TestCase):
             self.assertNotContains(family, name)
             self.assertContains(self.client.get(f"/products/downlights/{slug}/"), name)
 
-    def test_magnetic_track_products_have_no_prices_or_images(self):
+    def test_magnetic_track_products_have_no_prices_and_use_matched_images(self):
         products = Product.objects.filter(product_type__category__slug="magnetic-track-lights")
         self.assertEqual(products.count(), 14)
         self.assertFalse(products.filter(variants__price__isnull=False).exists())
-        self.assertFalse(products.filter(cutout__isnull=False).exists())
+        heroes = {
+            "magnetic-foldable-head-linear-6w", "magnetic-head-linear-12w", "magnetic-head-linear-18w",
+            "magnetic-linear-12w", "magnetic-linear-24w",
+        }
+        self.assertEqual(set(products.filter(cutout__isnull=False).values_list("slug", flat=True)), heroes)
+        wide = products.get(slug="magnetic-linear-24w")
+        page = self.client.get(wide.get_absolute_url())
+        self.assertEqual(page.context["pics"][0]["src"], wide.cutout.get_rendition("max-1200x1200|format-webp").url)
+        self.assertContains(self.client.get("/products/families/magnetic-track-lights/"),
+                            wide.cutout.get_rendition("max-700x700|format-webp").url)
         for product in products.filter(product_type__slug="magnetic-fixtures"):
             self.assertEqual(product.options.get(name="Colour temperature").value_list(), ["3000K", "4000K"])
 

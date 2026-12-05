@@ -325,6 +325,8 @@ footer{margin-top:104px;background:var(--deep);color:#C6D1C9}
 .eagle-gallery .main img,.eagle-gallery .thumbs img{width:100%;height:100%;object-fit:contain;mix-blend-mode:normal}
 .main img.room-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}
 .thumbs button img.room-img{width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}
+/* Preserve both ends of the longer magnetic fixtures within square tiles. */
+.card .ph img.wide-room,.main img.room-img[src*="/mt-"],.thumbs img.room-img[src*="/mt-"]{object-fit:contain}
 .search-page{padding-top:48px}
 .search-page form{display:flex;gap:12px;margin:20px 0 36px;max-width:640px}
 .search-page input{flex:1;height:52px;border:0;border-bottom:1px solid var(--ink);font-size:22px;font-weight:300;background:transparent;outline:none}

@@ -153,13 +153,13 @@ class Command(BaseCommand):
                 product.cutout = image
                 product.save(update_fields=["cutout"])
 
-    def seed_cylinder_photos(self, slug, photos, reset):
+    def seed_product_photos(self, slug, photos, reset, filename_prefix=None):
         hero_title = photos[0][1]
         if not reset and Image.objects.filter(title=hero_title).exists():
             return
         product = Product.objects.get(slug=slug)
         for position, (role, title, kind) in enumerate(photos, start=-len(photos)):
-            image = self.image(f"{slug}-{role}", title)
+            image = self.image(f"{filename_prefix or slug}-{role}", title)
             if image is None:
                 raise CommandError(f"Missing bundled {slug} photo: {role}")
             ProductImage.objects.get_or_create(
@@ -322,12 +322,12 @@ class Command(BaseCommand):
         self.seed_decor_track_images(finishes, reset)
         self.seed_stretch_ceiling_details(reset)
         self.seed_eagle_series_gallery(reset)
-        self.seed_cylinder_photos("phoenix", (
+        self.seed_product_photos("phoenix", (
             ("glow", "Phoenix — Warm glow close-up", ProductImage.ROOM),
             ("cutout", "Phoenix — Black cylinder cutout", ProductImage.DETAIL),
             ("ceiling", "Phoenix — Ceiling installation", ProductImage.ROOM),
         ), reset)
-        self.seed_cylinder_photos("convex", (
+        self.seed_product_photos("convex", (
             ("glow", "Convex — Warm glow close-up", ProductImage.ROOM),
             ("cutout", "Convex — White cylinder cutout", ProductImage.DETAIL),
             ("corridor", "Convex — Corridor installation", ProductImage.ROOM),
@@ -341,6 +341,15 @@ class Command(BaseCommand):
             "300W Solar Split Panel Street Light — Product view",
             "300W Solar Split Panel Street Light — Nighttime installation", reset,
         )
+
+        for slug, filename, title in (
+            ("magnetic-foldable-head-linear-6w", "mt-foldable-6", "Magnetic LED Foldable Head Linear 6W"),
+            ("magnetic-head-linear-12w", "mt-head-12", "Magnetic LED Head Linear 12W"),
+            ("magnetic-head-linear-18w", "mt-head-18", "Magnetic LED Head Linear 18W"),
+            ("magnetic-linear-12w", "mt-linear-12", "Magnetic LED Linear 12W"),
+            ("magnetic-linear-24w", "mt-linear-24", "Magnetic LED Linear 24W"),
+        ):
+            self.seed_product_photos(slug, (("hero", title, ProductImage.ROOM),), reset, filename_prefix=filename)
 
         if not Promo.objects.exists():
             Promo.objects.create(title="The Linea collection", link_text="Shop Linea", product=Product.objects.get(slug="linea"), position=5)
