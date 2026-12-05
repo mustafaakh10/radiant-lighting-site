@@ -39,7 +39,7 @@ class CatalogueTests(TestCase):
             category=track_type.category, name="Magnetic Track Spotlights", slug="magnetic-track-spotlights",
         )
         magnetic_url = "/products/families/magnetic-track-lights/"
-        self.assertEqual(self.client.get(magnetic_url).context["count"], 13)
+        self.assertEqual(self.client.get(magnetic_url).context["count"], 14)
         magnetic = Product.objects.create(
             name="Magnetic Spotlight", product_type=magnetic_type, short="Magnetic track fixture.",
         )
@@ -124,7 +124,7 @@ class CatalogueTests(TestCase):
 
     def test_magnetic_track_products_have_no_prices_and_use_matched_images(self):
         products = Product.objects.filter(product_type__category__slug="magnetic-track-lights")
-        self.assertEqual(products.count(), 13)
+        self.assertEqual(products.count(), 14)
         self.assertFalse(products.filter(variants__price__isnull=False).exists())
         heroes = {
             "magnetic-foldable-head-linear-6w", "magnetic-foldable-head-linear-12w",
@@ -137,8 +137,16 @@ class CatalogueTests(TestCase):
         self.assertEqual(page.context["pics"][0]["src"], wide.cutout.get_rendition("max-1200x1200|format-webp").url)
         self.assertContains(self.client.get("/products/families/magnetic-track-lights/"),
                             wide.cutout.get_rendition("max-700x700|format-webp").url)
-        for product in products.filter(product_type__slug="magnetic-fixtures"):
+        for product in products.filter(product_type__slug="magnetic-fixtures").exclude(slug="magnetic-pendant-light"):
             self.assertEqual(product.options.get(name="Colour temperature").value_list(), ["3000K", "4000K"])
+
+    def test_magnetic_pendant_has_both_wattages_on_one_page(self):
+        pendant = Product.objects.get(slug="magnetic-pendant-light")
+        page = self.client.get(pendant.get_absolute_url())
+        self.assertContains(page, "<h1>Magnetic Pendant Light</h1>")
+        self.assertEqual([option["label"] for option in page.context["data"]["variants"]], ["7W", "12W"])
+        self.assertEqual(pendant.price_label, "Price on request")
+        self.assertContains(page, "Photo coming soon")
 
     def test_magnetic_driver_has_both_wattages_and_a_shared_hero(self):
         driver = Product.objects.get(slug="magnetic-light-driver-100w")
