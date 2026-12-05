@@ -2329,10 +2329,10 @@
    "id": "magnetic-light-driver-100w",
    "cat": "magnetic-track-lights",
    "sub": "Magnetic Drivers",
-   "name": "Magnetic Light Driver 100W",
+   "name": "Magnetic Light Driver",
    "vlabel": "Wattage",
-   "short": "100W driver for magnetic lighting",
-   "desc": "A 100W driver for magnetic track lighting systems.",
+   "short": "Magnetic lighting driver · 100W / 200W",
+   "desc": "A driver for magnetic track lighting systems, available in 100W and 200W.",
    "base": [
     [
      "Availability",
@@ -2344,24 +2344,7 @@
      "100W",
      null,
      ""
-    ]
-   ]
-  },
-  {
-   "id": "magnetic-light-driver-200w",
-   "cat": "magnetic-track-lights",
-   "sub": "Magnetic Drivers",
-   "name": "Magnetic Light Driver 200W",
-   "vlabel": "Wattage",
-   "short": "200W driver for magnetic lighting",
-   "desc": "A 200W driver for magnetic track lighting systems.",
-   "base": [
-    [
-     "Availability",
-     "In stock"
-    ]
-   ],
-   "v": [
+    ],
     [
      "200W",
      null,
