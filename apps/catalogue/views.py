@@ -154,7 +154,7 @@ def product(request, category, slug):
     for photo in gallery:
         wide_track_photo = p.product_type.slug == "magnetic-fixtures" and photo.image.width > photo.image.height
         product_hero = p.slug == "flash-axe-spike-light-7w"
-        fit = "max" if wide_track_photo or product_hero or (gallery_primary and photo.kind == "detail") else "fill"
+        fit = "max" if wide_track_photo or (product_hero and photo.image_id == p.cutout_id) or (gallery_primary and photo.kind == "detail") else "fill"
         size = 1200 if gallery_primary else 1600
         gallery_pics.append({
             "kind": photo.kind if wide_track_photo or fit == "fill" else "cut",
