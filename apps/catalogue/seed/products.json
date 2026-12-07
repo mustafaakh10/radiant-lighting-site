@@ -2616,11 +2616,23 @@
     "Black"
    ],
    "short": "30W track light · White or black",
-   "desc": "A 30W OPPLE U3 track light available in white and black.",
+   "desc": "The OPPLE U3 is a 30W LED track spotlight for accent lighting, available in white and black. The U Track 3 series includes 20W and 30W models and lists 4000K and 5700K colour temperatures with a rated life of 20,000 hours.",
    "base": [
     [
      "Mounting",
      "Track"
+    ],
+    [
+     "Series wattages",
+     "20W and 30W"
+    ],
+    [
+     "Colour temperature",
+     "4000K and 5700K"
+    ],
+    [
+     "Rated lifetime",
+     "20,000 hours"
     ]
    ],
    "v": [
