@@ -13,7 +13,9 @@ def restore_decor_card_finishes(apps, schema_editor):
     finish_ids = variants.filter(
         product_id=product.pk, finish__name__in=("White", "Black"),
     ).values_list("finish_id", flat=True).distinct()
-    product.finishes.add(*finish_ids)
+    links = product._meta.get_field("finishes").remote_field.through.objects.using(alias)
+    for finish_id in finish_ids:
+        links.get_or_create(product_id=product.pk, finish_id=finish_id)
 
 
 class Migration(migrations.Migration):
