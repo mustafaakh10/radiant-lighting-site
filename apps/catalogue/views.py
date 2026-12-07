@@ -83,6 +83,8 @@ def catalogue(request, category=None, space=None, preset=None, family=None):
         shown.sort(key=lambda p: p.name.lower())
     elif sort == "new":
         shown.sort(key=lambda p: not p.is_new)
+    elif family == "track-lights" or category == "track-lights":
+        shown.sort(key=lambda p: p.product_type.slug == "track-rails")
 
     cells = [{"product": p} for p in shown]
     if family is None and active == 0 and sort == "featured":
