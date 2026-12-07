@@ -2530,7 +2530,7 @@
     "warm"
    ],
    "short": "7W · 3000K warm white · IP67",
-   "desc": "A 7W LED spike light from the Flash Lighting Axe Series. It gives 3000K warm white light and has an IP67 rating.",
+   "desc": "A 7W ground-mounted LED spike light with 3000K warm white light. Use it to pick out plants and landscape features.",
    "base": [
     [
      "Mounting",
@@ -2563,8 +2563,8 @@
    "cct": [
     "warm"
    ],
-   "short": "7W · 3000K warm white · IP67",
-   "desc": "A 7W LED spike light from the Flash Lighting Trio Series. It gives 3000K warm white light and has an IP67 rating.",
+   "short": "7W · 3000K warm white · IP65",
+   "desc": "A 7W ground-mounted LED spike light with 3000K warm white light. The dark grey aluminium body suits garden beds, pathways and outdoor décor.",
    "base": [
     [
      "Mounting",
@@ -2576,11 +2576,15 @@
     ],
     [
      "IP rating",
-     "IP67"
+     "IP65"
     ],
     [
      "Housing",
      "Aluminium"
+    ],
+    [
+     "Finish",
+     "Dark grey"
     ]
    ],
    "v": [
@@ -2602,7 +2606,7 @@
     "warm"
    ],
    "short": "12W · 3000K warm white · IP67",
-   "desc": "A 12W LED spike light from the Flash Lighting Axe Series. It gives 3000K warm white light and has an IP67 rating.",
+   "desc": "A 12W ground-mounted LED spike light with 3000K warm white light. Use it to pick out plants and landscape features.",
    "base": [
     [
      "Mounting",
@@ -2640,7 +2644,7 @@
     "warm"
    ],
    "short": "20W · 3000K warm white · IP67",
-   "desc": "A 20W LED spike light from the Flash Lighting Axe Series. It gives 3000K warm white light and has an IP67 rating.",
+   "desc": "A 20W ground-mounted LED spike light with 3000K warm white light. The dark grey aluminium body and push-in spike make it easy to highlight trees and planting.",
    "base": [
     [
      "Mounting",
@@ -2657,6 +2661,10 @@
     [
      "Housing",
      "Aluminium"
+    ],
+    [
+     "Finish",
+     "Dark grey"
     ]
    ],
    "v": [

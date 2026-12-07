@@ -175,7 +175,7 @@ class CatalogueTests(TestCase):
                 self.assertContains(family, product.name)
                 page = self.client.get(product.get_absolute_url())
                 self.assertContains(page, "3000K (warm white)")
-                self.assertContains(page, "IP67")
+                self.assertContains(page, "IP65" if series == "trio" else "IP67")
                 self.assertEqual(product.specs.filter(label="Housing", value="Aluminium").exists(),
                                  (series, watts) != ("axe", 7))
 
