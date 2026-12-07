@@ -2523,14 +2523,14 @@
    "id": "flash-axe-spike-light-7w",
    "cat": "spike-lights",
    "sub": "Spike Lights",
-   "name": "Axe Series LED Spike Light 7W",
+   "name": "Axe Series LED Spike Light",
    "loc": "outdoor",
    "vlabel": "Wattage",
    "cct": [
     "warm"
    ],
-   "short": "7W · 3000K warm white · IP67",
-   "desc": "A 7W ground-mounted LED spike light with 3000K warm white light. Use it to pick out plants and landscape features.",
+   "short": "7W / 12W / 20W · 3000K warm white · IP67",
+   "desc": "Ground-mounted LED spike light for highlighting plants and landscape features. Available in 7W, 12W and 20W, all with 3000K warm white light and an IP67 rating.",
    "base": [
     [
      "Mounting",
@@ -2550,6 +2550,16 @@
      "7W",
      null,
      ""
+    ],
+    [
+     "12W",
+     null,
+     "Aluminium body"
+    ],
+    [
+     "20W",
+     null,
+     "Dark grey aluminium body · Push-in spike for easy installation"
     ]
    ]
   },
@@ -2590,86 +2600,6 @@
    "v": [
     [
      "7W",
-     null,
-     ""
-    ]
-   ]
-  },
-  {
-   "id": "flash-axe-spike-light-12w",
-   "cat": "spike-lights",
-   "sub": "Spike Lights",
-   "name": "Axe Series LED Spike Light 12W",
-   "loc": "outdoor",
-   "vlabel": "Wattage",
-   "cct": [
-    "warm"
-   ],
-   "short": "12W · 3000K warm white · IP67",
-   "desc": "A 12W ground-mounted LED spike light with 3000K warm white light. Use it to pick out plants and landscape features.",
-   "base": [
-    [
-     "Mounting",
-     "Spike"
-    ],
-    [
-     "Colour temperature",
-     "3000K (warm white)"
-    ],
-    [
-     "IP rating",
-     "IP67"
-    ],
-    [
-     "Housing",
-     "Aluminium"
-    ]
-   ],
-   "v": [
-    [
-     "12W",
-     null,
-     ""
-    ]
-   ]
-  },
-  {
-   "id": "flash-axe-spike-light-20w",
-   "cat": "spike-lights",
-   "sub": "Spike Lights",
-   "name": "Axe Series LED Spike Light 20W",
-   "loc": "outdoor",
-   "vlabel": "Wattage",
-   "cct": [
-    "warm"
-   ],
-   "short": "20W · 3000K warm white · IP67",
-   "desc": "A 20W ground-mounted LED spike light with 3000K warm white light. The dark grey aluminium body and push-in spike make it easy to highlight trees and planting.",
-   "base": [
-    [
-     "Mounting",
-     "Spike"
-    ],
-    [
-     "Colour temperature",
-     "3000K (warm white)"
-    ],
-    [
-     "IP rating",
-     "IP67"
-    ],
-    [
-     "Housing",
-     "Aluminium"
-    ],
-    [
-     "Finish",
-     "Dark grey"
-    ]
-   ],
-   "v": [
-    [
-     "20W",
      null,
      ""
     ]

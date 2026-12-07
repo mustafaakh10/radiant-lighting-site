@@ -124,6 +124,8 @@ def _img(image, spec):
 def product(request, category, slug):
     if category == "magnetic-track-lights" and slug == "magnetic-light-driver-200w":
         return redirect("catalogue:product", category, "magnetic-light-driver-100w", permanent=True)
+    if category == "spike-lights" and slug in {"flash-axe-spike-light-12w", "flash-axe-spike-light-20w"}:
+        return redirect("catalogue:product", category, "flash-axe-spike-light-7w", permanent=True)
     p = get_object_or_404(published(), slug=slug)
     if p.category.slug != category:
         raise Http404

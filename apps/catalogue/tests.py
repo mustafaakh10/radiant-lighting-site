@@ -163,21 +163,22 @@ class CatalogueTests(TestCase):
         self.assertRedirects(self.client.get("/products/magnetic-track-lights/magnetic-light-driver-200w/"),
                              driver.get_absolute_url(), status_code=301)
 
-    def test_spike_lights_show_four_outdoor_flash_models(self):
+    def test_spike_lights_group_axe_wattages(self):
         family = self.client.get("/products/families/spike-lights/")
-        self.assertEqual(family.context["count"], 4)
-        for series, watts in (("axe", 7), ("trio", 7), ("axe", 12), ("axe", 20)):
-            with self.subTest(series=series, watts=watts):
-                product = Product.objects.get(slug=f"flash-{series}-spike-light-{watts}w")
-                self.assertEqual(product.location, Product.OUTDOOR)
-                self.assertEqual(product.name, f"{series.title()} Series LED Spike Light {watts}W")
-                self.assertEqual(product.variants.get().label, f"{watts}W")
-                self.assertContains(family, product.name)
-                page = self.client.get(product.get_absolute_url())
-                self.assertContains(page, "3000K (warm white)")
-                self.assertContains(page, "IP65" if series == "trio" else "IP67")
-                self.assertEqual(product.specs.filter(label="Housing", value="Aluminium").exists(),
-                                 (series, watts) != ("axe", 7))
+        self.assertEqual(family.context["count"], 2)
+        axe = Product.objects.get(slug="flash-axe-spike-light-7w")
+        trio = Product.objects.get(slug="flash-trio-spike-light-7w")
+        self.assertContains(family, "Axe Series LED Spike Light")
+        self.assertContains(family, "Trio Series LED Spike Light 7W")
+        for product, watts, rating in ((axe, ["7W", "12W", "20W"], "IP67"), (trio, ["7W"], "IP65")):
+            self.assertEqual(product.location, Product.OUTDOOR)
+            page = self.client.get(product.get_absolute_url())
+            self.assertEqual([option["label"] for option in page.context["data"]["variants"]], watts)
+            self.assertContains(page, "3000K (warm white)")
+            self.assertContains(page, rating)
+        for watts in (12, 20):
+            old_url = f"/products/spike-lights/flash-axe-spike-light-{watts}w/"
+            self.assertRedirects(self.client.get(old_url), axe.get_absolute_url(), status_code=301)
 
     def test_catalogue_browses_by_family_and_keeps_sorting(self):
         catalogue = self.client.get("/products/")
