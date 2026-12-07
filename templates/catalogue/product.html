@@ -1,4 +1,4 @@
-{% extends "base.html" %}{% load wagtailimages_tags %}
+{% extends "base.html" %}{% load wagtailimages_tags static %}
 {% block title %}{{ p.name }} · {{ p.product_type.name }} · Radiant Lighting{% endblock %}
 {% block description %}{% if p.seo_description %}{{ p.seo_description }}{% else %}{{ p.name }}: {{ p.short }}. {{ p.description|truncatechars:90 }}{% endif %}{% endblock %}
 {% block og_title %}{{ p.name }} · Radiant Lighting{% endblock %}
@@ -22,6 +22,25 @@
     {% if data.designInquiry %}<p class="desc">Send us your ceiling dimensions or floor plan, a photo of the space, and any design reference you like. We’ll review your layout and help you choose the shape and light colour.</p>{% endif %}
   </div>
 </section>
+
+{% if p.slug == "decor-track" and p.category.slug == "track-lights" %}
+<section class="wrap decor-features" aria-labelledby="decor-features-heading">
+  <h2 id="decor-features-heading">Features at a glance</h2>
+  {% for finish in p.finishes.all %}
+    {% if finish.name == "Black" or finish.name == "White" %}
+      <figure data-decor-feature="{{ finish.name }}"{% if finish.name != data.defaultFinish %} hidden{% endif %}>
+        {% with path="img/decor-features-"|add:finish.name|lower|add:".webp" %}
+          <div class="decor-feature-strip" role="img" aria-label="{{ finish.name }} Decor track light: premium LED, adjustable angle, aluminium body and track adapter">
+            <div><img src="{% static path %}" alt="" loading="lazy" decoding="async"></div>
+            <div><img src="{% static path %}" alt="" loading="lazy" decoding="async"></div>
+          </div>
+        {% endwith %}
+        <figcaption>30W model shown</figcaption>
+      </figure>
+    {% endif %}
+  {% endfor %}
+</section>
+{% endif %}
 
 <section class="tabsband" aria-label="Product details"><div class="wrap">
   <div class="ptabs" role="tablist">

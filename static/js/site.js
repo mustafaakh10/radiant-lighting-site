@@ -112,6 +112,7 @@
     const D = JSON.parse(dataEl.textContent);
     const st = { v: D.default, fin: D.defaultFinish, o: {}, pic: 0 };
     const pics = D.pics;
+    const decorFeatures = $$("[data-decor-feature]");
     const v = () => D.variants[st.v] || { label: "" };
     const finishes = () => v().finishes || [];
     const opts = () => D.options.filter((o) => !o.only.length || o.only.includes(v().label));
@@ -144,6 +145,7 @@
       opts().forEach((o) => { if (!o.values.includes(st.o[o.name])) st.o[o.name] = o.values[0]; });
       const finOpt = opts().find((o) => o.name === "Finish");
       const finNow = activeFinish();
+      decorFeatures.forEach((graphic) => { graphic.hidden = graphic.dataset.decorFeature !== finNow; });
       const sw = (attr, f) => `<button ${attr} aria-pressed="${f === finNow}" aria-label="${esc(f)}" title="${esc(f)}"><i style="background:${esc(D.swatches[f] || "#ddd")}"></i></button>`;
       $("#fsw").innerHTML = fs.length ? fs.map((f) => sw(`data-fin="${esc(f)}"`, f)).join("") : finOpt ? finOpt.values.map((f) => sw(`data-on="Finish" data-ov="${esc(f)}"`, f)).join("") : "";
       $("#subline").innerHTML = [finNow, v().model, D.typeName].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join("");
