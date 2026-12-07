@@ -104,7 +104,7 @@ class Product(index.Indexed, ClusterableModel):
     description = models.TextField()
     variant_label = models.CharField(max_length=30, default="Size", help_text="What the options are called, e.g. Wattage, Heads, Width.")
     warranty = models.CharField(max_length=80, blank=True)
-    is_new = models.BooleanField("Show NEW badge", default=False)
+    is_new = models.BooleanField("Include in New in", default=False)
     is_published = models.BooleanField(default=True)
     sort_order = models.PositiveIntegerField(default=0)
     cutout = models.ForeignKey("wagtailimages.Image", null=True, blank=True, on_delete=models.SET_NULL, related_name="+",

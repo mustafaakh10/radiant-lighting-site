@@ -1,5 +1,5 @@
 {% load wagtailimages_tags %}<a class="card" href="{{ p.get_absolute_url }}">
-  <div class="ph">{% if p.is_new %}<span class="new">NEW</span>{% endif %}{% with room=p.gallery.first %}
+  <div class="ph">{% with room=p.gallery.first %}
     {% if room and room.kind == "room" and room.image_id == p.cutout_id %}
       {% if p.product_type.slug == "magnetic-fixtures" and room.image.width > room.image.height %}
         {% image room.image max-700x700 format-webp class="room-img primary-room wide-room" alt=p.name loading="lazy" %}

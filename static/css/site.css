@@ -163,7 +163,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .card .ph .room{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .4s ease}
 .card:hover .ph .room.has-photo{opacity:1}
 .card .none{font-size:13px;color:var(--muted)}
-.new{position:absolute;left:0;top:0;padding:5px 10px;background:#2B2B2A;color:#fff;font-size:12px;letter-spacing:.06em}
 .card .nm{font-size:17px;margin-top:4px}
 .card .sp{font-size:14px;color:var(--muted);margin-top:-6px}
 .sw{display:flex;gap:6px}
