@@ -660,16 +660,12 @@
     "Black",
     "White"
    ],
-   "short": "Track spotlight · 10 / 20 / 30W · CRI >90",
-   "desc": "Adjustable COB track spotlight with CRI above 90, available in black and white. Aim it at shelves, artwork and displays, and move it whenever the layout changes.",
+   "short": "Adjustable COB track spotlight · 10 / 20 / 30W",
+   "desc": "Aim the adjustable COB spotlight at shelves, artwork or displays, and reposition it along the track as your layout changes. The 30W model pairs a bright, focused beam with flicker-free light, an aluminium body and a sturdy track adapter. Available in black and white.",
    "base": [
     [
      "Light source",
      "COB"
-    ],
-    [
-     "CRI",
-     "Ra > 90"
     ],
     [
      "Input",
@@ -694,7 +690,7 @@
     [
      "30W",
      {"Black": null, "White": null},
-     ""
+     "24° beam · Flicker-free · Aluminium body · CRI >80 (product label)"
     ]
    ],
    "opts": [
@@ -704,7 +700,13 @@
       "3000K",
       "4000K",
       "6000K"
-     ]
+     ],
+     ["10W", "20W"]
+    ],
+    [
+     "Colour temperature",
+     ["3000K", "4000K"],
+     ["30W"]
     ]
    ]
   },

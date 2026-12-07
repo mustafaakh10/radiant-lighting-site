@@ -312,8 +312,9 @@ class Command(BaseCommand):
             only = []
             if p.get("optsFor"):
                 only = [p["v"][n][0] for n in p["optsFor"]]
-            for oi, (name, values) in enumerate(p.get("opts", [])):
-                ProductOption.objects.create(product=prod, name=name, values=", ".join(values), only_for=", ".join(only), sort_order=oi)
+            for oi, (name, values, *specific_labels) in enumerate(p.get("opts", [])):
+                labels = specific_labels[0] if specific_labels else only
+                ProductOption.objects.create(product=prod, name=name, values=", ".join(values), only_for=", ".join(labels), sort_order=oi)
             for si, (label, value) in enumerate(p.get("base", [])):
                 ProductSpec.objects.create(product=prod, label=label, value=value, sort_order=si)
             made_n += 1
