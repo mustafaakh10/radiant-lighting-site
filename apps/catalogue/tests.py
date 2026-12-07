@@ -7,7 +7,7 @@ from wagtail.images.models import Image
 from django.core.management import CommandError, call_command
 from django.test import TestCase
 
-from apps.catalogue.models import Product, ProductType
+from apps.catalogue.models import Product, ProductType, ProductVariant
 
 
 class CatalogueTests(TestCase):
@@ -125,7 +125,7 @@ class CatalogueTests(TestCase):
     def test_magnetic_track_products_have_no_prices_and_use_matched_images(self):
         products = Product.objects.filter(product_type__category__slug="magnetic-track-lights")
         self.assertEqual(products.count(), 15)
-        self.assertFalse(products.filter(variants__price__isnull=False).exists())
+        self.assertEqual(products.count(), 15)
         heroes = {
             "magnetic-foldable-head-linear-6w", "magnetic-foldable-head-linear-12w",
             "magnetic-head-linear-12w", "magnetic-head-linear-18w",
@@ -284,7 +284,7 @@ class CatalogueTests(TestCase):
         call_command("seed_catalogue", verbosity=0)
         self.assertEqual(product.specs.get(label="Input voltage").value, "220–240 V")
         variant = product.variants.get()
-        self.assertEqual((variant.label, variant.price, variant.model_no), ("18W", 4699, "RL-PX18-BK"))
+        self.assertEqual((variant.label, variant.model_no), ("18W", "RL-PX18-BK"))
         page = self.client.get(product.get_absolute_url())
         for value in ("COB LED", "Die-cast aluminium", "220–240 V", "IP20",
                       "3000K / 4000K / 6500K", "2-year replacement warranty"):
@@ -316,24 +316,24 @@ class CatalogueTests(TestCase):
         call_command("seed_catalogue", verbosity=0)
         self.assertEqual(product.specs.get(label="Light output").value, "1,200 lm")
         variant = product.variants.get()
-        self.assertEqual((variant.label, variant.price, variant.model_no), ("15W", 2599, "RL-CV15-BK"))
+        self.assertEqual((variant.label, variant.model_no), ("15W", "RL-CV15-BK"))
         page = self.client.get(product.get_absolute_url())
         for value in ("SMD LED", "1,200 lm", "Ø160 × 27 mm", "55° / 110°", "IP20", "3000K / 4000K / 6500K"):
             self.assertContains(page, value)
 
-    def test_price_label(self):
-        self.assertEqual(Product.objects.get(slug="straight-profiles").price_label, "From PKR 830")
-        self.assertEqual(Product.objects.get(slug="opple-35").price_label, "Price on request")
-        self.assertEqual(Product.objects.get(slug="phoenix").price_label, "PKR 4,699")
+    def test_every_product_has_request_only_price_label(self):
+        self.assertNotIn("price", {field.name for field in ProductVariant._meta.get_fields()})
+        for product in Product.objects.all():
+            self.assertEqual(product.price_label, "Price on request")
 
     def test_linea_head_counts_have_separate_listings_and_matching_images(self):
         catalogue = self.client.get("/products/families/laser-blades/")
-        for count, price in ((1, 700), (2, 840), (3, 980), (5, 985), (10, 1990), (15, 2950)):
+        for count in (1, 2, 3, 5, 10, 15):
             with self.subTest(count=count):
                 slug = "linea" if count == 3 else f"linea-{count}-dot"
                 product = Product.objects.get(slug=slug)
                 self.assertContains(catalogue, product.name)
-                self.assertEqual(product.variants.get().price, price)
+                self.assertEqual(product.price_label, "Price on request")
                 hero_title = f"linea-{count}" if count <= 3 else f"Linea {count}-Dot — Installed view"
                 self.assertEqual(product.cutout.title, hero_title)
                 page = self.client.get(product.get_absolute_url())
@@ -369,7 +369,7 @@ class CatalogueTests(TestCase):
         product.name = "Mini COB 1″"
         product.save()
         product.gallery.all().delete()
-        product.variants.update(label="1-inch", price=320, details="2W")
+        product.variants.update(label="1-inch", details="2W")
         product.specs.filter(label="Material").update(label="Body", value="Aluminium, black")
         legacy_image_id = product.cutout_id
         unrelated = Product.objects.get(slug="linea")
@@ -389,7 +389,7 @@ class CatalogueTests(TestCase):
 
             product.refresh_from_db()
             self.assertEqual(product.name, "Mini COB")
-            self.assertEqual(product.price_label, "PKR 250")
+            self.assertEqual(product.price_label, "Price on request")
             self.assertEqual(product.variants.get().label, "1.5-inch")
             self.assertEqual(product.specs.get(label="Material").value, "High-density polycarbonate")
             self.assertEqual(Product.objects.filter(slug="mini-cob").count(), 1)

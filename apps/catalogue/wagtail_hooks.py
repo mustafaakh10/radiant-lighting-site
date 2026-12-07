@@ -8,7 +8,7 @@ class ProductViewSet(SnippetViewSet):
     model = Product
     icon = "pick"
     menu_label = "Products"
-    list_display = ["name", "product_type", "price_label", "is_new", "is_published"]
+    list_display = ["name", "product_type", "is_new", "is_published"]
     list_filter = ["product_type__category", "is_new", "is_published", "location"]
     search_fields = ["name", "short"]
     ordering = ["product_type__category__sort_order", "sort_order", "name"]

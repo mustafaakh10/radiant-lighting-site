@@ -115,7 +115,7 @@ class RoomItem(Orderable):
     room = ParentalKey(Room, on_delete=models.CASCADE, related_name="items")
     product = models.ForeignKey("catalogue.Product", on_delete=models.CASCADE, related_name="+")
     variant = models.ForeignKey("catalogue.ProductVariant", null=True, blank=True, on_delete=models.SET_NULL, related_name="+",
-                                help_text="The size or wattage used. Its price is shown. Leave blank for 'Price on request'.")
+                                help_text="Select the size or wattage used in this room.")
     role = models.CharField("What it does here", max_length=60, help_text="e.g. Wall-washing spots")
     qty = models.PositiveIntegerField("Quantity", default=1)
     x = models.DecimalField("Dot across (%)", max_digits=5, decimal_places=1, default=50, help_text="0 = left edge, 100 = right edge")
