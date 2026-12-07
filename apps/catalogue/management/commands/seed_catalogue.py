@@ -300,13 +300,13 @@ class Command(BaseCommand):
             default = p.get("def", 0)
             k = 0
             for vi, v in enumerate(p["v"]):
-                label, price, details = v[0], v[1], v[2] if len(v) > 2 else ""
+                label, variant_data, details = v[0], v[1], v[2] if len(v) > 2 else ""
                 model = v[3] if len(v) > 3 else ""
                 img = self.image(v[4]) if len(v) > 4 and v[4] else None
-                rows = price.items() if isinstance(price, dict) else [(None, price)]
-                for fin, amount in rows:
+                rows = variant_data.items() if isinstance(variant_data, dict) else [(None, variant_data)]
+                for fin, _ignored in rows:
                     ProductVariant.objects.create(product=prod, label=label, finish=finishes.get(fin) if fin else None,
-                                                  price=amount or None, details=details, model_no=model, image=img,
+                                                  details=details, model_no=model, image=img,
                                                   is_default=(vi == default and k == 0), sort_order=k)
                     k += 1
             only = []

@@ -120,7 +120,7 @@ class Product(index.Indexed, ClusterableModel):
                          FieldPanel("description"), FieldRowPanel([FieldPanel("is_new"), FieldPanel("is_published"), FieldPanel("sort_order")])], "Product"),
         FieldPanel("cutout"),
         InlinePanel("gallery", label="More photos (installed shots, details)"),
-        MultiFieldPanel([FieldPanel("variant_label"), InlinePanel("variants", label="Option", min_num=1)], "Sizes and prices"),
+        MultiFieldPanel([FieldPanel("variant_label"), InlinePanel("variants", label="Option", min_num=1)], "Product options"),
         InlinePanel("options", label="Extra choice (colour temperature, beam, type…)"),
         InlinePanel("specs", label="Specification row"),
         MultiFieldPanel([FieldPanel("location"), FieldPanel("applications", widget=forms.CheckboxSelectMultiple), FieldPanel("finishes", widget=forms.CheckboxSelectMultiple),
@@ -148,30 +148,13 @@ class Product(index.Indexed, ClusterableModel):
     def get_absolute_url(self):
         return reverse("catalogue:product", args=[self.category.slug, self.slug])
 
-    def priced(self):
-        return [v.price for v in self.variants.all() if v.price]
-
-    @property
-    def min_price(self):
-        p = self.priced()
-        return min(p) if p else None
-
-    @property
-    def max_price(self):
-        p = self.priced()
-        return max(p) if p else None
-
     @property
     def option_count(self):
         return len({v.label for v in self.variants.all()})
 
     @property
     def price_label(self):
-        m = self.min_price
-        if m is None:
-            return "Price on request"
-        many = self.option_count > 1 or len({v.price for v in self.variants.all() if v.price}) > 1
-        return ("From " if many else "") + f"PKR {m:,}"
+        return "Price on request"
 
 
 class Promo(Sorted):
@@ -202,17 +185,15 @@ class Promo(Sorted):
 
 class ProductVariant(Orderable):
     product = ParentalKey(Product, on_delete=models.CASCADE, related_name="variants")
-    label = models.CharField(max_length=60, help_text="e.g. 12W, 3 heads, 17mm. Repeat the same label once per finish when prices differ by finish.")
-    finish = models.ForeignKey(Finish, null=True, blank=True, on_delete=models.SET_NULL, related_name="+",
-                               help_text="Only when this price applies to one finish.")
-    price = models.PositiveIntegerField("Price (PKR)", null=True, blank=True, help_text="Leave blank for 'Price on request'.")
+    label = models.CharField(max_length=60, help_text="e.g. 12W, 3 heads, 17mm.")
+    finish = models.ForeignKey(Finish, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
     details = models.CharField(max_length=160, blank=True, help_text="e.g. 1,080 lm · 108×58 mm · cut-out Ø90–100 mm")
     model_no = models.CharField("Model number", max_length=60, blank=True)
     image = models.ForeignKey("wagtailimages.Image", null=True, blank=True, on_delete=models.SET_NULL, related_name="+",
                               help_text="Only if this option looks different from the main photo.")
     is_default = models.BooleanField("Selected first", default=False)
 
-    panels = [FieldRowPanel([FieldPanel("label"), FieldPanel("finish"), FieldPanel("price")]),
+    panels = [FieldRowPanel([FieldPanel("label"), FieldPanel("finish")]),
               FieldRowPanel([FieldPanel("details"), FieldPanel("model_no")]), FieldRowPanel([FieldPanel("image"), FieldPanel("is_default")])]
 
     def __str__(self):

@@ -113,7 +113,6 @@ class Command(BaseCommand):
         product.save()
         variant = product.variants.first() or product.variants.model(product=product)
         variant.label = "1.5-inch"
-        variant.price = 250
         variant.details = ""
         variant.finish = None
         variant.is_default = True
