@@ -26,11 +26,11 @@
 {% if p.slug == "decor-track" and p.category.slug == "track-lights" %}
 <section class="wrap decor-features" aria-labelledby="decor-features-heading">
   <h2 id="decor-features-heading">Features at a glance</h2>
-  {% for finish in p.finishes.all %}
-    {% if finish.name == "Black" or finish.name == "White" %}
-      <figure data-decor-feature="{{ finish.name }}"{% if finish.name != data.defaultFinish %} hidden{% endif %}>
-        {% with path="img/decor-features-"|add:finish.name|lower|add:".webp" %}
-          <div class="decor-feature-strip" role="img" aria-label="{{ finish.name }} Decor track light: premium LED, adjustable angle, aluminium body and track adapter">
+  {% for finish in data.swatches %}
+    {% if finish == "Black" or finish == "White" %}
+      <figure data-decor-feature="{{ finish }}"{% if finish != data.defaultFinish %} hidden{% endif %}>
+        {% with path="img/decor-features-"|add:finish|lower|add:".webp" %}
+          <div class="decor-feature-strip" role="img" aria-label="{{ finish }} Decor track light: premium LED, adjustable angle, aluminium body and track adapter">
             <div><img src="{% static path %}" alt="" loading="lazy" decoding="async"></div>
             <div><img src="{% static path %}" alt="" loading="lazy" decoding="async"></div>
           </div>
