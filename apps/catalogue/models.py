@@ -1,5 +1,6 @@
 """Product catalogue. Everything here is editable in the Wagtail admin under Snippets."""
 from django import forms
+from django.core.validators import FileExtensionValidator
 from django.db import models
 from django.urls import reverse
 from django.utils.text import slugify
@@ -8,6 +9,8 @@ from modelcluster.models import ClusterableModel
 from wagtail.admin.panels import FieldPanel, FieldRowPanel, InlinePanel, MultiFieldPanel
 from wagtail.models import Orderable
 from wagtail.search import index
+
+from .validators import validate_glb
 
 
 class Sorted(models.Model):
@@ -109,6 +112,13 @@ class Product(index.Indexed, ClusterableModel):
     sort_order = models.PositiveIntegerField(default=0)
     cutout = models.ForeignKey("wagtailimages.Image", null=True, blank=True, on_delete=models.SET_NULL, related_name="+",
                                help_text="Main product photo: square, light grey background, light switched on.")
+    model_3d = models.FileField(
+        "3D model (.glb)",
+        upload_to="product-models/",
+        blank=True,
+        validators=[FileExtensionValidator(["glb"]), validate_glb],
+        help_text="Upload a GLB to show an interactive viewer on the public product page.",
+    )
     applications = ParentalManyToManyField(Application, blank=True, related_name="products")
     finishes = ParentalManyToManyField(Finish, blank=True, related_name="products", help_text="Used for filters and card swatches.")
     colour_temperatures = ParentalManyToManyField(ColourTemperature, blank=True, related_name="products")
@@ -120,6 +130,7 @@ class Product(index.Indexed, ClusterableModel):
                          FieldPanel("description"), FieldRowPanel([FieldPanel("is_new"), FieldPanel("is_published"), FieldPanel("sort_order")])], "Product"),
         FieldPanel("cutout"),
         InlinePanel("gallery", label="More photos (installed shots, details)"),
+        FieldPanel("model_3d", widget=forms.ClearableFileInput(attrs={"accept": ".glb"})),
         MultiFieldPanel([FieldPanel("variant_label"), InlinePanel("variants", label="Option", min_num=1)], "Product options"),
         InlinePanel("options", label="Extra choice (colour temperature, beam, type…)"),
         InlinePanel("specs", label="Specification row"),
