@@ -23,11 +23,11 @@
   </div>
 </section>
 
-{% if p.slug == "flash-axe-spike-light-7w" and p.category.slug == "spike-lights" %}
-<section class="wrap product-model" aria-labelledby="product-model-title">
+{% if p.model_3d %}
+<section class="wrap product-model" data-model-label="Interactive 3D model of {{ p.name }}" aria-labelledby="product-model-title">
   <h2 id="product-model-title">View in 3D</h2>
   <p id="product-model-controls">Drag to rotate. Scroll or pinch to zoom.</p>
-  <button class="btn out" type="button" data-product-model="{% static 'models/axe-spike-light.glb' %}" hidden>Load 3D model</button>
+  <button class="btn out" type="button" data-product-model="{{ p.model_3d.url }}" hidden>Load 3D model</button>
   <p role="status" data-model-status></p>
   <noscript><p>Enable JavaScript to use the 3D viewer.</p></noscript>
 </section>

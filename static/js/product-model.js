@@ -15,7 +15,7 @@ button.addEventListener('click', async () => {
   try {
     await import('https://cdn.jsdelivr.net/npm/@google/model-viewer@4.2.0/dist/model-viewer.min.js');
     const viewer = document.createElement('model-viewer');
-    viewer.alt = 'Interactive 3D model of the Axe Series LED Spike Light';
+    viewer.setAttribute('alt', section.dataset.modelLabel);
     viewer.setAttribute('camera-controls', '');
     viewer.setAttribute('loading', 'eager');
     viewer.setAttribute('touch-action', 'pan-y');
