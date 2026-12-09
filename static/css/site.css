@@ -412,3 +412,14 @@ footer{margin-top:104px;background:var(--deep);color:#C6D1C9}
   .decor-feature-strip img{width:200%;max-width:none}
   .decor-feature-strip>div:last-child img{transform:translateX(-50%)}
 }
+
+.product-model { margin-bottom: 36px; }
+.product-model h2 { font-size: 24px; font-weight: 500; margin-bottom: 8px; }
+.product-model p { margin-bottom: 12px; }
+.product-model [data-model-status]:empty { display: none; }
+.product-model model-viewer {
+  display: block;
+  width: 100%;
+  height: clamp(300px, 54vw, 560px);
+  background: #eeedeb;
+}
